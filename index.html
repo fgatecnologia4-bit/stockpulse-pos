@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>StockPulse — Inventario y Base Sincronizada</title>
+  <title>StockPulse — Sistema Integral de Ventas e Inventario</title>
   <meta name="theme-color" content="#0f172a" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Ctext x='32' y='42' font-size='28' text-anchor='middle' fill='%23ffffff' font-family='system-ui,sans-serif' font-weight='700'%3ESP%3C/text%3E%3C/svg%3E" />
 
@@ -61,11 +61,34 @@
 
     .hidden { display: none !important; }
     .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
-    .muted { color: var(--muted); font-size: 0.875rem; }
-    .error-text { color: var(--danger); font-size: 0.875rem; min-height: 1.2em; }
-    .status-text { color: var(--primary); font-size: 0.875rem; min-height: 1.2em; }
+    .muted { color: var(--muted); font-size: 0.85rem; }
+    .error-text { color: var(--danger); font-size: 0.86rem; min-height: 1.2em; }
+    .status-text { color: var(--primary); font-size: 0.86rem; min-height: 1.2em; }
+    .text-danger { color: var(--danger); }
+    .text-success { color: var(--success); }
     .mt-sm { margin-top: 0.5rem; }
     .mt-md { margin-top: 1rem; }
+    .mb-sm { margin-bottom: 0.5rem; }
+    .mb-md { margin-bottom: 1rem; }
+
+    kbd.key-hint {
+      display: inline-block;
+      padding: 0.1rem 0.4rem;
+      font-size: 0.72rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 700;
+      line-height: 1.2;
+      color: #334155;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+      box-shadow: 0 1px 0 rgba(15,23,42,0.08);
+    }
+    .btn-primary kbd.key-hint, .btn-success kbd.key-hint, .btn-secondary kbd.key-hint {
+      background: rgba(255,255,255,0.18);
+      color: #fff;
+      border-color: rgba(255,255,255,0.35);
+    }
 
     .auth-screen {
       display: none;
@@ -90,15 +113,15 @@
       display: inline-block;
       font-size: 0.72rem;
       font-weight: 700;
-      letter-spacing: 0.04em;
-      padding: 0.25rem 0.6rem;
+      letter-spacing: 0.03em;
+      padding: 0.22rem 0.58rem;
       border-radius: 999px;
       background: #dbeafe;
       color: var(--primary);
     }
     .badge-ok {
       display: inline-block;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       padding: 0.2rem 0.55rem;
       border-radius: 999px;
       background: #dcfce7;
@@ -107,7 +130,7 @@
     }
     .badge-neutral {
       display: inline-block;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       padding: 0.2rem 0.55rem;
       border-radius: 999px;
       background: #e2e8f0;
@@ -120,8 +143,8 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 0.85rem 1rem;
-      margin: 1rem 0;
-      font-size: 0.875rem;
+      margin: 0.85rem 0;
+      font-size: 0.86rem;
     }
     .info-box ul { margin: 0.4rem 0 0 1.1rem; padding: 0; }
 
@@ -143,7 +166,7 @@
       z-index: 30;
       background: var(--surface);
       border-bottom: 1px solid var(--border);
-      padding: 0.65rem 1rem;
+      padding: 0.6rem 1rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -160,15 +183,14 @@
     .brand-inline { display: flex; align-items: center; gap: 0.5rem; }
     .sub-meta { font-size: 0.78rem; color: var(--muted); }
 
-    .pill { font-size: 0.72rem; padding: 0.15rem 0.55rem; border-radius: 999px; font-weight: 600; display: inline-block; }
+    .pill { font-size: 0.72rem; padding: 0.16rem 0.55rem; border-radius: 999px; font-weight: 600; display: inline-block; }
     .pill-ok { background: #dcfce7; color: #166534; }
     .pill-warn { background: #fef3c7; color: #92400e; }
     .pill-danger { background: #fee2e2; color: #b91c1c; }
-    .pill-muted { background: #e2e8f0; color: #475569; }
 
     .body-grid { display: flex; flex: 1; min-height: calc(100vh - 58px); }
     .sidebar {
-      width: 235px;
+      width: 240px;
       background: var(--surface);
       border-right: 1px solid var(--border);
       padding: 0.75rem;
@@ -180,21 +202,26 @@
     .nav-list { display: flex; flex-direction: column; gap: 0.25rem; }
     .nav-item {
       width: 100%;
-      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       border: none;
       background: transparent;
-      padding: 0.65rem 0.8rem;
+      padding: 0.62rem 0.78rem;
       border-radius: 10px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 500;
       color: var(--text);
       cursor: pointer;
     }
     .nav-item:hover { background: var(--surface-2); }
     .nav-item.active { background: #eff6ff; color: var(--primary); font-weight: 700; }
-    .sidebar-footer { padding-top: 0.75rem; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 0.5rem; }
+    .sidebar-footer { padding-top: 0.75rem; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 0.45rem; }
 
-    .main-content { flex: 1; padding: 1.15rem; overflow-x: hidden; }
+    .main-content { flex: 1; padding: 1.1rem; overflow-x: hidden; }
+    .view { display: none; }
+    .view.active { display: block; }
+
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -202,75 +229,183 @@
       padding: 1.15rem;
       box-shadow: var(--shadow);
     }
-    .card-header { margin-bottom: 0.9rem; }
+    .subcard {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem;
+    }
+    .card-header { margin-bottom: 0.85rem; }
+    h1, h2, h3, h4 { margin: 0 0 0.25rem 0; }
 
-    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
     .stack-md { display: flex; flex-direction: column; gap: 0.75rem; }
-    .form-group { display: flex; flex-direction: column; gap: 0.3rem; }
-    .form-group label { font-size: 0.82rem; font-weight: 600; color: #334155; }
-    .checkbox-inline { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.86rem; cursor: pointer; }
+    .form-group { display: flex; flex-direction: column; gap: 0.28rem; }
+    .form-group label { font-size: 0.8rem; font-weight: 600; color: #334155; }
+    .checkbox-inline { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.85rem; cursor: pointer; }
     .checkbox-inline input { width: auto; }
 
-    input, select {
+    input, select, textarea {
       width: 100%;
-      padding: 0.52rem 0.7rem;
+      padding: 0.5rem 0.68rem;
       border: 1px solid #cbd5e1;
       border-radius: 8px;
-      font-size: 0.88rem;
+      font-size: 0.87rem;
       background: #fff;
       color: var(--text);
+      font-family: inherit;
     }
-    input:focus, select:focus { outline: 2px solid rgba(37, 99, 235, 0.25); border-color: var(--primary); }
+    input:focus, select:focus, textarea:focus { outline: 2px solid rgba(37, 99, 235, 0.22); border-color: var(--primary); }
     .select-sm { width: auto; min-width: 150px; padding: 0.35rem 0.55rem; font-size: 0.82rem; }
-    .input-sm { width: auto; min-width: 210px; padding: 0.42rem 0.65rem; font-size: 0.85rem; }
+    .input-sm { width: auto; min-width: 210px; padding: 0.4rem 0.65rem; font-size: 0.84rem; }
 
     .btn {
       border: 1px solid transparent;
       border-radius: 8px;
-      padding: 0.52rem 0.88rem;
-      font-size: 0.86rem;
+      padding: 0.5rem 0.85rem;
+      font-size: 0.85rem;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.35rem;
+      gap: 0.38rem;
     }
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
     .btn-secondary { background: var(--secondary); color: #fff; }
     .btn-success { background: var(--success); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
     .btn-outline { background: #fff; color: var(--text); border-color: #cbd5e1; }
     .btn-outline:hover:not(:disabled) { background: var(--surface-2); }
     .btn-ghost { background: transparent; color: var(--muted); }
     .btn-ghost:hover:not(:disabled) { background: var(--surface-2); color: var(--text); }
     .btn-sm { padding: 0.34rem 0.62rem; font-size: 0.78rem; }
-    .btn-lg { padding: 0.72rem 1.1rem; font-size: 0.96rem; }
+    .btn-lg { padding: 0.72rem 1.05rem; font-size: 0.95rem; }
     .btn-full { width: 100%; }
     .btn-icon { padding: 0.4rem 0.6rem; background: var(--surface-2); border: 1px solid var(--border); }
+    .link-btn { background: none; border: none; color: var(--primary); font-size: 0.8rem; font-weight: 600; cursor: pointer; padding: 0; }
 
-    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.75rem; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 0.7rem; }
     .kpi-card {
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 0.8rem;
+      padding: 0.78rem;
       display: flex;
       flex-direction: column;
-      gap: 0.2rem;
+      gap: 0.18rem;
       text-align: left;
     }
-    .kpi-card strong { font-size: 1.18rem; }
+    .kpi-card strong { font-size: 1.15rem; }
     .kpi-clickable { cursor: pointer; }
     .kpi-clickable:hover { border-color: var(--primary); }
 
+    /* POS / TERMINAL DE VENTAS */
+    .pos-layout { display: grid; grid-template-columns: 1.15fr 1fr; gap: 1rem; align-items: start; }
+    .search-dropdown {
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      right: 0;
+      z-index: 45;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.14);
+      max-height: 290px;
+      overflow-y: auto;
+    }
+    .dropdown-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding: 0.55rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .dropdown-item:last-child { border-bottom: none; }
+    .dropdown-item:hover { background: #eff6ff; }
+
+    .product-spotlight {
+      display: flex;
+      gap: 0.9rem;
+      align-items: center;
+    }
+    .spotlight-photo {
+      width: 96px;
+      height: 96px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: #e2e8f0;
+      flex-shrink: 0;
+    }
+    .spotlight-details { flex: 1; min-width: 0; }
+
+    .pos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 0.65rem;
+      max-height: 440px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    .prod-tile {
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 10px;
+      padding: 0.55rem;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .prod-tile:hover:not(:disabled) { border-color: var(--primary); box-shadow: 0 4px 12px rgba(37, 99, 235, 0.12); }
+    .prod-tile:disabled { opacity: 0.5; cursor: not-allowed; }
+    .prod-tile img { width: 100%; height: 84px; object-fit: cover; border-radius: 7px; background: #e2e8f0; }
+
+    .cart-items {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      max-height: 360px;
+      overflow-y: auto;
+      margin: 0.75rem 0;
+    }
+    .cart-line {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      border-radius: 10px;
+      padding: 0.6rem 0.75rem;
+    }
+    .cart-line-controls {
+      display: grid;
+      grid-template-columns: 78px 1fr 82px 84px;
+      gap: 0.4rem;
+      margin-top: 0.45rem;
+    }
+    .totals-box {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 0.65rem 0;
+      margin: 0.65rem 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+    .tot-row { display: flex; justify-content: space-between; font-size: 0.88rem; }
+    .grand-total { font-size: 1.08rem; padding-top: 0.3rem; border-top: 1px dashed #cbd5e1; }
+
     .table-responsive { overflow-x: auto; }
-    .data-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
-    .data-table th, .data-table td { padding: 0.55rem 0.6rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+    .data-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    .data-table th, .data-table td { padding: 0.52rem 0.58rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
     .data-table th { background: var(--surface-2); font-weight: 700; color: #334155; }
-    .prod-thumb { width: 38px; height: 38px; border-radius: 7px; object-fit: cover; background: #e2e8f0; border: 1px solid var(--border); flex-shrink: 0; }
+    .prod-thumb { width: 36px; height: 36px; border-radius: 7px; object-fit: cover; background: #e2e8f0; border: 1px solid var(--border); flex-shrink: 0; }
     .photo-preview-wrap { display: flex; align-items: center; gap: 0.65rem; }
     .photo-preview { width: 58px; height: 58px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); }
 
@@ -286,7 +421,7 @@
     }
     .modal-card {
       width: 100%;
-      max-width: 560px;
+      max-width: 620px;
       max-height: 90vh;
       overflow-y: auto;
       background: var(--surface);
@@ -295,17 +430,24 @@
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
     }
     .modal-header { padding-bottom: 0.55rem; border-bottom: 1px solid var(--border); }
-    .modal-body { padding: 0.9rem 0; }
-    .modal-footer { display: flex; justify-content: flex-end; gap: 0.5rem; padding-top: 0.6rem; border-top: 1px solid var(--border); }
+    .modal-body { padding: 0.85rem 0; }
+    .modal-footer { display: flex; justify-content: flex-end; gap: 0.5rem; padding-top: 0.6rem; border-top: 1px solid var(--border); flex-wrap: wrap; }
+
+    .receipt-box { border: 1px dashed #94a3b8; border-radius: 8px; padding: 0.9rem; background: #fff; font-size: 0.84rem; }
+    .receipt-58mm { max-width: 240px; margin: 0 auto; font-size: 0.74rem; }
+    .receipt-80mm { max-width: 320px; margin: 0 auto; font-size: 0.82rem; }
+    .receipt-a4 { max-width: 100%; font-size: 0.9rem; }
 
     .toast-container { position: fixed; bottom: 1rem; right: 1rem; z-index: 80; display: flex; flex-direction: column; gap: 0.45rem; }
-    .toast { background: #0f172a; color: #fff; padding: 0.65rem 0.9rem; border-radius: 10px; font-size: 0.86rem; box-shadow: var(--shadow); }
+    .toast { background: #0f172a; color: #fff; padding: 0.62rem 0.9rem; border-radius: 10px; font-size: 0.85rem; box-shadow: var(--shadow); }
     .toast.success { background: #15803d; }
     .toast.error { background: #b91c1c; }
 
     .mobile-only { display: none; }
-    @media (max-width: 900px) {
+    @media (max-width: 960px) {
+      .pos-layout { grid-template-columns: 1fr; }
       .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .cart-line-controls { grid-template-columns: 1fr 1fr; }
       .mobile-only { display: inline-flex; }
       .sidebar {
         position: fixed;
@@ -318,6 +460,13 @@
       }
       .sidebar.open { transform: translateX(0); }
     }
+
+    @media print {
+      body * { visibility: hidden; }
+      #modal-body, #modal-body * { visibility: visible; }
+      #modal-backdrop { position: static; background: none; padding: 0; }
+      #modal-card { box-shadow: none; max-height: none; width: 100%; max-width: 100%; padding: 0; }
+    }
   </style>
 </head>
 <body>
@@ -329,7 +478,7 @@
       <div class="brand-badge">PWA • NUBE SINCRONIZADA</div>
       <h1>StockPulse Multilocal</h1>
       <p class="muted">
-        Capa 1: Vincula la cuenta Google maestra de tu empresa para sincronizar la base de datos en tiempo real.
+        Capa 1: Vincula la cuenta Google maestra de tu empresa para sincronizar todas tus tiendas en tiempo real.
       </p>
       <div class="info-box">
         <strong>Doble acceso activo:</strong>
@@ -367,7 +516,7 @@
           <label for="login-pin">PIN numérico</label>
           <input id="login-pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="current-password" placeholder="••••" required />
         </div>
-        <button type="submit" class="btn btn-primary btn-lg btn-full">Iniciar turno</button>
+        <button type="submit" class="btn btn-primary btn-lg btn-full">Iniciar turno <kbd class="key-hint">Enter</kbd></button>
       </form>
       <p id="layer2-error" class="error-text"></p>
     </div>
@@ -382,6 +531,7 @@
           <div class="brand-inline">
             <strong id="header-org-name">Organización</strong>
             <span id="header-sync-pill" class="pill pill-ok">Sincronizado</span>
+            <span id="header-cash-status-pill" class="pill pill-warn">Caja cerrada</span>
           </div>
           <div class="sub-meta">
             <span id="header-staff-info">Usuario (Rol)</span> •
@@ -391,73 +541,206 @@
       </div>
 
       <div class="topbar-right">
+        <button id="btn-shortcuts-help" class="btn btn-ghost btn-sm" type="button">⌨️ Atajos <kbd class="key-hint">F1</kbd></button>
         <div id="header-store-switcher">
           <label for="active-store-select" class="sr-only">Tienda activa</label>
           <select id="active-store-select" class="select-sm"></select>
         </div>
-        <button id="btn-lock-session" class="btn btn-outline btn-sm">🔒 Cambiar usuario</button>
+        <button id="btn-lock-session" class="btn btn-outline btn-sm" type="button">🔒 Cambiar usuario <kbd class="key-hint">Alt+L</kbd></button>
       </div>
     </header>
 
     <div class="body-grid">
       <aside id="sidebar" class="sidebar">
         <nav class="nav-list">
-          <button class="nav-item active" type="button">📦 Inventario</button>
+          <button class="nav-item active" data-view="pos" type="button"><span>🛒 Terminal de Ventas</span> <kbd class="key-hint">Alt+1</kbd></button>
+          <button class="nav-item" data-view="inventory" type="button"><span>📦 Inventario y Catálogo</span> <kbd class="key-hint">Alt+2</kbd></button>
+          <button class="nav-item" data-view="cashbox" type="button"><span>💵 Control de Caja</span> <kbd class="key-hint">Alt+3</kbd></button>
+          <button class="nav-item" data-view="sales" type="button"><span>🧾 Ventas, Proformas y Créditos</span> <kbd class="key-hint">Alt+4</kbd></button>
+          <button class="nav-item" data-view="customers" type="button"><span>👥 Clientes</span> <kbd class="key-hint">Alt+5</kbd></button>
+          <button class="nav-item" data-view="reports" type="button"><span>📊 Reportes y Auditoría</span> <kbd class="key-hint">Alt+6</kbd></button>
+          <button class="nav-item" data-view="settings" type="button"><span>⚙️ Tiendas, Personal y Ajustes</span> <kbd class="key-hint">Alt+7</kbd></button>
         </nav>
+
         <div class="sidebar-footer">
           <button id="btn-install-pwa" class="btn btn-secondary btn-sm btn-full hidden" type="button">📲 Instalar aplicación</button>
-          <small class="muted">Sincronización en tiempo real activa.</small>
+          <small class="muted">Atajos activos: <kbd class="key-hint">F2</kbd> Buscar • <kbd class="key-hint">F4</kbd> Espera • <kbd class="key-hint">F9</kbd> Cobrar</small>
         </div>
       </aside>
 
       <main id="main-content" class="main-content">
-        <!-- PESTAÑA INVENTARIO -->
-        <section id="view-inventory">
+        <!-- =============================================================== -->
+        <!-- 1. TERMINAL DE VENTAS (POS)                                     -->
+        <!-- =============================================================== -->
+        <section id="view-pos" class="view active">
+          <div class="pos-layout">
+            <!-- Columna Izquierda: Búsqueda configurable, lista desplegable y visor de producto -->
+            <div class="card">
+              <div class="card-header row-between wrap-gap">
+                <div>
+                  <h2>Terminal de Ventas</h2>
+                  <p class="muted">Selecciona criterio de búsqueda, escanea o elige desde la lista.</p>
+                </div>
+                <div class="row-gap wrap-gap">
+                  <button id="btn-pos-hold-sale" class="btn btn-outline btn-sm" type="button">⏸ En espera <kbd class="key-hint">F4</kbd></button>
+                  <button id="btn-pos-resume-list" class="btn btn-outline btn-sm" type="button">📂 Retomar (<span id="held-sales-count">0</span>)</button>
+                </div>
+              </div>
+
+              <!-- Estilo de búsqueda: Ambos / Nombre / Código de barras -->
+              <div class="row-gap wrap-gap mb-sm">
+                <select id="pos-search-mode" class="select-sm" style="min-width:175px;">
+                  <option value="both">Buscar: Nombre y Código</option>
+                  <option value="name">Solo por Nombre</option>
+                  <option value="barcode">Solo por Código de barras</option>
+                </select>
+                <div style="flex:1;position:relative;min-width:220px;">
+                  <input
+                    id="pos-search-input"
+                    type="text"
+                    placeholder="[F2] Escribe el nombre o escanea el código de barras..."
+                    autocomplete="off"
+                  />
+                  <div id="pos-name-dropdown" class="search-dropdown hidden"></div>
+                </div>
+                <button id="btn-pos-clear-search" class="btn btn-ghost btn-sm" type="button">Limpiar <kbd class="key-hint">Esc</kbd></button>
+              </div>
+
+              <!-- Visor dedicado de fotografía y ficha del producto activo -->
+              <div id="pos-product-spotlight" class="product-spotlight subcard mb-md">
+                <img
+                  id="spotlight-img"
+                  src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><rect width='120' height='120' fill='%23e2e8f0'/><text x='50%' y='52%' dominant-baseline='middle' text-anchor='middle' fill='%2364748b' font-size='12'>Producto</text></svg>"
+                  alt="Vista del producto"
+                  class="spotlight-photo"
+                />
+                <div class="spotlight-details">
+                  <div class="row-between wrap-gap">
+                    <strong id="spotlight-name">Sin producto seleccionado</strong>
+                    <span id="spotlight-stock-badge" class="badge">Stock: -</span>
+                  </div>
+                  <div id="spotlight-meta" class="muted mt-sm">Escanea un código o busca un producto para ver su fotografía y ficha.</div>
+                  <div class="row-between mt-sm">
+                    <strong id="spotlight-price" style="font-size:1.08rem;">$0.00</strong>
+                    <button type="button" id="btn-spotlight-add" class="btn btn-primary btn-sm hidden">+ Agregar al detalle</button>
+                  </div>
+                </div>
+              </div>
+
+              <div id="pos-product-grid" class="pos-grid"></div>
+            </div>
+
+            <!-- Columna Derecha: Detalle de Venta, Carrito Persistente y Cobro -->
+            <div class="card">
+              <div class="card-header row-between wrap-gap">
+                <div>
+                  <h2>Detalle de Venta</h2>
+                  <small class="badge-ok">💾 Guardado automático activo</small>
+                </div>
+                <button id="btn-clear-cart" class="btn btn-danger btn-sm" type="button">Vaciar</button>
+              </div>
+
+              <div class="grid-2">
+                <div class="form-group">
+                  <div class="row-between">
+                    <label for="pos-customer-select">Cliente</label>
+                    <button id="btn-pos-quick-customer" class="link-btn" type="button">+ Nuevo</button>
+                  </div>
+                  <select id="pos-customer-select"></select>
+                </div>
+                <div class="form-group">
+                  <label for="pos-doc-type">Tipo de documento</label>
+                  <select id="pos-doc-type">
+                    <option value="sale">Venta directa (Descuenta stock)</option>
+                    <option value="quote">Proforma / Cotización (No descuenta stock)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group mt-sm">
+                <label for="pos-sale-note">Nota interna / Serie / Entrega (opcional)</label>
+                <input id="pos-sale-note" type="text" placeholder="Observación de entrega, serie o garantía..." />
+              </div>
+
+              <div id="cart-items-container" class="cart-items"></div>
+
+              <div class="totals-box">
+                <div class="tot-row"><span>Subtotal bruto</span><strong id="pos-sub-gross">$0.00</strong></div>
+                <div class="tot-row"><span>Descuentos totales</span><strong id="pos-total-disc" class="text-danger">-$0.00</strong></div>
+                <div class="tot-row"><span>Subtotal neto</span><strong id="pos-sub-net">$0.00</strong></div>
+                <div class="tot-row"><span>IVA</span><strong id="pos-total-tax">$0.00</strong></div>
+                <div class="tot-row grand-total"><span>TOTAL</span><strong id="pos-grand-total">$0.00</strong></div>
+              </div>
+
+              <div id="pos-payment-section" class="stack-md">
+                <div class="grid-2">
+                  <div class="form-group">
+                    <label for="pos-payment-method">Método de pago</label>
+                    <select id="pos-payment-method">
+                      <option value="cash">Efectivo</option>
+                      <option value="transfer">Transferencia</option>
+                      <option value="card">Tarjeta</option>
+                      <option value="credit">Crédito / Saldo pendiente</option>
+                      <option value="mixed">Mixto</option>
+                    </select>
+                  </div>
+                  <div id="pos-cash-box" class="form-group">
+                    <label for="pos-cash-received">Efectivo recibido (Vuelto: <span id="pos-cash-change">$0.00</span>)</label>
+                    <input id="pos-cash-received" type="number" step="0.01" min="0" placeholder="0.00" />
+                  </div>
+                  <div id="pos-credit-box" class="form-group hidden">
+                    <label for="pos-credit-advance">Abono inicial recibido</label>
+                    <input id="pos-credit-advance" type="number" step="0.01" min="0" value="0" />
+                  </div>
+                </div>
+
+                <div id="pos-mixed-box" class="grid-3 hidden">
+                  <div class="form-group"><label for="pay-mixed-cash">Efectivo</label><input id="pay-mixed-cash" type="number" step="0.01" min="0" value="0" /></div>
+                  <div class="form-group"><label for="pay-mixed-transfer">Transferencia</label><input id="pay-mixed-transfer" type="number" step="0.01" min="0" value="0" /></div>
+                  <div class="form-group"><label for="pay-mixed-card">Tarjeta</label><input id="pay-mixed-card" type="number" step="0.01" min="0" value="0" /></div>
+                </div>
+              </div>
+
+              <button id="btn-checkout-sale" class="btn btn-success btn-lg btn-full mt-sm" type="button">
+                ✅ Confirmar y Cobrar <kbd class="key-hint">F9</kbd>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- 2. INVENTARIO Y CATÁLOGO                                        -->
+        <!-- =============================================================== -->
+        <section id="view-inventory" class="view">
           <div class="card">
             <div class="card-header row-between wrap-gap">
               <div>
-                <h2>Inventario por Tienda</h2>
-                <p class="muted">Crea productos, ingresa mercadería, ajusta existencias y gestiona ítems sin control de stock.</p>
+                <h2>Inventario y Catálogo por Tienda</h2>
+                <p class="muted">Gestiona productos con o sin stock, ingresos de mercadería, conteos y transferencias.</p>
               </div>
               <div class="row-gap wrap-gap">
-                <button id="btn-open-new-product" class="btn btn-primary btn-sm" type="button">+ Nuevo producto</button>
+                <button id="btn-open-new-product" class="btn btn-primary btn-sm" type="button">+ Nuevo producto <kbd class="key-hint">Alt+N</kbd></button>
                 <button id="btn-open-incoming-stock" class="btn btn-success btn-sm" type="button">📥 Ingresar mercadería</button>
                 <button id="btn-open-adjust-stock" class="btn btn-outline btn-sm" type="button">⚖️ Ajuste / Conteo</button>
                 <button id="btn-open-transfer-stock" class="btn btn-secondary btn-sm" type="button">🔄 Transferir</button>
               </div>
             </div>
 
-            <!-- Indicadores clave -->
             <div class="kpi-grid">
-              <div class="kpi-card">
-                <span class="muted">Productos activos</span>
-                <strong id="inv-kpi-active-products">0</strong>
-              </div>
-              <div class="kpi-card">
-                <span class="muted">Unidades físicas en stock</span>
-                <strong id="inv-kpi-total-units">0</strong>
-              </div>
-              <button id="inv-kpi-alerts-card" class="kpi-card kpi-clickable" type="button" title="Filtrar stock bajo o agotado">
+              <div class="kpi-card"><span class="muted">Productos activos</span><strong id="inv-kpi-active-products">0</strong></div>
+              <div class="kpi-card"><span class="muted">Unidades físicas en stock</span><strong id="inv-kpi-total-units">0</strong></div>
+              <button id="inv-kpi-alerts-card" class="kpi-card kpi-clickable" type="button">
                 <span class="muted">Alertas (Bajo / Agotado)</span>
                 <strong id="inv-kpi-alerts">0</strong>
               </button>
-              <div class="kpi-card">
-                <span class="muted">Valor en inventario (Venta)</span>
-                <strong id="inv-kpi-sale-value">$0.00</strong>
-              </div>
-              <div id="inv-kpi-cost-card" class="kpi-card admin-only-col">
-                <span class="muted">Valor en inventario (Costo)</span>
-                <strong id="inv-kpi-cost-value">$0.00</strong>
-              </div>
+              <div class="kpi-card"><span class="muted">Valor en inventario (Venta)</span><strong id="inv-kpi-sale-value">$0.00</strong></div>
+              <div id="inv-kpi-cost-card" class="kpi-card admin-only-col"><span class="muted">Valor en inventario (Costo)</span><strong id="inv-kpi-cost-value">$0.00</strong></div>
             </div>
 
-            <!-- Filtros y buscador -->
             <div class="row-between wrap-gap mt-md mb-sm">
               <div class="row-gap wrap-gap">
                 <input id="inv-search-input" class="input-sm" type="text" placeholder="Buscar nombre, SKU o código..." />
-                <select id="inv-category-filter" class="select-sm">
-                  <option value="all">Todas las categorías</option>
-                </select>
+                <select id="inv-category-filter" class="select-sm"><option value="all">Todas las categorías</option></select>
                 <select id="inv-status-filter" class="select-sm">
                   <option value="all">Todos los estados</option>
                   <option value="low_or_out">⚠️ Stock bajo o agotado</option>
@@ -469,8 +752,7 @@
               <button id="btn-inv-reset-filters" class="btn btn-ghost btn-sm" type="button">Limpiar filtros</button>
             </div>
 
-            <!-- Tabla de existencias -->
-            <div class="table-responsive mt-sm">
+            <div class="table-responsive">
               <table class="data-table">
                 <thead>
                   <tr>
@@ -490,12 +772,11 @@
             </div>
           </div>
 
-          <!-- Kardex -->
           <div class="card mt-md">
             <div class="card-header row-between wrap-gap">
               <div>
                 <h3>Kardex de Movimientos</h3>
-                <p class="muted">Solo registra cambios físicos de productos con control de stock.</p>
+                <p class="muted">Historial inmutable de entradas, salidas, ventas y transferencias.</p>
               </div>
               <select id="kardex-type-filter" class="select-sm">
                 <option value="all">Todos los movimientos</option>
@@ -505,10 +786,9 @@
                 <option value="transfer_out">Transferencia salida</option>
                 <option value="transfer_in">Transferencia entrada</option>
                 <option value="sale_out">Venta</option>
-                <option value="sale_void_in">Anulación venta</option>
+                <option value="sale_void_in">Anulación / Devolución</option>
               </select>
             </div>
-
             <div class="table-responsive">
               <table class="data-table">
                 <thead>
@@ -521,10 +801,281 @@
                     <th>Delta</th>
                     <th>Resultante</th>
                     <th>Responsable</th>
-                    <th>Motivo</th>
+                    <th>Motivo / Doc.</th>
                   </tr>
                 </thead>
                 <tbody id="kardex-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- 3. CONTROL DE CAJA (APERTURA, GASTOS MENORES Y ARQUEO)          -->
+        <!-- =============================================================== -->
+        <section id="view-cashbox" class="view">
+          <div class="card">
+            <div class="card-header row-between wrap-gap">
+              <div>
+                <h2>Control de Caja y Arqueo de Turno</h2>
+                <p class="muted">Registra apertura de fondo inicial, gastos menores en efectivo y cierre con arqueo.</p>
+              </div>
+              <div class="row-gap wrap-gap">
+                <button id="btn-open-cash-shift" class="btn btn-success btn-sm" type="button">🟢 Abrir turno de caja</button>
+                <button id="btn-add-cash-expense" class="btn btn-outline btn-sm" type="button">💸 Registrar gasto / movimiento</button>
+                <button id="btn-close-cash-shift" class="btn btn-danger btn-sm" type="button">🔒 Cerrar y arquear caja</button>
+              </div>
+            </div>
+
+            <div class="kpi-grid">
+              <div class="kpi-card"><span class="muted">Estado turno actual</span><strong id="cb-status">Cerrada</strong></div>
+              <div class="kpi-card"><span class="muted">Fondo inicial</span><strong id="cb-opening">$0.00</strong></div>
+              <div class="kpi-card"><span class="muted">Ventas efectivo turno</span><strong id="cb-cash-sales">$0.00</strong></div>
+              <div class="kpi-card"><span class="muted">Gastos / Salidas caja</span><strong id="cb-expenses">$0.00</strong></div>
+              <div class="kpi-card"><span class="muted">Efectivo esperado en gaveta</span><strong id="cb-expected">$0.00</strong></div>
+            </div>
+
+            <h3 class="mt-md">Historial de Turnos y Arqueos</h3>
+            <div class="table-responsive mt-sm">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Apertura</th>
+                    <th>Cierre</th>
+                    <th>Tienda</th>
+                    <th>Cajero</th>
+                    <th>Fondo Inicial</th>
+                    <th>Esperado</th>
+                    <th>Contado</th>
+                    <th>Diferencia</th>
+                    <th>Estado</th>
+                  </tr>
+                </thead>
+                <tbody id="cashbox-shifts-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- 4. VENTAS, PROFORMAS Y CRÉDITOS / ABONOS                        -->
+        <!-- =============================================================== -->
+        <section id="view-sales" class="view">
+          <div class="card">
+            <div class="card-header row-between wrap-gap">
+              <div>
+                <h2>Historial de Ventas, Proformas y Créditos</h2>
+                <p class="muted">Consulta comprobantes, convierte proformas en venta, registra abonos o gestiona devoluciones.</p>
+              </div>
+              <div class="row-gap wrap-gap">
+                <select id="sales-doc-filter" class="select-sm">
+                  <option value="all">Todos los documentos</option>
+                  <option value="sale">Ventas completadas</option>
+                  <option value="credit">Con saldo pendiente (Crédito)</option>
+                  <option value="quote">Proformas / Cotizaciones</option>
+                  <option value="voided">Anuladas</option>
+                </select>
+                <input id="sales-search-input" class="input-sm" type="text" placeholder="Buscar comprobante o cliente..." />
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Documento</th>
+                    <th>Fecha</th>
+                    <th>Tienda</th>
+                    <th>Cliente</th>
+                    <th>Vendedor</th>
+                    <th>Pago</th>
+                    <th>Total</th>
+                    <th>Saldo</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="sales-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- 5. CLIENTES                                                     -->
+        <!-- =============================================================== -->
+        <section id="view-customers" class="view">
+          <div class="card">
+            <div class="card-header row-between wrap-gap">
+              <div>
+                <h2>Directorio de Clientes</h2>
+                <p class="muted">Datos de contacto, cupo de crédito e historial de compras por cliente.</p>
+              </div>
+              <div class="row-gap wrap-gap">
+                <input id="cust-search-input" class="input-sm" type="text" placeholder="Buscar nombre, RUC/Cédula o teléfono..." />
+                <button id="btn-new-customer" class="btn btn-primary btn-sm" type="button">+ Nuevo cliente</button>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Cliente / Razón Social</th>
+                    <th>RUC / Cédula</th>
+                    <th>Teléfono / WhatsApp</th>
+                    <th>Correo</th>
+                    <th>Cupo Crédito</th>
+                    <th>Saldo Pendiente</th>
+                    <th>Compras</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="customers-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- 6. REPORTES, ROTACIÓN Y BITÁCORA DE AUDITORÍA                   -->
+        <!-- =============================================================== -->
+        <section id="view-reports" class="view">
+          <div class="card">
+            <div class="card-header row-between wrap-gap">
+              <div>
+                <h2>Reportes Históricos, Rentabilidad y Auditoría</h2>
+                <p class="muted">Resúmenes diarios, mensuales y anuales con exportación y bitácora de acciones.</p>
+              </div>
+              <div class="row-gap wrap-gap">
+                <select id="rep-period" class="select-sm">
+                  <option value="daily">Diario</option>
+                  <option value="monthly">Mensual</option>
+                  <option value="annual">Anual</option>
+                </select>
+                <input id="rep-date-val" type="date" class="input-sm" style="min-width:150px;" />
+                <select id="rep-store-filter" class="select-sm"><option value="all">Todas las tiendas</option></select>
+                <button id="btn-export-backup" class="btn btn-outline btn-sm" type="button">⬇️ Exportar CSV</button>
+              </div>
+            </div>
+
+            <div class="kpi-grid">
+              <div class="kpi-card"><span class="muted">Ventas válidas</span><strong id="rep-count">0</strong></div>
+              <div class="kpi-card"><span class="muted">Ingresos totales</span><strong id="rep-revenue">$0.00</strong></div>
+              <div class="kpi-card admin-only-col"><span class="muted">Costo mercadería</span><strong id="rep-cost">$0.00</strong></div>
+              <div class="kpi-card admin-only-col"><span class="muted">Utilidad neta</span><strong id="rep-profit">$0.00</strong></div>
+            </div>
+
+            <div class="grid-2 mt-md">
+              <div class="subcard">
+                <h4>Productos Más Vendidos (Período)</h4>
+                <div class="table-responsive mt-sm">
+                  <table class="data-table">
+                    <thead><tr><th>Producto</th><th>Unidades</th><th>Facturado</th></tr></thead>
+                    <tbody id="rep-top-products"></tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="subcard">
+                <h4>Ventas por Vendedor (Período)</h4>
+                <div class="table-responsive mt-sm">
+                  <table class="data-table">
+                    <thead><tr><th>Usuario</th><th>Ventas</th><th>Total</th></tr></thead>
+                    <tbody id="rep-by-staff"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <div class="subcard mt-md">
+              <h4>Bitácora de Auditoría</h4>
+              <div class="table-responsive mt-sm">
+                <table class="data-table">
+                  <thead><tr><th>Fecha / Hora</th><th>Usuario</th><th>Acción</th><th>Detalle</th></tr></thead>
+                  <tbody id="audit-logs-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- 7. TIENDAS, PERSONAL CON PERMISOS FINOS Y AJUSTES               -->
+        <!-- =============================================================== -->
+        <section id="view-settings" class="view">
+          <div class="grid-2">
+            <!-- Ajustes generales e impresión -->
+            <div class="card">
+              <h3>Configuración General e Impresión</h3>
+              <form id="org-settings-form" class="stack-md mt-sm">
+                <div class="form-group">
+                  <label for="set-org-name">Nombre de la empresa</label>
+                  <input id="set-org-name" type="text" required />
+                </div>
+                <div class="grid-3">
+                  <div class="form-group">
+                    <label for="set-currency">Moneda</label>
+                    <input id="set-currency" type="text" maxlength="4" value="$" />
+                  </div>
+                  <div class="form-group">
+                    <label for="set-tax">IVA por defecto (%)</label>
+                    <input id="set-tax" type="number" step="0.01" min="0" value="15" />
+                  </div>
+                  <div class="form-group">
+                    <label for="set-max-disc">Tope desc. cajero (%)</label>
+                    <input id="set-max-disc" type="number" step="0.5" min="0" max="100" value="15" />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="set-receipt-format">Formato de impresión de comprobantes</label>
+                  <select id="set-receipt-format">
+                    <option value="80mm">Ticket Térmico 80 mm</option>
+                    <option value="58mm">Ticket Térmico 58 mm</option>
+                    <option value="a4">Hoja Completa A4</option>
+                  </select>
+                </div>
+                <button type="submit" class="btn btn-primary btn-sm">Guardar configuración</button>
+              </form>
+            </div>
+
+            <!-- Tiendas / Sucursales -->
+            <div class="card">
+              <div class="row-between">
+                <h3>Tiendas y Bodegas</h3>
+                <button id="btn-new-store" class="btn btn-primary btn-sm" type="button">+ Nueva tienda</button>
+              </div>
+              <div class="table-responsive mt-sm">
+                <table class="data-table">
+                  <thead><tr><th>Nombre</th><th>Código</th><th>Teléfono</th><th>Estado</th><th>Acciones</th></tr></thead>
+                  <tbody id="stores-table-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Usuarios y Permisos Individuales -->
+          <div class="card mt-md">
+            <div class="row-between wrap-gap">
+              <div>
+                <h3>Trabajadores, Roles y Permisos Personalizados</h3>
+                <p class="muted">Define el rol base y activa o desactiva exactamente qué puede hacer cada trabajador.</p>
+              </div>
+              <button id="btn-new-staff" class="btn btn-primary btn-sm" type="button">+ Nuevo trabajador</button>
+            </div>
+            <div class="table-responsive mt-sm">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Nombre</th>
+                    <th>Usuario</th>
+                    <th>Rol</th>
+                    <th>Tienda</th>
+                    <th>Permisos activos</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="staff-table-body"></tbody>
               </table>
             </div>
           </div>
@@ -538,7 +1089,7 @@
     <div id="modal-card" class="modal-card">
       <div class="modal-header row-between">
         <h3 id="modal-title">Detalle</h3>
-        <button id="btn-modal-close" class="btn btn-ghost btn-sm" type="button">✕</button>
+        <button id="btn-modal-close" class="btn btn-ghost btn-sm" type="button">✕ <kbd class="key-hint">Esc</kbd></button>
       </div>
       <div id="modal-body" class="modal-body"></div>
       <div id="modal-footer" class="modal-footer"></div>
@@ -565,8 +1116,53 @@
     db.enablePersistence({ synchronizeTabs: true }).catch(() => {});
 
     // =========================================================================
-    // 2. HASH PIN Y SESIÓN DE CAPA 2
+    // 2. HASH PIN, PERMISOS POR TRABAJADOR Y SESIÓN DE CAPA 2
     // =========================================================================
+    const DEFAULT_ROLE_PERMS = {
+      admin: {
+        canSell: true,
+        canManageProducts: true,
+        canAdjustStock: true,
+        canTransferStock: true,
+        canVoidSales: true,
+        canViewReports: true,
+        canManageCustomers: true,
+        canManageSettings: true
+      },
+      cashier: {
+        canSell: true,
+        canManageProducts: false,
+        canAdjustStock: false,
+        canTransferStock: false,
+        canVoidSales: false,
+        canViewReports: false,
+        canManageCustomers: true,
+        canManageSettings: false
+      },
+      warehouse: {
+        canSell: false,
+        canManageProducts: true,
+        canAdjustStock: true,
+        canTransferStock: true,
+        canVoidSales: false,
+        canViewReports: false,
+        canManageCustomers: false,
+        canManageSettings: false
+      }
+    };
+
+    function resolveUserPermissions(staffUser) {
+      if (staffUser?.role === 'admin') return { ...DEFAULT_ROLE_PERMS.admin };
+      const base = DEFAULT_ROLE_PERMS[staffUser?.role] || DEFAULT_ROLE_PERMS.cashier;
+      return { ...base, ...(staffUser?.permissions || {}) };
+    }
+
+    function hasPerm(permKey) {
+      if (!AppState.staffSession) return false;
+      if (AppState.staffSession.role === 'admin') return true;
+      return Boolean(AppState.staffSession.permissions?.[permKey]);
+    }
+
     const CryptoAuth = {
       async hashPin(orgId, username, pin) {
         const msg = `${orgId}:${String(username || '').trim().toLowerCase()}:${String(pin || '').trim()}`;
@@ -582,6 +1178,7 @@
           role: staffUser.role,
           assignedStoreId: staffUser.assignedStoreId || null,
           multiStoreAccess: Boolean(staffUser.multiStoreAccess),
+          permissions: resolveUserPermissions(staffUser),
           activeStoreId
         };
         sessionStorage.setItem(`pos_staff_session__${orgId}`, JSON.stringify(s));
@@ -596,13 +1193,14 @@
     };
 
     // =========================================================================
-    // 3. ESTADO, UTILIDADES Y SERVICIO FIRESTORE
+    // 3. ESTADO GLOBAL, UTILIDADES Y CARRITO PERSISTENTE
     // =========================================================================
     const AppState = {
       googleUser: null,
       orgId: null,
       orgData: { name: 'Mi Empresa', maxManualDiscountPct: 15, taxRateDefault: 15, currencySymbol: '$', receiptFormat: '80mm' },
       staffSession: null,
+      currentView: 'pos',
       stores: [],
       staffUsers: [],
       products: [],
@@ -610,6 +1208,10 @@
       kardex: [],
       customers: [],
       sales: [],
+      cashShifts: [],
+      auditLogs: [],
+      cart: [],
+      selectedSpotlightProductId: null,
       unsubscribes: []
     };
 
@@ -654,6 +1256,38 @@
         ? Number(rec.minStock)
         : Number(product.defaultMinStock ?? 5);
     }
+
+    function localDateKeys(d = new Date()) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return { dateKey: `${y}-${m}-${day}`, monthKey: `${y}-${m}`, yearKey: `${y}` };
+    }
+
+    const CartStore = {
+      key() {
+        return `sp_cart__${AppState.orgId}__${getActiveStoreId()}__${AppState.staffSession?.staffUserId || 'anon'}`;
+      },
+      heldKey() {
+        return `sp_held__${AppState.orgId}__${getActiveStoreId()}`;
+      },
+      save(data) {
+        if (!AppState.orgId) return;
+        localStorage.setItem(this.key(), JSON.stringify(data));
+      },
+      load() {
+        try { return JSON.parse(localStorage.getItem(this.key()) || 'null'); } catch { return null; }
+      },
+      clear() {
+        localStorage.removeItem(this.key());
+      },
+      getHeldList() {
+        try { return JSON.parse(localStorage.getItem(this.heldKey()) || '[]'); } catch { return []; }
+      },
+      saveHeldList(list) {
+        localStorage.setItem(this.heldKey(), JSON.stringify(list));
+      }
+    };
 
     const UI = {
       toast(msg, type = 'info') {
@@ -702,8 +1336,22 @@
       }
     };
 
+    // =========================================================================
+    // 4. SERVICIO FIRESTORE (SINCRONIZACIÓN EN TIEMPO REAL)
+    // =========================================================================
     const DBService = {
       orgRef(orgId) { return db.collection('orgs').doc(orgId); },
+
+      async logAudit(action, detail) {
+        if (!AppState.orgId || !AppState.staffSession) return;
+        await this.orgRef(AppState.orgId).collection('auditLogs').add({
+          date: firebase.firestore.FieldValue.serverTimestamp(),
+          staffUserId: AppState.staffSession.staffUserId,
+          staffUsername: AppState.staffSession.username,
+          action,
+          detail
+        });
+      },
 
       async ensureOrganizationAndDefaultAdmin(user) {
         const orgId = `org_${user.uid}`;
@@ -737,6 +1385,7 @@
             pinHash,
             assignedStoreId: null,
             multiStoreAccess: true,
+            permissions: { ...DEFAULT_ROLE_PERMS.admin },
             active: true,
             createdAt: firebase.firestore.FieldValue.serverTimestamp(),
             updatedAt: firebase.firestore.FieldValue.serverTimestamp()
@@ -761,7 +1410,9 @@
           }),
           ref.collection('kardex').orderBy('date', 'desc').limit(300).onSnapshot((qs) => { AppState.kardex = qs.docs.map((d) => ({ id: d.id, ...d.data() })); onDataChanged('kardex'); }),
           ref.collection('customers').onSnapshot((qs) => { AppState.customers = qs.docs.map((d) => ({ id: d.id, ...d.data() })); onDataChanged('customers'); }),
-          ref.collection('sales').orderBy('createdAt', 'desc').limit(500).onSnapshot((qs) => { AppState.sales = qs.docs.map((d) => ({ id: d.id, ...d.data() })); onDataChanged('sales'); })
+          ref.collection('sales').orderBy('createdAt', 'desc').limit(500).onSnapshot((qs) => { AppState.sales = qs.docs.map((d) => ({ id: d.id, ...d.data() })); onDataChanged('sales'); }),
+          ref.collection('cashShifts').orderBy('openedAt', 'desc').limit(100).onSnapshot((qs) => { AppState.cashShifts = qs.docs.map((d) => ({ id: d.id, ...d.data() })); onDataChanged('cashShifts'); }),
+          ref.collection('auditLogs').orderBy('date', 'desc').limit(150).onSnapshot((qs) => { AppState.auditLogs = qs.docs.map((d) => ({ id: d.id, ...d.data() })); onDataChanged('auditLogs'); })
         ];
         AppState.unsubscribes.push(...subs);
       },
@@ -777,6 +1428,7 @@
 
         if (productId) {
           await col.doc(productId).update(data);
+          await this.logAudit('Editar producto', `${data.name} (SKU: ${data.sku})`);
           return productId;
         }
 
@@ -815,6 +1467,7 @@
             transferId: null
           });
         }
+        await this.logAudit('Crear producto', `${data.name} (${data.trackStock ? 'Con stock' : 'No lleva stock'})`);
         return prodRef.id;
       },
 
@@ -837,53 +1490,32 @@
 
           if (mode === 'purchase_in') {
             if (numVal <= 0) throw new Error('La cantidad de mercadería debe ser mayor a 0.');
-            delta = numVal;
-            nextStock = prevStock + delta;
-            type = 'purchase_in';
+            delta = numVal; nextStock = prevStock + delta; type = 'purchase_in';
           } else if (mode === 'manual_out') {
             if (numVal <= 0) throw new Error('La cantidad debe ser mayor a 0.');
             if (prevStock - numVal < 0) throw new Error(`Stock insuficiente (${prevStock} disponibles).`);
-            delta = -numVal;
-            nextStock = prevStock + delta;
-            type = 'manual_out';
+            delta = -numVal; nextStock = prevStock + delta; type = 'manual_out';
           } else if (mode === 'count_adj') {
             if (numVal < 0) throw new Error('El stock no puede ser negativo.');
-            nextStock = numVal;
-            delta = nextStock - prevStock;
-            type = 'count_adj';
+            nextStock = numVal; delta = nextStock - prevStock; type = 'count_adj';
           }
 
           if (newCostPrice !== undefined && newCostPrice !== '' && !Number.isNaN(Number(newCostPrice))) {
             tx.update(prodRef, { costPrice: Math.max(0, Number(newCostPrice)), updatedAt: firebase.firestore.FieldValue.serverTimestamp() });
           }
 
-          tx.set(invRef, {
-            storeId,
-            productId,
-            stock: nextStock,
-            minStock: nextMin,
-            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-          }, { merge: true });
-
+          tx.set(invRef, { storeId, productId, stock: nextStock, minStock: nextMin, updatedAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true });
           tx.set(kRef, {
             date: firebase.firestore.FieldValue.serverTimestamp(),
-            storeId,
-            storeName: getStoreName(storeId),
-            productId,
-            productName: product.name,
-            barcode: product.barcode || '',
-            sku: product.sku || '',
-            type,
-            previousStock: prevStock,
-            delta,
-            resultingStock: nextStock,
+            storeId, storeName: getStoreName(storeId),
+            productId, productName: product.name, barcode: product.barcode || '', sku: product.sku || '',
+            type, previousStock: prevStock, delta, resultingStock: nextStock,
             reason: reason || (mode === 'purchase_in' ? 'Ingreso de mercadería' : 'Ajuste de inventario'),
-            staffUserId: staffSession.staffUserId,
-            staffUsername: staffSession.username,
-            staffRole: staffSession.role,
+            staffUserId: staffSession.staffUserId, staffUsername: staffSession.username, staffRole: staffSession.role,
             transferId: null
           });
         });
+        await this.logAudit('Movimiento inventario', `${product.name} (${mode}) en ${getStoreName(storeId)}`);
       },
 
       async transferBetweenStores({ orgId, fromStoreId, toStoreId, productId, qty, notes, staffSession }) {
@@ -910,35 +1542,137 @@
           tx.set(fromRef, { storeId: fromStoreId, productId, stock: prevF - numQty, updatedAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true });
           tx.set(toRef, { storeId: toStoreId, productId, stock: prevT + numQty, updatedAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true });
           tx.set(trRef, {
-            fromStoreId,
-            fromStoreName: getStoreName(fromStoreId),
-            toStoreId,
-            toStoreName: getStoreName(toStoreId),
+            fromStoreId, fromStoreName: getStoreName(fromStoreId),
+            toStoreId, toStoreName: getStoreName(toStoreId),
             items: [{ productId, productName: product.name, sku: product.sku, qty: numQty }],
             notes: notes || '',
-            createdByStaffId: staffSession.staffUserId,
-            createdByStaffName: staffSession.fullName,
+            createdByStaffId: staffSession.staffUserId, createdByStaffName: staffSession.fullName,
             createdAt: firebase.firestore.FieldValue.serverTimestamp()
           });
           const base = {
             date: firebase.firestore.FieldValue.serverTimestamp(),
-            productId,
-            productName: product.name,
-            barcode: product.barcode || '',
-            sku: product.sku || '',
-            staffUserId: staffSession.staffUserId,
-            staffUsername: staffSession.username,
-            staffRole: staffSession.role,
+            productId, productName: product.name, barcode: product.barcode || '', sku: product.sku || '',
+            staffUserId: staffSession.staffUserId, staffUsername: staffSession.username, staffRole: staffSession.role,
             transferId: trRef.id
           };
           tx.set(kOut, { ...base, storeId: fromStoreId, storeName: getStoreName(fromStoreId), type: 'transfer_out', previousStock: prevF, delta: -numQty, resultingStock: prevF - numQty, reason: notes || `Envío a ${getStoreName(toStoreId)}` });
           tx.set(kIn, { ...base, storeId: toStoreId, storeName: getStoreName(toStoreId), type: 'transfer_in', previousStock: prevT, delta: numQty, resultingStock: prevT + numQty, reason: notes || `Recepción desde ${getStoreName(fromStoreId)}` });
         });
+        await this.logAudit('Transferencia', `${numQty}x ${product.name}: ${getStoreName(fromStoreId)} -> ${getStoreName(toStoreId)}`);
+      },
+
+      async registerDocument({ orgId, storeId, docType, staffSession, customer, note, items, totals, paymentMethod, paymentBreakdown, paidAmount }) {
+        if (!items.length) throw new Error('Agrega al menos un producto.');
+        const now = new Date();
+        const keys = localDateKeys(now);
+        const prefix = docType === 'quote' ? 'PRO' : 'VTA';
+        const receiptNumber = `${prefix}-${keys.dateKey.replace(/-/g, '')}-${String(Math.floor(1000 + Math.random() * 9000))}`;
+        const saleRef = this.orgRef(orgId).collection('sales').doc();
+
+        const isQuote = docType === 'quote';
+        const balanceDue = isQuote ? 0 : Math.max(0, Number((totals.totalAmount - paidAmount).toFixed(2)));
+        const status = isQuote ? 'quote' : (balanceDue > 0 ? 'credit' : 'completed');
+
+        const saleDoc = {
+          receiptNumber,
+          docType,
+          createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+          ...keys,
+          storeId,
+          storeName: getStoreName(storeId),
+          staffUserId: staffSession.staffUserId,
+          staffUsername: staffSession.username,
+          staffName: staffSession.fullName,
+          customerId: customer?.id || null,
+          customerSnapshot: customer ? { name: customer.name, taxId: customer.taxId || '', phone: customer.phone || '', email: customer.email || '' } : { name: 'Consumidor Final', taxId: '9999999999', phone: '', email: '' },
+          note: note || '',
+          items,
+          ...totals,
+          paymentMethod: isQuote ? 'quote' : paymentMethod,
+          paymentBreakdown: isQuote ? { cash: 0, transfer: 0, card: 0 } : paymentBreakdown,
+          paidAmount: isQuote ? 0 : Number(paidAmount.toFixed(2)),
+          balanceDue,
+          status
+        };
+
+        if (isQuote) {
+          await saleRef.set(saleDoc);
+          await this.logAudit('Proforma creada', `${receiptNumber} por ${formatMoney(totals.totalAmount)}`);
+          return { id: saleRef.id, ...saleDoc };
+        }
+
+        await db.runTransaction(async (tx) => {
+          const stockItems = items.filter((it) => it.trackStock !== false);
+          const invRefs = stockItems.map((it) => this.orgRef(orgId).collection('storeInventory').doc(`${storeId}_${it.productId}`));
+          const snaps = await Promise.all(invRefs.map((r) => tx.get(r)));
+
+          stockItems.forEach((it, idx) => {
+            const prev = snaps[idx].exists ? Number(snaps[idx].data().stock || 0) : 0;
+            if (prev < it.qty) throw new Error(`Stock insuficiente para ${it.name} (${prev} disp.).`);
+          });
+
+          tx.set(saleRef, saleDoc);
+
+          stockItems.forEach((it, idx) => {
+            const prev = snaps[idx].exists ? Number(snaps[idx].data().stock || 0) : 0;
+            const next = prev - it.qty;
+            tx.set(invRefs[idx], { storeId, productId: it.productId, stock: next, updatedAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true });
+            tx.set(this.orgRef(orgId).collection('kardex').doc(), {
+              date: firebase.firestore.FieldValue.serverTimestamp(),
+              storeId, storeName: getStoreName(storeId),
+              productId: it.productId, productName: it.name, barcode: it.barcode || '', sku: it.sku || '',
+              type: 'sale_out', previousStock: prev, delta: -it.qty, resultingStock: next,
+              reason: `Venta ${receiptNumber}`,
+              staffUserId: staffSession.staffUserId, staffUsername: staffSession.username, staffRole: staffSession.role,
+              transferId: null
+            });
+          });
+        });
+
+        await this.logAudit('Venta registrada', `${receiptNumber} por ${formatMoney(totals.totalAmount)}`);
+        return { id: saleRef.id, ...saleDoc };
+      },
+
+      async voidOrReturnSale({ orgId, sale, reason, staffSession }) {
+        if (!sale || sale.status === 'voided' || sale.status === 'quote') throw new Error('Este documento no se puede anular.');
+        const saleRef = this.orgRef(orgId).collection('sales').doc(sale.id);
+
+        await db.runTransaction(async (tx) => {
+          const sSnap = await tx.get(saleRef);
+          if (!sSnap.exists || sSnap.data().status === 'voided') throw new Error('La venta ya fue anulada.');
+
+          const stockItems = (sale.items || []).filter((it) => it.trackStock !== false);
+          const invRefs = stockItems.map((it) => this.orgRef(orgId).collection('storeInventory').doc(`${sale.storeId}_${it.productId}`));
+          const snaps = await Promise.all(invRefs.map((r) => tx.get(r)));
+
+          tx.update(saleRef, {
+            status: 'voided',
+            balanceDue: 0,
+            voidInfo: { reason: reason || 'Anulación / Devolución total', voidedByStaffId: staffSession.staffUserId, voidedByStaffName: staffSession.fullName, voidedAt: firebase.firestore.FieldValue.serverTimestamp() }
+          });
+
+          stockItems.forEach((it, idx) => {
+            const prev = snaps[idx].exists ? Number(snaps[idx].data().stock || 0) : 0;
+            const next = prev + it.qty;
+            tx.set(invRefs[idx], { storeId: sale.storeId, productId: it.productId, stock: next, updatedAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true });
+            tx.set(this.orgRef(orgId).collection('kardex').doc(), {
+              date: firebase.firestore.FieldValue.serverTimestamp(),
+              storeId: sale.storeId, storeName: sale.storeName,
+              productId: it.productId, productName: it.name, barcode: it.barcode || '', sku: it.sku || '',
+              type: 'sale_void_in', previousStock: prev, delta: it.qty, resultingStock: next,
+              reason: `Anulación/Devolución ${sale.receiptNumber}: ${reason || ''}`,
+              staffUserId: staffSession.staffUserId, staffUsername: staffSession.username, staffRole: staffSession.role,
+              transferId: null
+            });
+          });
+        });
+
+        await this.logAudit('Anulación de venta', `${sale.receiptNumber} — Motivo: ${reason || 'Sin motivo'}`);
       }
     };
 
     // =========================================================================
-    // 4. CONTROL DE SESIÓN Y PESTAÑA INVENTARIO
+    // 5. CONTROLADOR DE INTERFAZ, ATAJOS DE TECLADO Y MÓDULOS
     // =========================================================================
     (() => {
       let deferredInstallPrompt = null;
@@ -961,6 +1695,103 @@
       document.getElementById('modal-backdrop').addEventListener('click', (e) => { if (e.target.id === 'modal-backdrop') UI.closeModal(); });
       document.getElementById('btn-mobile-menu').addEventListener('click', () => document.getElementById('sidebar').classList.toggle('open'));
 
+      // NAVEGACIÓN ENTRE VISTAS
+      function switchView(viewName) {
+        AppState.currentView = viewName;
+        document.querySelectorAll('.nav-item').forEach((btn) => btn.classList.toggle('active', btn.dataset.view === viewName));
+        document.querySelectorAll('.view').forEach((v) => v.classList.toggle('active', v.id === `view-${viewName}`));
+        document.getElementById('sidebar').classList.remove('open');
+        renderCurrentView();
+      }
+
+      document.querySelectorAll('.nav-item').forEach((btn) => {
+        btn.addEventListener('click', () => switchView(btn.dataset.view));
+      });
+
+      // ATAJOS DE TECLADO GLOBALES Y VISIBLES
+      document.addEventListener('keydown', (e) => {
+        if (!AppState.staffSession) return;
+        const modalOpen = !document.getElementById('modal-backdrop').classList.contains('hidden');
+
+        if (e.key === 'Escape') {
+          if (modalOpen) { UI.closeModal(); return; }
+          document.getElementById('pos-name-dropdown')?.classList.add('hidden');
+          if (AppState.currentView === 'pos') {
+            const inp = document.getElementById('pos-search-input');
+            if (inp && inp.value) { inp.value = ''; renderPOS(); }
+          }
+          return;
+        }
+
+        if (e.key === 'F1') {
+          e.preventDefault();
+          openShortcutsModal();
+          return;
+        }
+
+        if (e.altKey && e.key.toLowerCase() === 'l') {
+          e.preventDefault();
+          document.getElementById('btn-lock-session').click();
+          return;
+        }
+
+        if (e.altKey && ['1', '2', '3', '4', '5', '6', '7'].includes(e.key)) {
+          e.preventDefault();
+          const map = { '1': 'pos', '2': 'inventory', '3': 'cashbox', '4': 'sales', '5': 'customers', '6': 'reports', '7': 'settings' };
+          const target = map[e.key];
+          const navBtn = document.querySelector(`.nav-item[data-view="${target}"]`);
+          if (navBtn && !navBtn.classList.contains('hidden')) switchView(target);
+          return;
+        }
+
+        if (e.altKey && e.key.toLowerCase() === 'n' && hasPerm('canManageProducts')) {
+          e.preventDefault();
+          openProductModal(null);
+          return;
+        }
+
+        if (modalOpen) return;
+
+        if (e.key === 'F2') {
+          e.preventDefault();
+          if (AppState.currentView !== 'pos') switchView('pos');
+          setTimeout(() => document.getElementById('pos-search-input')?.focus(), 40);
+          return;
+        }
+
+        if (e.key === 'F4' && AppState.currentView === 'pos') {
+          e.preventDefault();
+          document.getElementById('btn-pos-hold-sale')?.click();
+          return;
+        }
+
+        if (e.key === 'F9' && AppState.currentView === 'pos') {
+          e.preventDefault();
+          document.getElementById('btn-checkout-sale')?.click();
+        }
+      });
+
+      function openShortcutsModal() {
+        UI.openModal({
+          title: 'Guía Rápida de Atajos de Teclado',
+          bodyHtml: `
+            <div class="stack-md">
+              <div class="row-between"><span>Mostrar esta guía de atajos</span><kbd class="key-hint">F1</kbd></div>
+              <div class="row-between"><span>Ir a Terminal de Ventas y enfocar buscador</span><kbd class="key-hint">F2</kbd></div>
+              <div class="row-between"><span>Poner venta actual en espera</span><kbd class="key-hint">F4</kbd></div>
+              <div class="row-between"><span>Confirmar y cobrar venta en curso</span><kbd class="key-hint">F9</kbd></div>
+              <div class="row-between"><span>Crear nuevo producto rápido</span><kbd class="key-hint">Alt + N</kbd></div>
+              <div class="row-between"><span>Bloquear / Cambiar de usuario</span><kbd class="key-hint">Alt + L</kbd></div>
+              <div class="row-between"><span>Cambiar entre pestañas (1 a 7)</span><kbd class="key-hint">Alt + 1..7</kbd></div>
+              <div class="row-between"><span>Cerrar ventana o limpiar búsqueda</span><kbd class="key-hint">Esc</kbd></div>
+            </div>
+          `,
+          footerHtml: `<button class="btn btn-primary btn-sm" onclick="document.getElementById('btn-modal-close').click()">Entendido</button>`
+        });
+      }
+      document.getElementById('btn-shortcuts-help').addEventListener('click', openShortcutsModal);
+
+      // CAPA 1 Y CAPA 2 AUTH
       document.getElementById('btn-google-login').addEventListener('click', async () => {
         document.getElementById('layer1-status').textContent = 'Conectando con Google...';
         try {
@@ -978,9 +1809,7 @@
 
       auth.onAuthStateChanged(async (user) => {
         if (!user) {
-          AppState.googleUser = null;
-          AppState.orgId = null;
-          AppState.staffSession = null;
+          AppState.googleUser = null; AppState.orgId = null; AppState.staffSession = null;
           clearSubscriptions();
           showScreen('layer1');
           return;
@@ -990,13 +1819,14 @@
         AppState.orgId = orgId;
         DBService.subscribeOrgData(orgId, () => {
           if (!AppState.staffSession) renderLayer2Users();
-          else renderInventoryApp();
+          else renderAllChromeAndView();
         });
         const existing = CryptoAuth.loadStaffSession(orgId);
         if (existing) {
           AppState.staffSession = existing;
+          restorePersistedCart();
           showScreen('app');
-          renderInventoryApp();
+          renderAllChromeAndView();
         } else {
           showScreen('layer2');
           renderLayer2Users();
@@ -1036,8 +1866,10 @@
         const storeId = u.multiStoreAccess ? (activeStores[0]?.id || '') : (u.assignedStoreId || activeStores[0]?.id || '');
         AppState.staffSession = CryptoAuth.saveStaffSession(AppState.orgId, u, storeId);
         document.getElementById('staff-login-form').reset();
+        restorePersistedCart();
         showScreen('app');
-        renderInventoryApp();
+        if (!hasPerm('canSell')) switchView('inventory');
+        else switchView('pos');
       });
 
       document.getElementById('btn-lock-session').addEventListener('click', () => {
@@ -1053,12 +1885,584 @@
         sess.activeStoreId = e.target.value;
         CryptoAuth.saveStaffSession(
           AppState.orgId,
-          { id: sess.staffUserId, username: sess.username, fullName: sess.fullName, role: sess.role, assignedStoreId: sess.assignedStoreId, multiStoreAccess: sess.multiStoreAccess },
+          { id: sess.staffUserId, username: sess.username, fullName: sess.fullName, role: sess.role, assignedStoreId: sess.assignedStoreId, multiStoreAccess: sess.multiStoreAccess, permissions: sess.permissions },
           sess.activeStoreId
         );
-        renderInventoryApp();
+        restorePersistedCart();
+        renderAllChromeAndView();
       });
 
+      function renderAllChromeAndView() {
+        const sess = AppState.staffSession;
+        if (!sess) return;
+        const isAdmin = sess.role === 'admin';
+        const storeId = getActiveStoreId();
+
+        document.getElementById('header-org-name').textContent = AppState.orgData.name || 'Organización';
+        document.getElementById('header-staff-info').textContent = `${sess.fullName} (${roleLabel(sess.role)})`;
+        document.getElementById('header-store-info').textContent = getStoreName(storeId);
+
+        const openShift = AppState.cashShifts.find((s) => s.storeId === storeId && s.status === 'open');
+        const cashPill = document.getElementById('header-cash-status-pill');
+        cashPill.textContent = openShift ? `Caja abierta (${openShift.staffUsername})` : 'Caja cerrada';
+        cashPill.className = `pill ${openShift ? 'pill-ok' : 'pill-warn'}`;
+
+        const stSel = document.getElementById('active-store-select');
+        const avail = sess.multiStoreAccess ? AppState.stores.filter((s) => s.active !== false) : AppState.stores.filter((s) => s.id === sess.assignedStoreId);
+        stSel.innerHTML = avail.map((s) => `<option value="${s.id}" ${s.id === sess.activeStoreId ? 'selected' : ''}>${s.name}</option>`).join('');
+        stSel.disabled = !sess.multiStoreAccess && avail.length <= 1;
+
+        // Visibilidad de pestañas según permisos del trabajador
+        document.querySelector('[data-view="pos"]').classList.toggle('hidden', !hasPerm('canSell'));
+        document.querySelector('[data-view="reports"]').classList.toggle('hidden', !hasPerm('canViewReports'));
+        document.querySelector('[data-view="settings"]').classList.toggle('hidden', !hasPerm('canManageSettings') && !isAdmin);
+        document.querySelectorAll('.admin-only-col').forEach((el) => el.classList.toggle('hidden', !isAdmin));
+
+        renderCurrentView();
+      }
+
+      function renderCurrentView() {
+        const v = AppState.currentView;
+        if (v === 'pos') renderPOS();
+        else if (v === 'inventory') renderInventory();
+        else if (v === 'cashbox') renderCashbox();
+        else if (v === 'sales') renderSales();
+        else if (v === 'customers') renderCustomers();
+        else if (v === 'reports') renderReports();
+        else if (v === 'settings') renderSettings();
+      }
+
+      // =====================================================================
+      // MÓDULO 1: TERMINAL DE VENTAS (POS)
+      // =====================================================================
+      function restorePersistedCart() {
+        const saved = CartStore.load();
+        AppState.cart = Array.isArray(saved?.items) ? saved.items : [];
+      }
+
+      function persistCartNow() {
+        CartStore.save({
+          items: AppState.cart,
+          customerId: document.getElementById('pos-customer-select')?.value || '',
+          docType: document.getElementById('pos-doc-type')?.value || 'sale',
+          note: document.getElementById('pos-sale-note')?.value || ''
+        });
+      }
+
+      function calculateCartTotals() {
+        let subtotalGross = 0, totalDiscounts = 0, subtotalNet = 0, totalTax = 0, totalCost = 0;
+        const computedLines = AppState.cart.map((item) => {
+          const prod = AppState.products.find((p) => p.id === item.productId);
+          const unitPrice = Number(prod?.salePrice ?? item.unitSalePrice ?? 0);
+          const costPrice = Number(prod?.costPrice ?? item.costPrice ?? 0);
+          const taxRate = Number(prod?.taxRate ?? item.taxRate ?? 0);
+          const qty = Math.max(1, Number(item.qty || 1));
+          const gross = unitPrice * qty;
+
+          let presetDiscAmt = 0, presetObj = null;
+          if (item.presetDiscountId && prod?.presetDiscounts?.length) {
+            const rule = prod.presetDiscounts.find((r) => r.id === item.presetDiscountId);
+            if (rule) {
+              presetDiscAmt = rule.type === 'percent' ? gross * (Number(rule.value) / 100) : Number(rule.value);
+              presetObj = { ...rule, amount: Number(presetDiscAmt.toFixed(2)) };
+            }
+          }
+
+          let manualDiscAmt = 0, manualObj = null;
+          const mVal = Number(item.manualDiscountValue || 0);
+          if (mVal > 0) {
+            const baseAfterPreset = Math.max(0, gross - presetDiscAmt);
+            manualDiscAmt = item.manualDiscountType === 'percent' ? baseAfterPreset * (mVal / 100) : mVal;
+            manualObj = { type: item.manualDiscountType || 'percent', value: mVal, amount: Number(manualDiscAmt.toFixed(2)) };
+          }
+
+          const lineDiscountTotal = Math.min(gross, Number((presetDiscAmt + manualDiscAmt).toFixed(2)));
+          const lineNetBeforeTax = Number((gross - lineDiscountTotal).toFixed(2));
+          const lineTaxAmount = Number((lineNetBeforeTax * (taxRate / 100)).toFixed(2));
+          const lineTotal = Number((lineNetBeforeTax + lineTaxAmount).toFixed(2));
+          const lineCostTotal = Number((costPrice * qty).toFixed(2));
+          const lineGrossProfit = Number((lineNetBeforeTax - lineCostTotal).toFixed(2));
+
+          subtotalGross += gross;
+          totalDiscounts += lineDiscountTotal;
+          subtotalNet += lineNetBeforeTax;
+          totalTax += lineTaxAmount;
+          totalCost += lineCostTotal;
+
+          return {
+            productId: item.productId,
+            barcode: prod?.barcode || item.barcode || '',
+            sku: prod?.sku || item.sku || '',
+            name: prod?.name || item.name,
+            category: prod?.category || 'General',
+            unit: prod?.unit || 'und',
+            trackStock: tracksStock(prod),
+            qty,
+            costPrice,
+            unitSalePrice: unitPrice,
+            presetDiscount: presetObj,
+            manualDiscount: manualObj,
+            lineDiscountTotal,
+            lineNetBeforeTax,
+            taxRate,
+            lineTaxAmount,
+            lineTotal,
+            lineCostTotal,
+            lineGrossProfit
+          };
+        });
+
+        const totalAmount = Number((subtotalNet + totalTax).toFixed(2));
+        return {
+          items: computedLines,
+          totals: {
+            subtotalGross: Number(subtotalGross.toFixed(2)),
+            totalDiscounts: Number(totalDiscounts.toFixed(2)),
+            subtotalNet: Number(subtotalNet.toFixed(2)),
+            totalTax: Number(totalTax.toFixed(2)),
+            totalAmount,
+            totalCost: Number(totalCost.toFixed(2)),
+            netProfit: Number((subtotalNet - totalCost).toFixed(2))
+          }
+        };
+      }
+
+      function addProductToCart(product, qtyToAdd = 1) {
+        if (!product || product.active === false) return;
+        AppState.selectedSpotlightProductId = product.id;
+        const storeId = getActiveStoreId();
+        const hasStock = tracksStock(product);
+        const avail = hasStock ? getStockForStore(storeId, product) : Infinity;
+
+        if (hasStock && avail <= 0 && document.getElementById('pos-doc-type').value === 'sale') {
+          UI.toast(`Sin stock disponible para ${product.name} en ${getStoreName(storeId)}.`, 'error');
+          renderSpotlight(product);
+          return;
+        }
+
+        const existing = AppState.cart.find((c) => c.productId === product.id);
+        if (existing) {
+          if (hasStock && existing.qty + qtyToAdd > avail && document.getElementById('pos-doc-type').value === 'sale') {
+            UI.toast(`Stock máximo alcanzado (${avail} disp.).`, 'error');
+            return;
+          }
+          existing.qty += qtyToAdd;
+        } else {
+          AppState.cart.push({
+            productId: product.id,
+            name: product.name,
+            sku: product.sku,
+            barcode: product.barcode,
+            unitSalePrice: product.salePrice,
+            costPrice: product.costPrice,
+            taxRate: product.taxRate,
+            qty: qtyToAdd,
+            presetDiscountId: '',
+            manualDiscountType: 'percent',
+            manualDiscountValue: 0
+          });
+        }
+        persistCartNow();
+        renderPOS();
+      }
+
+      function renderSpotlight(prod) {
+        const img = document.getElementById('spotlight-img');
+        const nameEl = document.getElementById('spotlight-name');
+        const stockEl = document.getElementById('spotlight-stock-badge');
+        const metaEl = document.getElementById('spotlight-meta');
+        const priceEl = document.getElementById('spotlight-price');
+        const btnAdd = document.getElementById('btn-spotlight-add');
+
+        if (!prod) {
+          nameEl.textContent = 'Sin producto seleccionado';
+          stockEl.textContent = 'Stock: -';
+          metaEl.textContent = 'Escanea un código o busca un producto para ver su fotografía y ficha.';
+          priceEl.textContent = formatMoney(0);
+          btnAdd.classList.add('hidden');
+          return;
+        }
+
+        const storeId = getActiveStoreId();
+        const hasStock = tracksStock(prod);
+        const st = hasStock ? getStockForStore(storeId, prod) : null;
+        img.src = prod.photoBase64 || "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><rect width='120' height='120' fill='%23e2e8f0'/><text x='50%' y='52%' dominant-baseline='middle' text-anchor='middle' fill='%2364748b' font-size='12'>Sin foto</text></svg>";
+        nameEl.textContent = prod.name;
+        stockEl.textContent = hasStock ? `Stock: ${st} ${prod.unit || 'und'}` : 'Sin control de stock';
+        stockEl.className = hasStock ? (st <= 0 ? 'pill pill-danger' : 'pill pill-ok') : 'badge-neutral';
+        metaEl.textContent = `SKU: ${prod.sku || '-'} • Código: ${prod.barcode || 'N/A'} • IVA: ${prod.taxRate ?? 0}%`;
+        priceEl.textContent = formatMoney(prod.salePrice);
+        btnAdd.classList.remove('hidden');
+        btnAdd.onclick = () => addProductToCart(prod, 1);
+      }
+
+      function matchesBySearchMode(prod, rawQ, mode) {
+        if (!rawQ) return true;
+        const qNorm = normalizeText(rawQ);
+        const qCode = rawQ.trim().toLowerCase();
+        const matchName = normalizeText(prod.name).includes(qNorm) || normalizeText(prod.category).includes(qNorm);
+        const matchCode = String(prod.barcode || '').toLowerCase().includes(qCode) || String(prod.sku || '').toLowerCase().includes(qCode);
+        if (mode === 'name') return matchName;
+        if (mode === 'barcode') return matchCode;
+        return matchName || matchCode;
+      }
+
+      function renderPOS() {
+        const storeId = getActiveStoreId();
+        const activeProds = AppState.products.filter((p) => p.active !== false);
+        const mode = document.getElementById('pos-search-mode').value;
+        const rawQ = document.getElementById('pos-search-input').value;
+
+        // Clientes selector
+        const custSel = document.getElementById('pos-customer-select');
+        const prevCust = custSel.value;
+        custSel.innerHTML = `<option value="">Consumidor Final (9999999999)</option>` +
+          AppState.customers.map((c) => `<option value="${c.id}">${c.name} (${c.taxId || 'S/N'})</option>`).join('');
+        if (prevCust) custSel.value = prevCust;
+
+        // Ventas en espera badge
+        document.getElementById('held-sales-count').textContent = CartStore.getHeldList().length;
+
+        // Dropdown predictivo por nombre
+        const dropdown = document.getElementById('pos-name-dropdown');
+        const filtered = activeProds.filter((p) => matchesBySearchMode(p, rawQ, mode));
+        if (rawQ.trim() && (mode === 'name' || mode === 'both') && filtered.length) {
+          dropdown.innerHTML = filtered.slice(0, 8).map((p) => {
+            const hasStock = tracksStock(p);
+            const st = hasStock ? getStockForStore(storeId, p) : null;
+            return `
+              <div class="dropdown-item" data-id="${p.id}">
+                <div class="row-gap">
+                  <img src="${p.photoBase64 || "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='36' height='36'><rect width='36' height='36' fill='%23e2e8f0'/></svg>"}" class="prod-thumb" alt="${p.name}" />
+                  <div>
+                    <strong>${p.name}</strong>
+                    <div class="muted">${p.sku || ''} • ${hasStock ? `Stock: ${st}` : 'Sin stock'}</div>
+                  </div>
+                </div>
+                <strong>${formatMoney(p.salePrice)}</strong>
+              </div>
+            `;
+          }).join('');
+          dropdown.classList.remove('hidden');
+          dropdown.querySelectorAll('.dropdown-item').forEach((el) => {
+            el.addEventListener('click', () => {
+              const prod = activeProds.find((x) => x.id === el.dataset.id);
+              if (prod) {
+                addProductToCart(prod, 1);
+                document.getElementById('pos-search-input').value = '';
+                dropdown.classList.add('hidden');
+              }
+            });
+          });
+        } else {
+          dropdown.classList.add('hidden');
+        }
+
+        // Spotlight
+        const spotProd = activeProds.find((p) => p.id === AppState.selectedSpotlightProductId) || filtered[0] || null;
+        renderSpotlight(spotProd);
+
+        // Grid de catálogo rápido
+        const grid = document.getElementById('pos-product-grid');
+        grid.innerHTML = filtered.slice(0, 30).map((p) => {
+          const hasStock = tracksStock(p);
+          const st = hasStock ? getStockForStore(storeId, p) : null;
+          const out = hasStock && st <= 0 && document.getElementById('pos-doc-type').value === 'sale';
+          return `
+            <button type="button" class="prod-tile" data-id="${p.id}" ${out ? 'disabled' : ''}>
+              <img src="${p.photoBase64 || "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='84'><rect width='120' height='84' fill='%23e2e8f0'/></svg>"}" alt="${p.name}" />
+              <strong style="font-size:0.83rem;">${p.name}</strong>
+              <div class="row-between">
+                <span style="font-weight:700;color:var(--primary);">${formatMoney(p.salePrice)}</span>
+                <span class="muted" style="font-size:0.74rem;">${hasStock ? `${st} ${p.unit || 'und'}` : '∞'}</span>
+              </div>
+            </button>
+          `;
+        }).join('') || `<p class="muted">No se encontraron productos.</p>`;
+
+        grid.querySelectorAll('.prod-tile').forEach((tile) => {
+          tile.addEventListener('click', () => {
+            const p = activeProds.find((x) => x.id === tile.dataset.id);
+            if (p) addProductToCart(p, 1);
+          });
+        });
+
+        // Líneas del carrito
+        const { items, totals } = calculateCartTotals();
+        const cartBox = document.getElementById('cart-items-container');
+        cartBox.innerHTML = items.map((line, idx) => {
+          const prod = AppState.products.find((p) => p.id === line.productId);
+          const rawItem = AppState.cart[idx];
+          const presets = prod?.presetDiscounts || [];
+          return `
+            <div class="cart-line" data-idx="${idx}">
+              <div class="row-between">
+                <div>
+                  <strong>${line.name}</strong>
+                  <div class="muted">${formatMoney(line.unitSalePrice)} c/u • IVA ${line.taxRate}%</div>
+                </div>
+                <div class="row-gap">
+                  <strong>${formatMoney(line.lineTotal)}</strong>
+                  <button type="button" class="btn btn-ghost btn-sm l-del" title="Quitar">✕</button>
+                </div>
+              </div>
+              <div class="cart-line-controls">
+                <input type="number" class="l-qty" min="1" step="1" value="${line.qty}" title="Cantidad" />
+                <select class="l-preset" title="Descuento preconfigurado">
+                  <option value="">Sin desc. promo</option>
+                  ${presets.map((r) => `<option value="${r.id}" ${rawItem.presetDiscountId === r.id ? 'selected' : ''}>${r.label} (${r.type === 'percent' ? r.value + '%' : formatMoney(r.value)})</option>`).join('')}
+                </select>
+                <select class="l-mt" title="Tipo desc. manual">
+                  <option value="percent" ${rawItem.manualDiscountType === 'percent' ? 'selected' : ''}>Desc. %</option>
+                  <option value="fixed" ${rawItem.manualDiscountType === 'fixed' ? 'selected' : ''}>Desc. $</option>
+                </select>
+                <input type="number" class="l-mv" min="0" step="0.5" value="${rawItem.manualDiscountValue || 0}" title="Descuento manual extra" />
+              </div>
+            </div>
+          `;
+        }).join('') || `<p class="muted">El detalle de venta está vacío. Escanea o selecciona productos.</p>`;
+
+        cartBox.querySelectorAll('.cart-line').forEach((el) => {
+          const idx = Number(el.dataset.idx);
+          const item = AppState.cart[idx];
+          el.querySelector('.l-del').addEventListener('click', () => { AppState.cart.splice(idx, 1); persistCartNow(); renderPOS(); });
+          el.querySelector('.l-qty').addEventListener('input', (e) => {
+            item.qty = Math.max(1, parseInt(e.target.value, 10) || 1);
+            persistCartNow();
+            renderPOS();
+          });
+          el.querySelector('.l-preset').addEventListener('change', (e) => { item.presetDiscountId = e.target.value; persistCartNow(); renderPOS(); });
+          el.querySelector('.l-mt').addEventListener('change', (e) => { item.manualDiscountType = e.target.value; persistCartNow(); renderPOS(); });
+          el.querySelector('.l-mv').addEventListener('input', (e) => {
+            let val = Math.max(0, parseFloat(e.target.value) || 0);
+            if (AppState.staffSession?.role !== 'admin' && item.manualDiscountType === 'percent') {
+              const maxPct = Number(AppState.orgData.maxManualDiscountPct ?? 15);
+              if (val > maxPct) {
+                val = maxPct;
+                e.target.value = maxPct;
+                UI.toast(`Tope máximo de descuento manual para cajero: ${maxPct}%`, 'info');
+              }
+            }
+            item.manualDiscountValue = val;
+            persistCartNow();
+            renderTotalsOnly();
+          });
+        });
+
+        renderTotalsOnly();
+      }
+
+      function renderTotalsOnly() {
+        const { totals } = calculateCartTotals();
+        document.getElementById('pos-sub-gross').textContent = formatMoney(totals.subtotalGross);
+        document.getElementById('pos-total-disc').textContent = `-${formatMoney(totals.totalDiscounts)}`;
+        document.getElementById('pos-sub-net').textContent = formatMoney(totals.subtotalNet);
+        document.getElementById('pos-total-tax').textContent = formatMoney(totals.totalTax);
+        document.getElementById('pos-grand-total').textContent = formatMoney(totals.totalAmount);
+
+        const cashRec = parseFloat(document.getElementById('pos-cash-received').value) || 0;
+        const change = Math.max(0, cashRec - totals.totalAmount);
+        document.getElementById('pos-cash-change').textContent = formatMoney(change);
+      }
+
+      document.getElementById('pos-search-input').addEventListener('input', renderPOS);
+      document.getElementById('pos-search-mode').addEventListener('change', renderPOS);
+      document.getElementById('pos-search-input').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          const val = e.target.value.trim();
+          if (!val) return;
+          const activeProds = AppState.products.filter((p) => p.active !== false);
+          const exact = activeProds.find((p) => String(p.barcode || '').toLowerCase() === val.toLowerCase() || String(p.sku || '').toLowerCase() === val.toLowerCase());
+          if (exact) {
+            addProductToCart(exact, 1);
+            e.target.value = '';
+            document.getElementById('pos-name-dropdown').classList.add('hidden');
+          }
+        }
+      });
+      document.getElementById('btn-pos-clear-search').addEventListener('click', () => {
+        document.getElementById('pos-search-input').value = '';
+        document.getElementById('pos-name-dropdown').classList.add('hidden');
+        renderPOS();
+      });
+      document.getElementById('pos-cash-received').addEventListener('input', renderTotalsOnly);
+      document.getElementById('pos-doc-type').addEventListener('change', (e) => {
+        const isQuote = e.target.value === 'quote';
+        document.getElementById('pos-payment-section').classList.toggle('hidden', isQuote);
+        document.getElementById('btn-checkout-sale').innerHTML = isQuote
+          ? '📄 Guardar Proforma / Cotización <kbd class="key-hint">F9</kbd>'
+          : '✅ Confirmar y Cobrar <kbd class="key-hint">F9</kbd>';
+        renderPOS();
+      });
+      document.getElementById('pos-payment-method').addEventListener('change', (e) => {
+        const m = e.target.value;
+        document.getElementById('pos-cash-box').classList.toggle('hidden', m !== 'cash');
+        document.getElementById('pos-credit-box').classList.toggle('hidden', m !== 'credit');
+        document.getElementById('pos-mixed-box').classList.toggle('hidden', m !== 'mixed');
+      });
+      document.getElementById('btn-clear-cart').addEventListener('click', () => {
+        AppState.cart = [];
+        CartStore.clear();
+        renderPOS();
+      });
+      document.getElementById('btn-pos-quick-customer').addEventListener('click', () => openCustomerModal(null, (newId) => {
+        renderPOS();
+        document.getElementById('pos-customer-select').value = newId;
+      }));
+
+      // Ventas en espera
+      document.getElementById('btn-pos-hold-sale').addEventListener('click', () => {
+        if (!AppState.cart.length) return UI.toast('No hay productos en el detalle para suspender.', 'error');
+        const list = CartStore.getHeldList();
+        list.unshift({
+          id: `HOLD-${Date.now()}`,
+          time: new Date().toLocaleTimeString('es-EC', { hour: '2-digit', minute: '2-digit' }),
+          customerId: document.getElementById('pos-customer-select').value,
+          note: document.getElementById('pos-sale-note').value,
+          items: [...AppState.cart]
+        });
+        CartStore.saveHeldList(list);
+        AppState.cart = [];
+        CartStore.clear();
+        renderPOS();
+        UI.toast('Venta guardada en espera.', 'success');
+      });
+
+      document.getElementById('btn-pos-resume-list').addEventListener('click', () => {
+        const list = CartStore.getHeldList();
+        if (!list.length) return UI.toast('No hay ventas en espera.', 'info');
+        UI.openModal({
+          title: 'Ventas en Espera',
+          bodyHtml: `<div class="stack-md">${list.map((h, i) => `
+            <div class="subcard row-between">
+              <div><strong>Turno ${h.time}</strong> • ${h.items.length} ítems<div class="muted">${h.note || 'Sin nota'}</div></div>
+              <button type="button" class="btn btn-primary btn-sm btn-resume-held" data-idx="${i}">Retomar</button>
+            </div>
+          `).join('')}</div>`
+        });
+        document.querySelectorAll('.btn-resume-held').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.idx);
+            const picked = list[idx];
+            list.splice(idx, 1);
+            CartStore.saveHeldList(list);
+            AppState.cart = picked.items || [];
+            persistCartNow();
+            UI.closeModal();
+            renderPOS();
+            if (picked.customerId) document.getElementById('pos-customer-select').value = picked.customerId;
+            document.getElementById('pos-sale-note').value = picked.note || '';
+          });
+        });
+      });
+
+      // Cobrar o guardar proforma
+      document.getElementById('btn-checkout-sale').addEventListener('click', async () => {
+        if (!AppState.cart.length) return UI.toast('Agrega productos antes de continuar.', 'error');
+        const docType = document.getElementById('pos-doc-type').value;
+        const { items, totals } = calculateCartTotals();
+        const custId = document.getElementById('pos-customer-select').value;
+        const customer = AppState.customers.find((c) => c.id === custId) || null;
+        const note = document.getElementById('pos-sale-note').value.trim();
+        const method = document.getElementById('pos-payment-method').value;
+
+        let paymentBreakdown = { cash: 0, transfer: 0, card: 0 };
+        let paidAmount = totals.totalAmount;
+
+        if (docType === 'sale') {
+          if (method === 'cash') {
+            paymentBreakdown.cash = totals.totalAmount;
+          } else if (method === 'transfer') {
+            paymentBreakdown.transfer = totals.totalAmount;
+          } else if (method === 'card') {
+            paymentBreakdown.card = totals.totalAmount;
+          } else if (method === 'credit') {
+            if (!customer) return UI.toast('Selecciona un cliente registrado para ventas a crédito.', 'error');
+            const adv = Math.max(0, parseFloat(document.getElementById('pos-credit-advance').value) || 0);
+            paidAmount = Math.min(totals.totalAmount, adv);
+            paymentBreakdown.cash = paidAmount;
+          } else if (method === 'mixed') {
+            const c = parseFloat(document.getElementById('pay-mixed-cash').value) || 0;
+            const t = parseFloat(document.getElementById('pay-mixed-transfer').value) || 0;
+            const k = parseFloat(document.getElementById('pay-mixed-card').value) || 0;
+            if (Math.abs((c + t + k) - totals.totalAmount) > 0.02) {
+              return UI.toast(`La suma del pago mixto (${formatMoney(c + t + k)}) debe coincidir con ${formatMoney(totals.totalAmount)}.`, 'error');
+            }
+            paymentBreakdown = { cash: c, transfer: t, card: k };
+          }
+        }
+
+        try {
+          const savedDoc = await DBService.registerDocument({
+            orgId: AppState.orgId,
+            storeId: getActiveStoreId(),
+            docType,
+            staffSession: AppState.staffSession,
+            customer,
+            note,
+            items,
+            totals,
+            paymentMethod: method,
+            paymentBreakdown,
+            paidAmount
+          });
+          AppState.cart = [];
+          CartStore.clear();
+          document.getElementById('pos-sale-note').value = '';
+          document.getElementById('pos-cash-received').value = '';
+          renderPOS();
+          openReceiptModal(savedDoc);
+          UI.toast(docType === 'quote' ? 'Proforma guardada.' : 'Venta registrada correctamente.', 'success');
+        } catch (err) {
+          UI.toast(err.message || 'No se pudo procesar el documento.', 'error');
+        }
+      });
+
+      function openReceiptModal(doc) {
+        const fmt = AppState.orgData.receiptFormat || '80mm';
+        const cls = fmt === '58mm' ? 'receipt-58mm' : (fmt === 'a4' ? 'receipt-a4' : 'receipt-80mm');
+        const waText = encodeURIComponent(
+          `*${AppState.orgData.name}*\nDoc: ${doc.receiptNumber}\nCliente: ${doc.customerSnapshot?.name || 'Consumidor Final'}\nTotal: ${formatMoney(doc.totalAmount)}\nGracias por su compra.`
+        );
+        UI.openModal({
+          title: `Comprobante ${doc.receiptNumber}`,
+          bodyHtml: `
+            <div class="receipt-box ${cls}">
+              <div style="text-align:center;">
+                <strong>${AppState.orgData.name}</strong><br/>
+                <span>${doc.storeName}</span><br/>
+                <strong>${doc.receiptNumber}</strong>
+              </div>
+              <hr/>
+              <div><strong>Cliente:</strong> ${doc.customerSnapshot?.name || 'Consumidor Final'}</div>
+              <div><strong>RUC/CI:</strong> ${doc.customerSnapshot?.taxId || '9999999999'}</div>
+              <div><strong>Atendido por:</strong> ${doc.staffName}</div>
+              ${doc.note ? `<div><strong>Nota:</strong> ${doc.note}</div>` : ''}
+              <hr/>
+              ${(doc.items || []).map((it) => `
+                <div class="row-between">
+                  <span>${it.qty}x ${it.name}</span>
+                  <strong>${formatMoney(it.lineTotal)}</strong>
+                </div>
+              `).join('')}
+              <hr/>
+              <div class="row-between"><span>Subtotal:</span><span>${formatMoney(doc.subtotalNet)}</span></div>
+              <div class="row-between"><span>IVA:</span><span>${formatMoney(doc.totalTax)}</span></div>
+              <div class="row-between"><strong>TOTAL:</strong><strong>${formatMoney(doc.totalAmount)}</strong></div>
+              ${doc.balanceDue > 0 ? `<div class="row-between text-danger"><strong>Saldo pendiente:</strong><strong>${formatMoney(doc.balanceDue)}</strong></div>` : ''}
+            </div>
+          `,
+          footerHtml: `
+            <a class="btn btn-success btn-sm" href="https://wa.me/?text=${waText}" target="_blank" rel="noopener">WhatsApp</a>
+            <button type="button" class="btn btn-primary btn-sm" onclick="window.print()">🖨️ Imprimir (${fmt.toUpperCase()})</button>
+          `
+        });
+      }
+
+      // =====================================================================
+      // MÓDULO 2: INVENTARIO Y CATÁLOGO (CON "NO LLEVA STOCK" Y DUPLICADOS)
+      // =====================================================================
       function openProductModal(existingProduct = null) {
         const isEdit = Boolean(existingProduct);
         const isAdmin = AppState.staffSession?.role === 'admin';
@@ -1067,11 +2471,13 @@
         const currentStoreStock = isEdit && hasStock ? getStockForStore(activeStoreId, existingProduct) : 0;
         const currentStoreMin = isEdit && hasStock ? getMinStockForStore(activeStoreId, existingProduct) : 5;
         let photoData = isEdit ? (existingProduct.photoBase64 || '') : '';
+        let presets = isEdit ? [...(existingProduct.presetDiscounts || [])] : [];
 
         UI.openModal({
           title: isEdit ? `Editar producto: ${existingProduct.name}` : 'Nuevo Producto',
           bodyHtml: `
             <div class="stack-md">
+              <div id="pm-dup-alert" class="error-text hidden"></div>
               <div class="grid-2">
                 <div class="form-group">
                   <label for="pm-name">Nombre *</label>
@@ -1128,7 +2534,16 @@
                     <input id="pm-min-stock" type="number" min="0" step="1" value="${currentStoreMin}" />
                   </div>
                 </div>
-                ${isEdit && hasStock ? `<div class="muted mt-sm">Stock actual en ${getStoreName(activeStoreId)}: <strong>${currentStoreStock}</strong> (usa "Ingresar mercadería" o "Ajuste / Conteo" para modificarlo).</div>` : ''}
+                ${isEdit && hasStock ? `<div class="muted mt-sm">Stock actual en ${getStoreName(activeStoreId)}: <strong>${currentStoreStock}</strong>.</div>` : ''}
+              </div>
+
+              <!-- Descuentos preconfigurados -->
+              <div class="subcard">
+                <div class="row-between">
+                  <strong>Descuentos predefinidos (Promo / Mayoreo)</strong>
+                  <button id="pm-add-disc" type="button" class="btn btn-outline btn-sm">+ Regla</button>
+                </div>
+                <div id="pm-disc-list" class="stack-md mt-sm"></div>
               </div>
 
               <div class="form-group">
@@ -1149,21 +2564,64 @@
           footerHtml: `<button id="pm-save" class="btn btn-primary" type="button">Guardar producto</button>`
         });
 
-        const noStockChk = document.getElementById('pm-no-stock');
-        noStockChk.addEventListener('change', () => {
-          document.getElementById('pm-stock-fields').classList.toggle('hidden', noStockChk.checked);
+        function renderPresetList() {
+          const box = document.getElementById('pm-disc-list');
+          box.innerHTML = presets.map((r, i) => `
+            <div class="grid-3">
+              <input type="text" class="pr-lbl" data-i="${i}" value="${r.label}" placeholder="Ej. Mayoreo" />
+              <select class="pr-type" data-i="${i}">
+                <option value="percent" ${r.type === 'percent' ? 'selected' : ''}>Porcentaje (%)</option>
+                <option value="fixed" ${r.type === 'fixed' ? 'selected' : ''}>Monto fijo ($)</option>
+              </select>
+              <div class="row-gap">
+                <input type="number" class="pr-val" data-i="${i}" step="0.5" min="0" value="${r.value}" />
+                <button type="button" class="btn btn-ghost btn-sm pr-del" data-i="${i}">✕</button>
+              </div>
+            </div>
+          `).join('') || `<small class="muted">Sin reglas predefinidas.</small>`;
+          box.querySelectorAll('.pr-lbl').forEach((el) => el.addEventListener('input', (e) => { presets[Number(e.target.dataset.i)].label = e.target.value; }));
+          box.querySelectorAll('.pr-type').forEach((el) => el.addEventListener('change', (e) => { presets[Number(e.target.dataset.i)].type = e.target.value; }));
+          box.querySelectorAll('.pr-val').forEach((el) => el.addEventListener('input', (e) => { presets[Number(e.target.dataset.i)].value = parseFloat(e.target.value) || 0; }));
+          box.querySelectorAll('.pr-del').forEach((el) => el.addEventListener('click', (e) => { presets.splice(Number(e.target.dataset.i), 1); renderPresetList(); }));
+        }
+        renderPresetList();
+
+        document.getElementById('pm-add-disc').addEventListener('click', () => {
+          presets.push({ id: `DISC-${Date.now()}`, label: 'Promo', type: 'percent', value: 10 });
+          renderPresetList();
         });
+
+        function checkDuplicates() {
+          const nameN = normalizeText(document.getElementById('pm-name').value);
+          const bc = document.getElementById('pm-barcode').value.trim().toLowerCase();
+          const dup = AppState.products.find((p) => {
+            if (isEdit && p.id === existingProduct.id) return false;
+            if (bc && String(p.barcode || '').toLowerCase() === bc) return true;
+            if (nameN && p.normalizedName === nameN) return true;
+            return false;
+          });
+          const alertEl = document.getElementById('pm-dup-alert');
+          if (dup) {
+            alertEl.textContent = `⚠️ Posible duplicado detectado: "${dup.name}" (SKU: ${dup.sku}, Código: ${dup.barcode || 'N/A'}).`;
+            alertEl.classList.remove('hidden');
+          } else {
+            alertEl.classList.add('hidden');
+          }
+        }
+        document.getElementById('pm-name').addEventListener('input', checkDuplicates);
+        document.getElementById('pm-barcode').addEventListener('input', checkDuplicates);
+
+        const noStockChk = document.getElementById('pm-no-stock');
+        noStockChk.addEventListener('change', () => document.getElementById('pm-stock-fields').classList.toggle('hidden', noStockChk.checked));
 
         document.getElementById('pm-photo').addEventListener('change', async (e) => {
           const file = e.target.files?.[0];
           if (!file) return;
           photoData = await UI.compressImageFile(file);
           const img = document.getElementById('pm-photo-prev');
-          img.src = photoData;
-          img.classList.remove('hidden');
+          img.src = photoData; img.classList.remove('hidden');
           document.getElementById('pm-photo-clear').classList.remove('hidden');
         });
-
         document.getElementById('pm-photo-clear').addEventListener('click', () => {
           photoData = '';
           document.getElementById('pm-photo-prev').classList.add('hidden');
@@ -1187,8 +2645,7 @@
               initialStock: initStockVal,
               staffSession: AppState.staffSession,
               payload: {
-                name,
-                sku,
+                name, sku,
                 barcode: document.getElementById('pm-barcode').value.trim(),
                 category: document.getElementById('pm-category').value.trim() || 'General',
                 unit: document.getElementById('pm-unit').value.trim() || 'und',
@@ -1197,7 +2654,7 @@
                 taxRate: parseFloat(document.getElementById('pm-tax').value) || 0,
                 trackStock: trackStockFlag,
                 defaultMinStock: trackStockFlag ? minStockVal : 0,
-                presetDiscounts: existingProduct?.presetDiscounts || [],
+                presetDiscounts: presets.filter((r) => r.label.trim()),
                 photoBase64: photoData,
                 active: document.getElementById('pm-active').checked
               }
@@ -1205,13 +2662,9 @@
 
             if (isEdit && trackStockFlag) {
               await db.collection('orgs').doc(AppState.orgId).collection('storeInventory').doc(`${activeStoreId}_${savedId}`).set({
-                storeId: activeStoreId,
-                productId: savedId,
-                minStock: minStockVal,
-                updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                storeId: activeStoreId, productId: savedId, minStock: minStockVal, updatedAt: firebase.firestore.FieldValue.serverTimestamp()
               }, { merge: true });
             }
-
             UI.closeModal();
             UI.toast(isEdit ? 'Producto actualizado.' : 'Producto creado.', 'success');
           } catch (err) {
@@ -1221,10 +2674,10 @@
       }
 
       function openMovementModal({ defaultMode = 'purchase_in', preselectedProductId = '' }) {
+        if (!hasPerm('canAdjustStock')) return UI.toast('No tienes permiso para ajustar inventario.', 'error');
         const stockProducts = AppState.products.filter((p) => p.active !== false && tracksStock(p));
-        if (!stockProducts.length) {
-          return UI.toast('No hay productos con control de stock para mover.', 'error');
-        }
+        if (!stockProducts.length) return UI.toast('No hay productos con control de stock para mover.', 'error');
+
         const activeStoreId = getActiveStoreId();
         const isAdmin = AppState.staffSession?.role === 'admin';
         const chosenId = preselectedProductId && stockProducts.some((p) => p.id === preselectedProductId) ? preselectedProductId : stockProducts[0].id;
@@ -1242,14 +2695,12 @@
                   <option value="manual_out" ${defaultMode === 'manual_out' ? 'selected' : ''}>📤 Salida manual / merma (-)</option>
                 </select>
               </div>
-
               <div class="form-group">
                 <label for="mm-product">Producto (solo ítems con control de stock)</label>
                 <select id="mm-product">
                   ${stockProducts.map((p) => `<option value="${p.id}" ${p.id === chosenId ? 'selected' : ''}>${p.name} — Actual: ${getStockForStore(activeStoreId, p)} ${p.unit || 'und'}</option>`).join('')}
                 </select>
               </div>
-
               <div class="grid-2">
                 <div class="form-group">
                   <label id="mm-val-label" for="mm-val">${defaultMode === 'count_adj' ? 'Stock físico exacto' : 'Cantidad'}</label>
@@ -1260,15 +2711,13 @@
                   <input id="mm-min" type="number" min="0" step="1" value="${getMinStockForStore(activeStoreId, chosenProd)}" />
                 </div>
               </div>
-
               <div class="form-group ${isAdmin ? '' : 'hidden'}">
                 <label for="mm-cost">Nuevo costo unitario (opcional)</label>
                 <input id="mm-cost" type="number" step="0.01" min="0" placeholder="${chosenProd.costPrice ?? 0}" />
               </div>
-
               <div class="form-group">
-                <label for="mm-reason">Motivo / Factura / Referencia</label>
-                <input id="mm-reason" type="text" placeholder="Ej. Factura #001-102 o conteo semanal" />
+                <label for="mm-reason">Proveedor / Factura / Motivo</label>
+                <input id="mm-reason" type="text" placeholder="Ej. Proveedor XYZ • Factura #001-102" />
               </div>
             </div>
           `,
@@ -1312,44 +2761,29 @@
         });
       }
 
-      function openTransferModal(preselectedProductId = '') {
+      function openTransferModal() {
+        if (!hasPerm('canTransferStock')) return UI.toast('No tienes permiso para transferir inventario.', 'error');
         const activeStores = AppState.stores.filter((s) => s.active !== false);
         const stockProducts = AppState.products.filter((p) => p.active !== false && tracksStock(p));
         if (activeStores.length < 2) return UI.toast('Necesitas al menos 2 tiendas activas para transferir.', 'error');
-        if (!stockProducts.length) return UI.toast('No hay productos con control de stock para transferir.', 'error');
+        if (!stockProducts.length) return UI.toast('No hay productos con control de stock.', 'error');
 
         const fromDefault = getActiveStoreId() || activeStores[0].id;
         const toDefault = activeStores.find((s) => s.id !== fromDefault)?.id || activeStores[0].id;
-        const prodDefault = preselectedProductId && stockProducts.some((p) => p.id === preselectedProductId) ? preselectedProductId : stockProducts[0].id;
 
         UI.openModal({
           title: 'Transferir Inventario Entre Tiendas',
           bodyHtml: `
             <div class="stack-md">
               <div class="grid-2">
-                <div class="form-group">
-                  <label for="tm-from">Tienda origen</label>
-                  <select id="tm-from">${activeStores.map((s) => `<option value="${s.id}" ${s.id === fromDefault ? 'selected' : ''}>${s.name}</option>`).join('')}</select>
-                </div>
-                <div class="form-group">
-                  <label for="tm-to">Tienda destino</label>
-                  <select id="tm-to">${activeStores.map((s) => `<option value="${s.id}" ${s.id === toDefault ? 'selected' : ''}>${s.name}</option>`).join('')}</select>
-                </div>
+                <div class="form-group"><label for="tm-from">Tienda origen</label><select id="tm-from">${activeStores.map((s) => `<option value="${s.id}" ${s.id === fromDefault ? 'selected' : ''}>${s.name}</option>`).join('')}</select></div>
+                <div class="form-group"><label for="tm-to">Tienda destino</label><select id="tm-to">${activeStores.map((s) => `<option value="${s.id}" ${s.id === toDefault ? 'selected' : ''}>${s.name}</option>`).join('')}</select></div>
               </div>
               <div class="grid-2">
-                <div class="form-group">
-                  <label for="tm-prod">Producto</label>
-                  <select id="tm-prod">${stockProducts.map((p) => `<option value="${p.id}" ${p.id === prodDefault ? 'selected' : ''}>${p.name}</option>`).join('')}</select>
-                </div>
-                <div class="form-group">
-                  <label for="tm-qty">Cantidad</label>
-                  <input id="tm-qty" type="number" min="1" step="1" value="1" required />
-                </div>
+                <div class="form-group"><label for="tm-prod">Producto</label><select id="tm-prod">${stockProducts.map((p) => `<option value="${p.id}">${p.name}</option>`).join('')}</select></div>
+                <div class="form-group"><label for="tm-qty">Cantidad</label><input id="tm-qty" type="number" min="1" step="1" value="1" required /></div>
               </div>
-              <div class="form-group">
-                <label for="tm-notes">Motivo / Guía</label>
-                <input id="tm-notes" type="text" placeholder="Reposición de sucursal" />
-              </div>
+              <div class="form-group"><label for="tm-notes">Motivo / Guía</label><input id="tm-notes" type="text" placeholder="Reposición de sucursal" /></div>
             </div>
           `,
           footerHtml: `<button id="tm-save" class="btn btn-primary" type="button">Ejecutar transferencia</button>`
@@ -1367,50 +2801,36 @@
               staffSession: AppState.staffSession
             });
             UI.closeModal();
-            UI.toast('Transferencia registrada en ambos locales.', 'success');
+            UI.toast('Transferencia registrada.', 'success');
           } catch (err) {
             UI.toast(err.message || 'Error en transferencia.', 'error');
           }
         });
       }
 
-      document.getElementById('btn-open-new-product').addEventListener('click', () => openProductModal(null));
+      document.getElementById('btn-open-new-product').addEventListener('click', () => {
+        if (!hasPerm('canManageProducts')) return UI.toast('No tienes permiso para crear productos.', 'error');
+        openProductModal(null);
+      });
       document.getElementById('btn-open-incoming-stock').addEventListener('click', () => openMovementModal({ defaultMode: 'purchase_in' }));
       document.getElementById('btn-open-adjust-stock').addEventListener('click', () => openMovementModal({ defaultMode: 'count_adj' }));
       document.getElementById('btn-open-transfer-stock').addEventListener('click', () => openTransferModal());
-      document.getElementById('inv-kpi-alerts-card').addEventListener('click', () => {
-        document.getElementById('inv-status-filter').value = 'low_or_out';
-        renderInventoryApp();
-      });
+      document.getElementById('inv-kpi-alerts-card').addEventListener('click', () => { document.getElementById('inv-status-filter').value = 'low_or_out'; renderInventory(); });
       document.getElementById('btn-inv-reset-filters').addEventListener('click', () => {
         document.getElementById('inv-search-input').value = '';
         document.getElementById('inv-category-filter').value = 'all';
         document.getElementById('inv-status-filter').value = 'all';
-        renderInventoryApp();
+        renderInventory();
       });
       ['inv-search-input', 'inv-category-filter', 'inv-status-filter', 'kardex-type-filter'].forEach((id) => {
-        document.getElementById(id).addEventListener('input', renderInventoryApp);
-        document.getElementById(id).addEventListener('change', renderInventoryApp);
+        document.getElementById(id).addEventListener('input', renderInventory);
+        document.getElementById(id).addEventListener('change', renderInventory);
       });
 
-      function renderInventoryApp() {
-        const sess = AppState.staffSession;
-        if (!sess) return;
-        const isAdmin = sess.role === 'admin';
+      function renderInventory() {
+        const isAdmin = AppState.staffSession?.role === 'admin';
         const storeId = getActiveStoreId();
 
-        document.getElementById('header-org-name').textContent = AppState.orgData.name || 'Organización';
-        document.getElementById('header-staff-info').textContent = `${sess.fullName} (${roleLabel(sess.role)})`;
-        document.getElementById('header-store-info').textContent = getStoreName(storeId);
-
-        const stSel = document.getElementById('active-store-select');
-        const avail = sess.multiStoreAccess ? AppState.stores.filter((s) => s.active !== false) : AppState.stores.filter((s) => s.id === sess.assignedStoreId);
-        stSel.innerHTML = avail.map((s) => `<option value="${s.id}" ${s.id === sess.activeStoreId ? 'selected' : ''}>${s.name}</option>`).join('');
-        stSel.disabled = !sess.multiStoreAccess && avail.length <= 1;
-
-        document.querySelectorAll('.admin-only-col').forEach((el) => el.classList.toggle('hidden', !isAdmin));
-
-        // Poblar filtro de categorías manteniendo selección
         const catSel = document.getElementById('inv-category-filter');
         const prevCat = catSel.value;
         const cats = [...new Set(AppState.products.map((p) => p.category).filter(Boolean))];
@@ -1431,18 +2851,9 @@
             totalUnits += stock;
             saleVal += stock * Number(p.salePrice || 0);
             costVal += stock * Number(p.costPrice || 0);
-            if (stock <= 0) {
-              statusKey = 'out';
-              statusBadge = `<span class="pill pill-danger">Agotado</span>`;
-              alertCount += 1;
-            } else if (stock <= minStock) {
-              statusKey = 'low';
-              statusBadge = `<span class="pill pill-warn">Stock bajo</span>`;
-              alertCount += 1;
-            } else {
-              statusKey = 'ok';
-              statusBadge = `<span class="pill pill-ok">OK</span>`;
-            }
+            if (stock <= 0) { statusKey = 'out'; statusBadge = `<span class="pill pill-danger">Agotado</span>`; alertCount += 1; }
+            else if (stock <= minStock) { statusKey = 'low'; statusBadge = `<span class="pill pill-warn">Stock bajo</span>`; alertCount += 1; }
+            else { statusKey = 'ok'; statusBadge = `<span class="pill pill-ok">OK</span>`; }
           }
           return { p, hasStock, stock, minStock, statusKey, statusBadge };
         });
@@ -1478,10 +2889,7 @@
               <td>
                 <div class="row-gap">
                   <img src="${thumb}" class="prod-thumb" alt="${p.name}" />
-                  <div>
-                    <strong>${p.name}</strong>
-                    <div class="muted">${p.category || 'General'} • ${p.unit || 'und'}</div>
-                  </div>
+                  <div><strong>${p.name}</strong><div class="muted">${p.category || 'General'} • ${p.unit || 'und'}</div></div>
                 </div>
               </td>
               <td>${p.barcode || '-'}<div class="muted">${p.sku || '-'}</div></td>
@@ -1493,9 +2901,9 @@
               <td>${statusBadge}</td>
               <td>
                 <div class="row-gap">
-                  <button type="button" class="btn btn-success btn-sm btn-row-in" data-id="${p.id}" ${hasStock ? '' : 'disabled'}>+ Mercadería</button>
-                  <button type="button" class="btn btn-outline btn-sm btn-row-adj" data-id="${p.id}" ${hasStock ? '' : 'disabled'}>Ajustar</button>
-                  <button type="button" class="btn btn-ghost btn-sm btn-row-edit" data-id="${p.id}">Editar</button>
+                  <button type="button" class="btn btn-success btn-sm btn-row-in" data-id="${p.id}" ${hasStock && hasPerm('canAdjustStock') ? '' : 'disabled'}>+ Mercadería</button>
+                  <button type="button" class="btn btn-outline btn-sm btn-row-adj" data-id="${p.id}" ${hasStock && hasPerm('canAdjustStock') ? '' : 'disabled'}>Ajustar</button>
+                  <button type="button" class="btn btn-ghost btn-sm btn-row-edit" data-id="${p.id}" ${hasPerm('canManageProducts') ? '' : 'disabled'}>Editar</button>
                 </div>
               </td>
             </tr>
@@ -1514,6 +2922,656 @@
         document.getElementById('kardex-table-body').innerHTML = kRows.map((k) =>
           `<tr><td>${UI.formatTimestamp(k.date)}</td><td>${k.storeName}</td><td>${k.productName}</td><td><span class="badge">${k.type}</span></td><td>${k.previousStock}</td><td><strong>${Number(k.delta) > 0 ? '+' + k.delta : k.delta}</strong></td><td><strong>${k.resultingStock}</strong></td><td>${k.staffUsername}</td><td>${k.reason || '-'}</td></tr>`
         ).join('') || `<tr><td colspan="9" class="muted">Sin movimientos registrados.</td></tr>`;
+      }
+
+      // =====================================================================
+      // MÓDULO 3: CONTROL DE CAJA (APERTURA, GASTOS MENORES Y ARQUEO)
+      // =====================================================================
+      function computeShiftMetrics(shift) {
+        if (!shift) return { opening: 0, cashSales: 0, expenses: 0, expected: 0 };
+        const openedMs = shift.openedAt?.toDate ? shift.openedAt.toDate().getTime() : 0;
+        const closedMs = shift.closedAt?.toDate ? shift.closedAt.toDate().getTime() : Date.now();
+        const cashSales = AppState.sales
+          .filter((s) => s.storeId === shift.storeId && s.status !== 'voided' && s.status !== 'quote')
+          .filter((s) => {
+            const t = s.createdAt?.toDate ? s.createdAt.toDate().getTime() : 0;
+            return t >= openedMs && t <= closedMs;
+          })
+          .reduce((acc, s) => acc + Number(s.paymentBreakdown?.cash || 0), 0);
+        const expenses = (shift.movements || []).reduce((acc, m) => acc + (m.type === 'expense' ? -Number(m.amount || 0) : Number(m.amount || 0)), 0);
+        const opening = Number(shift.openingAmount || 0);
+        return { opening, cashSales, expenses, expected: Number((opening + cashSales + expenses).toFixed(2)) };
+      }
+
+      document.getElementById('btn-open-cash-shift').addEventListener('click', () => {
+        const storeId = getActiveStoreId();
+        if (AppState.cashShifts.some((s) => s.storeId === storeId && s.status === 'open')) {
+          return UI.toast('Ya existe un turno abierto en esta tienda.', 'error');
+        }
+        UI.openModal({
+          title: `Abrir Turno de Caja — ${getStoreName(storeId)}`,
+          bodyHtml: `
+            <div class="stack-md">
+              <div class="form-group">
+                <label for="cb-open-amt">Fondo inicial en efectivo</label>
+                <input id="cb-open-amt" type="number" step="0.01" min="0" value="0" required />
+              </div>
+              <div class="form-group">
+                <label for="cb-open-note">Observación de apertura</label>
+                <input id="cb-open-note" type="text" placeholder="Ej. Billetes y monedas para cambio" />
+              </div>
+            </div>
+          `,
+          footerHtml: `<button id="cb-open-save" class="btn btn-success" type="button">Abrir caja</button>`
+        });
+        document.getElementById('cb-open-save').addEventListener('click', async () => {
+          const amt = Math.max(0, parseFloat(document.getElementById('cb-open-amt').value) || 0);
+          await db.collection('orgs').doc(AppState.orgId).collection('cashShifts').add({
+            storeId,
+            storeName: getStoreName(storeId),
+            staffUserId: AppState.staffSession.staffUserId,
+            staffUsername: AppState.staffSession.username,
+            openingAmount: amt,
+            openNote: document.getElementById('cb-open-note').value.trim(),
+            movements: [],
+            status: 'open',
+            openedAt: firebase.firestore.FieldValue.serverTimestamp()
+          });
+          await DBService.logAudit('Apertura de caja', `${getStoreName(storeId)} con ${formatMoney(amt)}`);
+          UI.closeModal();
+          UI.toast('Turno de caja abierto.', 'success');
+        });
+      });
+
+      document.getElementById('btn-add-cash-expense').addEventListener('click', () => {
+        const storeId = getActiveStoreId();
+        const openShift = AppState.cashShifts.find((s) => s.storeId === storeId && s.status === 'open');
+        if (!openShift) return UI.toast('Debes abrir un turno de caja primero.', 'error');
+        UI.openModal({
+          title: 'Registrar Gasto o Ingreso de Efectivo en Caja',
+          bodyHtml: `
+            <div class="stack-md">
+              <div class="form-group">
+                <label for="cb-mov-type">Tipo</label>
+                <select id="cb-mov-type">
+                  <option value="expense">💸 Gasto menor / Salida de efectivo (-)</option>
+                  <option value="income">💵 Reposición / Ingreso extra (+)</option>
+                </select>
+              </div>
+              <div class="form-group"><label for="cb-mov-amt">Monto</label><input id="cb-mov-amt" type="number" step="0.01" min="0.01" required /></div>
+              <div class="form-group"><label for="cb-mov-reason">Motivo / Comprobante</label><input id="cb-mov-reason" type="text" placeholder="Ej. Compra de fundas / Agua" required /></div>
+            </div>
+          `,
+          footerHtml: `<button id="cb-mov-save" class="btn btn-primary" type="button">Guardar movimiento</button>`
+        });
+        document.getElementById('cb-mov-save').addEventListener('click', async () => {
+          const amt = parseFloat(document.getElementById('cb-mov-amt').value) || 0;
+          const reason = document.getElementById('cb-mov-reason').value.trim();
+          if (amt <= 0 || !reason) return UI.toast('Completa monto y motivo.', 'error');
+          const nextMovs = [...(openShift.movements || []), {
+            type: document.getElementById('cb-mov-type').value,
+            amount: amt,
+            reason,
+            staffUsername: AppState.staffSession.username,
+            time: new Date().toISOString()
+          }];
+          await db.collection('orgs').doc(AppState.orgId).collection('cashShifts').doc(openShift.id).update({ movements: nextMovs });
+          UI.closeModal();
+          UI.toast('Movimiento de caja registrado.', 'success');
+        });
+      });
+
+      document.getElementById('btn-close-cash-shift').addEventListener('click', () => {
+        const storeId = getActiveStoreId();
+        const openShift = AppState.cashShifts.find((s) => s.storeId === storeId && s.status === 'open');
+        if (!openShift) return UI.toast('No hay ningún turno abierto en esta tienda.', 'error');
+        const m = computeShiftMetrics(openShift);
+
+        UI.openModal({
+          title: `Arqueo y Cierre de Caja — ${getStoreName(storeId)}`,
+          bodyHtml: `
+            <div class="stack-md">
+              <div class="subcard">
+                <div class="row-between"><span>Fondo inicial:</span><strong>${formatMoney(m.opening)}</strong></div>
+                <div class="row-between"><span>Ventas en efectivo:</span><strong>${formatMoney(m.cashSales)}</strong></div>
+                <div class="row-between"><span>Movimientos caja:</span><strong>${formatMoney(m.expenses)}</strong></div>
+                <div class="row-between grand-total"><strong>Efectivo esperado:</strong><strong>${formatMoney(m.expected)}</strong></div>
+              </div>
+              <div class="form-group">
+                <label for="cb-counted">Efectivo contado físicamente en gaveta *</label>
+                <input id="cb-counted" type="number" step="0.01" min="0" value="${m.expected}" required />
+              </div>
+              <div class="form-group">
+                <label for="cb-close-note">Observación de cierre</label>
+                <input id="cb-close-note" type="text" placeholder="Novedades del turno..." />
+              </div>
+            </div>
+          `,
+          footerHtml: `<button id="cb-close-save" class="btn btn-danger" type="button">Confirmar cierre y arqueo</button>`
+        });
+
+        document.getElementById('cb-close-save').addEventListener('click', async () => {
+          const counted = Math.max(0, parseFloat(document.getElementById('cb-counted').value) || 0);
+          const diff = Number((counted - m.expected).toFixed(2));
+          await db.collection('orgs').doc(AppState.orgId).collection('cashShifts').doc(openShift.id).update({
+            status: 'closed',
+            expectedAmount: m.expected,
+            countedAmount: counted,
+            difference: diff,
+            closeNote: document.getElementById('cb-close-note').value.trim(),
+            closedByUsername: AppState.staffSession.username,
+            closedAt: firebase.firestore.FieldValue.serverTimestamp()
+          });
+          await DBService.logAudit('Cierre de caja', `${getStoreName(storeId)} — Diferencia: ${formatMoney(diff)}`);
+          UI.closeModal();
+          UI.toast('Turno cerrado y arqueado.', 'success');
+        });
+      });
+
+      function renderCashbox() {
+        const storeId = getActiveStoreId();
+        const openShift = AppState.cashShifts.find((s) => s.storeId === storeId && s.status === 'open');
+        const m = computeShiftMetrics(openShift);
+
+        document.getElementById('cb-status').textContent = openShift ? `Abierta (${openShift.staffUsername})` : 'Cerrada';
+        document.getElementById('cb-opening').textContent = formatMoney(m.opening);
+        document.getElementById('cb-cash-sales').textContent = formatMoney(m.cashSales);
+        document.getElementById('cb-expenses').textContent = formatMoney(m.expenses);
+        document.getElementById('cb-expected').textContent = formatMoney(m.expected);
+
+        document.getElementById('cashbox-shifts-body').innerHTML = AppState.cashShifts.map((s) => {
+          const diff = Number(s.difference || 0);
+          return `
+            <tr>
+              <td>${UI.formatTimestamp(s.openedAt)}</td>
+              <td>${s.status === 'closed' ? UI.formatTimestamp(s.closedAt) : '-'}</td>
+              <td>${s.storeName}</td>
+              <td>${s.staffUsername}</td>
+              <td>${formatMoney(s.openingAmount)}</td>
+              <td>${s.status === 'closed' ? formatMoney(s.expectedAmount) : formatMoney(computeShiftMetrics(s).expected)}</td>
+              <td>${s.status === 'closed' ? formatMoney(s.countedAmount) : '-'}</td>
+              <td class="${diff < 0 ? 'text-danger' : (diff > 0 ? 'text-success' : '')}">${s.status === 'closed' ? formatMoney(diff) : '-'}</td>
+              <td><span class="pill ${s.status === 'open' ? 'pill-ok' : 'pill-warn'}">${s.status === 'open' ? 'Abierta' : 'Cerrada'}</span></td>
+            </tr>
+          `;
+        }).join('') || `<tr><td colspan="9" class="muted">Sin turnos registrados.</td></tr>`;
+      }
+
+      // =====================================================================
+      // MÓDULO 4: VENTAS, PROFORMAS Y CRÉDITOS / ABONOS
+      // =====================================================================
+      ['sales-doc-filter', 'sales-search-input'].forEach((id) => {
+        document.getElementById(id).addEventListener('input', renderSales);
+        document.getElementById(id).addEventListener('change', renderSales);
+      });
+
+      function renderSales() {
+        const fType = document.getElementById('sales-doc-filter').value;
+        const q = normalizeText(document.getElementById('sales-search-input').value);
+        const rows = AppState.sales.filter((s) => {
+          if (fType === 'sale' && s.status !== 'completed') return false;
+          if (fType === 'credit' && s.status !== 'credit') return false;
+          if (fType === 'quote' && s.status !== 'quote') return false;
+          if (fType === 'voided' && s.status !== 'voided') return false;
+          if (q && !`${normalizeText(s.receiptNumber)} ${normalizeText(s.customerSnapshot?.name)}`.includes(q)) return false;
+          return true;
+        });
+
+        document.getElementById('sales-table-body').innerHTML = rows.map((s) => {
+          const stLabel = ({ completed: 'Completada', credit: 'Crédito / Pendiente', quote: 'Proforma', voided: 'Anulada' })[s.status] || s.status;
+          const stCls = ({ completed: 'pill-ok', credit: 'pill-warn', quote: 'badge', voided: 'pill-danger' })[s.status] || 'badge';
+          return `
+            <tr>
+              <td><strong>${s.receiptNumber}</strong></td>
+              <td>${UI.formatTimestamp(s.createdAt)}</td>
+              <td>${s.storeName}</td>
+              <td>${s.customerSnapshot?.name || 'Consumidor Final'}</td>
+              <td>${s.staffUsername}</td>
+              <td>${s.paymentMethod}</td>
+              <td><strong>${formatMoney(s.totalAmount)}</strong></td>
+              <td class="${Number(s.balanceDue) > 0 ? 'text-danger' : ''}">${formatMoney(s.balanceDue || 0)}</td>
+              <td><span class="${stCls}">${stLabel}</span></td>
+              <td>
+                <div class="row-gap">
+                  <button type="button" class="btn btn-outline btn-sm btn-s-view" data-id="${s.id}">Ver</button>
+                  ${s.status === 'quote' ? `<button type="button" class="btn btn-primary btn-sm btn-s-conv" data-id="${s.id}">Facturar</button>` : ''}
+                  ${s.status === 'credit' ? `<button type="button" class="btn btn-success btn-sm btn-s-pay" data-id="${s.id}">Abonar</button>` : ''}
+                  ${(s.status === 'completed' || s.status === 'credit') && hasPerm('canVoidSales') ? `<button type="button" class="btn btn-danger btn-sm btn-s-void" data-id="${s.id}">Anular / Dev.</button>` : ''}
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('') || `<tr><td colspan="10" class="muted">No hay documentos registrados.</td></tr>`;
+
+        document.querySelectorAll('.btn-s-view').forEach((b) => {
+          const s = AppState.sales.find((x) => x.id === b.dataset.id);
+          if (s) b.addEventListener('click', () => openReceiptModal(s));
+        });
+
+        document.querySelectorAll('.btn-s-conv').forEach((b) => {
+          b.addEventListener('click', () => {
+            const s = AppState.sales.find((x) => x.id === b.dataset.id);
+            if (!s) return;
+            AppState.cart = (s.items || []).map((it) => ({
+              productId: it.productId, name: it.name, sku: it.sku, barcode: it.barcode,
+              unitSalePrice: it.unitSalePrice, costPrice: it.costPrice, taxRate: it.taxRate, qty: it.qty,
+              presetDiscountId: it.presetDiscount?.id || '', manualDiscountType: it.manualDiscount?.type || 'percent', manualDiscountValue: it.manualDiscount?.value || 0
+            }));
+            persistCartNow();
+            switchView('pos');
+            document.getElementById('pos-doc-type').value = 'sale';
+            UI.toast('Proforma cargada en Terminal de Ventas.', 'success');
+          });
+        });
+
+        document.querySelectorAll('.btn-s-pay').forEach((b) => {
+          b.addEventListener('click', () => {
+            const s = AppState.sales.find((x) => x.id === b.dataset.id);
+            if (!s) return;
+            UI.openModal({
+              title: `Registrar Abono — ${s.receiptNumber}`,
+              bodyHtml: `
+                <div class="stack-md">
+                  <div>Saldo pendiente actual: <strong class="text-danger">${formatMoney(s.balanceDue)}</strong></div>
+                  <div class="form-group"><label for="ab-amt">Monto del abono</label><input id="ab-amt" type="number" step="0.01" min="0.01" max="${s.balanceDue}" value="${s.balanceDue}" /></div>
+                </div>
+              `,
+              footerHtml: `<button id="ab-save" class="btn btn-success" type="button">Guardar abono</button>`
+            });
+            document.getElementById('ab-save').addEventListener('click', async () => {
+              const ab = Math.min(Number(s.balanceDue), Math.max(0, parseFloat(document.getElementById('ab-amt').value) || 0));
+              if (ab <= 0) return;
+              const nextBal = Number((Number(s.balanceDue) - ab).toFixed(2));
+              await db.collection('orgs').doc(AppState.orgId).collection('sales').doc(s.id).update({
+                paidAmount: Number((Number(s.paidAmount || 0) + ab).toFixed(2)),
+                balanceDue: nextBal,
+                status: nextBal <= 0 ? 'completed' : 'credit'
+              });
+              await DBService.logAudit('Abono crédito', `${s.receiptNumber} abono ${formatMoney(ab)}`);
+              UI.closeModal();
+              UI.toast('Abono registrado.', 'success');
+            });
+          });
+        });
+
+        document.querySelectorAll('.btn-s-void').forEach((b) => {
+          b.addEventListener('click', () => {
+            const s = AppState.sales.find((x) => x.id === b.dataset.id);
+            if (!s) return;
+            UI.openModal({
+              title: `Anular / Devolver Venta ${s.receiptNumber}`,
+              bodyHtml: `
+                <div class="stack-md">
+                  <p class="muted">Esta acción anulará el documento y reingresará automáticamente las unidades al stock de ${s.storeName}.</p>
+                  <div class="form-group"><label for="vd-reason">Motivo de anulación / devolución *</label><input id="vd-reason" type="text" placeholder="Ej. Devolución de cliente / Error de cobro" required /></div>
+                </div>
+              `,
+              footerHtml: `<button id="vd-save" class="btn btn-danger" type="button">Confirmar anulación</button>`
+            });
+            document.getElementById('vd-save').addEventListener('click', async () => {
+              const reason = document.getElementById('vd-reason').value.trim();
+              if (!reason) return UI.toast('Ingresa el motivo.', 'error');
+              try {
+                await DBService.voidOrReturnSale({ orgId: AppState.orgId, sale: s, reason, staffSession: AppState.staffSession });
+                UI.closeModal();
+                UI.toast('Venta anulada y stock revertido.', 'success');
+              } catch (err) {
+                UI.toast(err.message || 'Error al anular.', 'error');
+              }
+            });
+          });
+        });
+      }
+
+      // =====================================================================
+      // MÓDULO 5: CLIENTES
+      // =====================================================================
+      function openCustomerModal(existing = null, onSaved = null) {
+        const isEdit = Boolean(existing);
+        UI.openModal({
+          title: isEdit ? `Editar Cliente: ${existing.name}` : 'Nuevo Cliente',
+          bodyHtml: `
+            <div class="stack-md">
+              <div class="grid-2">
+                <div class="form-group"><label for="cm-name">Nombre / Razón Social *</label><input id="cm-name" type="text" value="${existing?.name || ''}" required /></div>
+                <div class="form-group"><label for="cm-tax">RUC / Cédula / DNI</label><input id="cm-tax" type="text" value="${existing?.taxId || ''}" /></div>
+              </div>
+              <div class="grid-3">
+                <div class="form-group"><label for="cm-phone">Teléfono / WhatsApp</label><input id="cm-phone" type="text" value="${existing?.phone || ''}" /></div>
+                <div class="form-group"><label for="cm-email">Correo</label><input id="cm-email" type="email" value="${existing?.email || ''}" /></div>
+                <div class="form-group"><label for="cm-limit">Cupo crédito ($)</label><input id="cm-limit" type="number" min="0" step="1" value="${existing?.creditLimit ?? 0}" /></div>
+              </div>
+              <div class="form-group"><label for="cm-addr">Dirección</label><input id="cm-addr" type="text" value="${existing?.address || ''}" /></div>
+            </div>
+          `,
+          footerHtml: `<button id="cm-save" class="btn btn-primary" type="button">Guardar cliente</button>`
+        });
+        document.getElementById('cm-save').addEventListener('click', async () => {
+          const name = document.getElementById('cm-name').value.trim();
+          if (!name) return UI.toast('El nombre es obligatorio.', 'error');
+          const data = {
+            name,
+            taxId: document.getElementById('cm-tax').value.trim(),
+            phone: document.getElementById('cm-phone').value.trim(),
+            email: document.getElementById('cm-email').value.trim(),
+            creditLimit: Math.max(0, parseFloat(document.getElementById('cm-limit').value) || 0),
+            address: document.getElementById('cm-addr').value.trim(),
+            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+          };
+          const col = db.collection('orgs').doc(AppState.orgId).collection('customers');
+          let id = existing?.id;
+          if (isEdit) await col.doc(id).update(data);
+          else {
+            const ref = await col.add({ ...data, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
+            id = ref.id;
+          }
+          UI.closeModal();
+          UI.toast('Cliente guardado.', 'success');
+          if (onSaved) onSaved(id);
+        });
+      }
+
+      document.getElementById('btn-new-customer').addEventListener('click', () => openCustomerModal(null));
+      document.getElementById('cust-search-input').addEventListener('input', renderCustomers);
+
+      function renderCustomers() {
+        const q = normalizeText(document.getElementById('cust-search-input').value);
+        const list = AppState.customers.filter((c) => !q || `${normalizeText(c.name)} ${String(c.taxId || '').toLowerCase()} ${String(c.phone || '').toLowerCase()}`.includes(q));
+        document.getElementById('customers-table-body').innerHTML = list.map((c) => {
+          const cSales = AppState.sales.filter((s) => s.customerId === c.id && s.status !== 'voided' && s.status !== 'quote');
+          const debt = cSales.reduce((acc, s) => acc + Number(s.balanceDue || 0), 0);
+          return `
+            <tr>
+              <td><strong>${c.name}</strong><div class="muted">${c.address || ''}</div></td>
+              <td>${c.taxId || '-'}</td>
+              <td>${c.phone || '-'}</td>
+              <td>${c.email || '-'}</td>
+              <td>${formatMoney(c.creditLimit || 0)}</td>
+              <td class="${debt > 0 ? 'text-danger' : ''}"><strong>${formatMoney(debt)}</strong></td>
+              <td>${cSales.length}</td>
+              <td><button type="button" class="btn btn-outline btn-sm btn-c-edit" data-id="${c.id}">Editar</button></td>
+            </tr>
+          `;
+        }).join('') || `<tr><td colspan="8" class="muted">Sin clientes registrados.</td></tr>`;
+
+        document.querySelectorAll('.btn-c-edit').forEach((b) => {
+          const c = AppState.customers.find((x) => x.id === b.dataset.id);
+          if (c) b.addEventListener('click', () => openCustomerModal(c));
+        });
+      }
+
+      // =====================================================================
+      // MÓDULO 6: REPORTES, EXPORTACIÓN Y BITÁCORA DE AUDITORÍA
+      // =====================================================================
+      document.getElementById('rep-date-val').value = localDateKeys().dateKey;
+      ['rep-period', 'rep-date-val', 'rep-store-filter'].forEach((id) => {
+        document.getElementById(id).addEventListener('change', renderReports);
+      });
+
+      document.getElementById('btn-export-backup').addEventListener('click', () => {
+        const lines = [['Comprobante', 'Fecha', 'Tienda', 'Cliente', 'Vendedor', 'Total', 'Estado'].join(',')];
+        AppState.sales.forEach((s) => {
+          lines.push([s.receiptNumber, s.dateKey, `"${s.storeName}"`, `"${s.customerSnapshot?.name || ''}"`, s.staffUsername, s.totalAmount, s.status].join(','));
+        });
+        const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `respaldo_ventas_${localDateKeys().dateKey}.csv`;
+        a.click();
+      });
+
+      function renderReports() {
+        const stSel = document.getElementById('rep-store-filter');
+        const prevSt = stSel.value;
+        stSel.innerHTML = `<option value="all">Todas las tiendas</option>` + AppState.stores.map((s) => `<option value="${s.id}">${s.name}</option>`).join('');
+        if (prevSt) stSel.value = prevSt;
+
+        const period = document.getElementById('rep-period').value;
+        const dateVal = document.getElementById('rep-date-val').value || localDateKeys().dateKey;
+        const stFilter = stSel.value;
+
+        const validSales = AppState.sales.filter((s) => {
+          if (s.status === 'voided' || s.status === 'quote') return false;
+          if (stFilter !== 'all' && s.storeId !== stFilter) return false;
+          if (period === 'daily') return s.dateKey === dateVal;
+          if (period === 'monthly') return s.monthKey === dateVal.slice(0, 7);
+          return s.yearKey === dateVal.slice(0, 4);
+        });
+
+        const rev = validSales.reduce((a, s) => a + Number(s.totalAmount || 0), 0);
+        const cost = validSales.reduce((a, s) => a + Number(s.totalCost || 0), 0);
+        const profit = validSales.reduce((a, s) => a + Number(s.netProfit || 0), 0);
+
+        document.getElementById('rep-count').textContent = validSales.length;
+        document.getElementById('rep-revenue').textContent = formatMoney(rev);
+        document.getElementById('rep-cost').textContent = formatMoney(cost);
+        document.getElementById('rep-profit').textContent = formatMoney(profit);
+
+        const prodAgg = new Map();
+        const staffAgg = new Map();
+        validSales.forEach((s) => {
+          const stCur = staffAgg.get(s.staffUsername) || { count: 0, total: 0 };
+          stCur.count += 1; stCur.total += Number(s.totalAmount || 0);
+          staffAgg.set(s.staffUsername, stCur);
+
+          (s.items || []).forEach((it) => {
+            const pCur = prodAgg.get(it.name) || { qty: 0, total: 0 };
+            pCur.qty += Number(it.qty || 0); pCur.total += Number(it.lineTotal || 0);
+            prodAgg.set(it.name, pCur);
+          });
+        });
+
+        document.getElementById('rep-top-products').innerHTML = [...prodAgg.entries()]
+          .sort((a, b) => b[1].qty - a[1].qty).slice(0, 10)
+          .map(([name, v]) => `<tr><td>${name}</td><td>${v.qty}</td><td><strong>${formatMoney(v.total)}</strong></td></tr>`).join('') || `<tr><td colspan="3" class="muted">Sin datos en el período.</td></tr>`;
+
+        document.getElementById('rep-by-staff').innerHTML = [...staffAgg.entries()]
+          .sort((a, b) => b[1].total - a[1].total)
+          .map(([user, v]) => `<tr><td>${user}</td><td>${v.count}</td><td><strong>${formatMoney(v.total)}</strong></td></tr>`).join('') || `<tr><td colspan="3" class="muted">Sin datos en el período.</td></tr>`;
+
+        document.getElementById('audit-logs-body').innerHTML = AppState.auditLogs.slice(0, 60).map((l) =>
+          `<tr><td>${UI.formatTimestamp(l.date)}</td><td>${l.staffUsername}</td><td><span class="badge">${l.action}</span></td><td>${l.detail}</td></tr>`
+        ).join('') || `<tr><td colspan="4" class="muted">Sin registros de auditoría.</td></tr>`;
+      }
+
+      // =====================================================================
+      // MÓDULO 7: TIENDAS, PERSONAL CON PERMISOS FINOS Y AJUSTES
+      // =====================================================================
+      document.getElementById('org-settings-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        await db.collection('orgs').doc(AppState.orgId).update({
+          name: document.getElementById('set-org-name').value.trim(),
+          currencySymbol: document.getElementById('set-currency').value.trim() || '$',
+          taxRateDefault: parseFloat(document.getElementById('set-tax').value) || 0,
+          maxManualDiscountPct: parseFloat(document.getElementById('set-max-disc').value) || 0,
+          receiptFormat: document.getElementById('set-receipt-format').value
+        });
+        await DBService.logAudit('Ajustes generales', 'Configuración de organización e impresión actualizada');
+        UI.toast('Configuración guardada.', 'success');
+      });
+
+      document.getElementById('btn-new-store').addEventListener('click', () => openStoreModal(null));
+      function openStoreModal(existing = null) {
+        const isEdit = Boolean(existing);
+        UI.openModal({
+          title: isEdit ? `Editar Tienda: ${existing.name}` : 'Nueva Tienda / Bodega',
+          bodyHtml: `
+            <div class="stack-md">
+              <div class="grid-2">
+                <div class="form-group"><label for="st-name">Nombre *</label><input id="st-name" type="text" value="${existing?.name || ''}" required /></div>
+                <div class="form-group"><label for="st-code">Código corto *</label><input id="st-code" type="text" value="${existing?.code || ''}" required /></div>
+              </div>
+              <div class="grid-2">
+                <div class="form-group"><label for="st-phone">Teléfono</label><input id="st-phone" type="text" value="${existing?.phone || ''}" /></div>
+                <div class="form-group"><label for="st-addr">Dirección</label><input id="st-addr" type="text" value="${existing?.address || ''}" /></div>
+              </div>
+              <label class="checkbox-inline"><input id="st-active" type="checkbox" ${(!isEdit || existing.active !== false) ? 'checked' : ''} /> Tienda activa</label>
+            </div>
+          `,
+          footerHtml: `<button id="st-save" class="btn btn-primary" type="button">Guardar tienda</button>`
+        });
+        document.getElementById('st-save').addEventListener('click', async () => {
+          const name = document.getElementById('st-name').value.trim();
+          const code = document.getElementById('st-code').value.trim().toUpperCase();
+          if (!name || !code) return UI.toast('Nombre y código son obligatorios.', 'error');
+          const data = { name, code, phone: document.getElementById('st-phone').value.trim(), address: document.getElementById('st-addr').value.trim(), active: document.getElementById('st-active').checked };
+          const col = db.collection('orgs').doc(AppState.orgId).collection('stores');
+          if (isEdit) await col.doc(existing.id).update(data);
+          else await col.add({ ...data, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
+          UI.closeModal();
+          UI.toast('Tienda guardada.', 'success');
+        });
+      }
+
+      document.getElementById('btn-new-staff').addEventListener('click', () => openStaffModal(null));
+      function openStaffModal(existing = null) {
+        const isEdit = Boolean(existing);
+        const perms = isEdit ? resolveUserPermissions(existing) : { ...DEFAULT_ROLE_PERMS.cashier };
+
+        UI.openModal({
+          title: isEdit ? `Editar Trabajador: ${existing.fullName}` : 'Nuevo Trabajador',
+          bodyHtml: `
+            <div class="stack-md">
+              <div class="grid-2">
+                <div class="form-group"><label for="sf-fullname">Nombre completo *</label><input id="sf-fullname" type="text" value="${existing?.fullName || ''}" required /></div>
+                <div class="form-group"><label for="sf-username">Usuario interno *</label><input id="sf-username" type="text" value="${existing?.username || ''}" ${isEdit ? 'readonly' : ''} required /></div>
+              </div>
+              <div class="grid-3">
+                <div class="form-group">
+                  <label for="sf-role">Rol base</label>
+                  <select id="sf-role">
+                    <option value="cashier" ${perms && existing?.role === 'cashier' ? 'selected' : ''}>Vendedor/Cajero</option>
+                    <option value="warehouse" ${existing?.role === 'warehouse' ? 'selected' : ''}>Bodeguero</option>
+                    <option value="admin" ${existing?.role === 'admin' ? 'selected' : ''}>Administrador</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="sf-store">Tienda asignada</label>
+                  <select id="sf-store">
+                    ${AppState.stores.map((s) => `<option value="${s.id}" ${existing?.assignedStoreId === s.id ? 'selected' : ''}>${s.name}</option>`).join('')}
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="sf-pin">${isEdit ? 'Nuevo PIN (dejar vacío = igual)' : 'PIN numérico *'}</label>
+                  <input id="sf-pin" type="password" inputmode="numeric" maxlength="8" placeholder="••••" />
+                </div>
+              </div>
+
+              <label class="checkbox-inline"><input id="sf-multi" type="checkbox" ${existing?.multiStoreAccess ? 'checked' : ''} /> Acceso a todas las tiendas (Multilocal)</label>
+
+              <div class="subcard">
+                <strong>Permisos específicos del trabajador:</strong>
+                <div class="grid-2 mt-sm">
+                  <label class="checkbox-inline"><input type="checkbox" id="p-canSell" ${perms.canSell ? 'checked' : ''} /> Realizar ventas y cobros</label>
+                  <label class="checkbox-inline"><input type="checkbox" id="p-canManageProducts" ${perms.canManageProducts ? 'checked' : ''} /> Crear y editar productos</label>
+                  <label class="checkbox-inline"><input type="checkbox" id="p-canAdjustStock" ${perms.canAdjustStock ? 'checked' : ''} /> Ingresar mercadería / ajustar stock</label>
+                  <label class="checkbox-inline"><input type="checkbox" id="p-canTransferStock" ${perms.canTransferStock ? 'checked' : ''} /> Transferir entre tiendas</label>
+                  <label class="checkbox-inline"><input type="checkbox" id="p-canVoidSales" ${perms.canVoidSales ? 'checked' : ''} /> Anular / devolver ventas</label>
+                  <label class="checkbox-inline"><input type="checkbox" id="p-canViewReports" ${perms.canViewReports ? 'checked' : ''} /> Ver reportes históricos</label>
+                  <label class="checkbox-inline"><input type="checkbox" id="p-canManageCustomers" ${perms.canManageCustomers ? 'checked' : ''} /> Gestionar clientes</label>
+                  <label class="checkbox-inline"><input type="checkbox" id="p-canManageSettings" ${perms.canManageSettings ? 'checked' : ''} /> Gestionar tiendas y personal</label>
+                </div>
+              </div>
+
+              <label class="checkbox-inline"><input id="sf-active" type="checkbox" ${(!isEdit || existing.active !== false) ? 'checked' : ''} /> Usuario activo</label>
+            </div>
+          `,
+          footerHtml: `<button id="sf-save" class="btn btn-primary" type="button">Guardar trabajador</button>`
+        });
+
+        document.getElementById('sf-role').addEventListener('change', (e) => {
+          const def = DEFAULT_ROLE_PERMS[e.target.value] || DEFAULT_ROLE_PERMS.cashier;
+          Object.keys(def).forEach((k) => { const el = document.getElementById(`p-${k}`); if (el) el.checked = def[k]; });
+        });
+
+        document.getElementById('sf-save').addEventListener('click', async () => {
+          const fullName = document.getElementById('sf-fullname').value.trim();
+          const username = document.getElementById('sf-username').value.trim().toLowerCase();
+          const pin = document.getElementById('sf-pin').value.trim();
+          const role = document.getElementById('sf-role').value;
+          if (!fullName || !username) return UI.toast('Nombre y usuario son obligatorios.', 'error');
+          if (!isEdit && !pin) return UI.toast('Define un PIN numérico para el nuevo trabajador.', 'error');
+
+          const permissions = {
+            canSell: document.getElementById('p-canSell').checked,
+            canManageProducts: document.getElementById('p-canManageProducts').checked,
+            canAdjustStock: document.getElementById('p-canAdjustStock').checked,
+            canTransferStock: document.getElementById('p-canTransferStock').checked,
+            canVoidSales: document.getElementById('p-canVoidSales').checked,
+            canViewReports: document.getElementById('p-canViewReports').checked,
+            canManageCustomers: document.getElementById('p-canManageCustomers').checked,
+            canManageSettings: document.getElementById('p-canManageSettings').checked
+          };
+
+          const data = {
+            fullName,
+            username,
+            role,
+            assignedStoreId: document.getElementById('sf-store').value || null,
+            multiStoreAccess: document.getElementById('sf-multi').checked,
+            permissions,
+            active: document.getElementById('sf-active').checked,
+            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+          };
+          if (pin) data.pinHash = await CryptoAuth.hashPin(AppState.orgId, username, pin);
+
+          const col = db.collection('orgs').doc(AppState.orgId).collection('staffUsers');
+          if (isEdit) await col.doc(existing.id).update(data);
+          else await col.add({ ...data, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
+
+          await DBService.logAudit('Gestión trabajador', `${fullName} (@${username} • ${roleLabel(role)})`);
+          UI.closeModal();
+          UI.toast('Trabajador guardado.', 'success');
+        });
+      }
+
+      function renderSettings() {
+        document.getElementById('set-org-name').value = AppState.orgData.name || '';
+        document.getElementById('set-currency').value = AppState.orgData.currencySymbol || '$';
+        document.getElementById('set-tax').value = AppState.orgData.taxRateDefault ?? 15;
+        document.getElementById('set-max-disc').value = AppState.orgData.maxManualDiscountPct ?? 15;
+        document.getElementById('set-receipt-format').value = AppState.orgData.receiptFormat || '80mm';
+
+        document.getElementById('stores-table-body').innerHTML = AppState.stores.map((s) => `
+          <tr>
+            <td><strong>${s.name}</strong></td>
+            <td>${s.code}</td>
+            <td>${s.phone || '-'}</td>
+            <td><span class="pill ${s.active !== false ? 'pill-ok' : 'pill-danger'}">${s.active !== false ? 'Activa' : 'Inactiva'}</span></td>
+            <td><button type="button" class="btn btn-outline btn-sm btn-st-edit" data-id="${s.id}">Editar</button></td>
+          </tr>
+        `).join('');
+        document.querySelectorAll('.btn-st-edit').forEach((b) => {
+          const s = AppState.stores.find((x) => x.id === b.dataset.id);
+          if (s) b.addEventListener('click', () => openStoreModal(s));
+        });
+
+        document.getElementById('staff-table-body').innerHTML = AppState.staffUsers.map((u) => {
+          const p = resolveUserPermissions(u);
+          const labels = [
+            p.canSell && 'Vender',
+            p.canManageProducts && 'Productos',
+            p.canAdjustStock && 'Stock',
+            p.canTransferStock && 'Transferir',
+            p.canVoidSales && 'Anular',
+            p.canViewReports && 'Reportes'
+          ].filter(Boolean).join(', ');
+          return `
+            <tr>
+              <td><strong>${u.fullName}</strong></td>
+              <td>@${u.username}</td>
+              <td>${roleLabel(u.role)}</td>
+              <td>${u.multiStoreAccess ? 'Todas' : getStoreName(u.assignedStoreId)}</td>
+              <td><small class="muted">${labels || 'Básico'}</small></td>
+              <td><span class="pill ${u.active !== false ? 'pill-ok' : 'pill-danger'}">${u.active !== false ? 'Activo' : 'Inactivo'}</span></td>
+              <td><button type="button" class="btn btn-outline btn-sm btn-sf-edit" data-id="${u.id}">Editar / Permisos</button></td>
+            </tr>
+          `;
+        }).join('');
+        document.querySelectorAll('.btn-sf-edit').forEach((b) => {
+          const u = AppState.staffUsers.find((x) => x.id === b.dataset.id);
+          if (u) b.addEventListener('click', () => openStaffModal(u));
+        });
       }
     })();
   </script>
