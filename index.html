@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>StockPulse — Base Sincronizada</title>
+  <title>StockPulse — Inventario y Base Sincronizada</title>
   <meta name="theme-color" content="#0f172a" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Ctext x='32' y='42' font-size='28' text-anchor='middle' fill='%23ffffff' font-family='system-ui,sans-serif' font-weight='700'%3ESP%3C/text%3E%3C/svg%3E" />
 
@@ -43,6 +43,8 @@
       --primary: #2563eb;
       --primary-hover: #1d4ed8;
       --secondary: #0f172a;
+      --success: #16a34a;
+      --warn: #d97706;
       --danger: #dc2626;
       --radius: 12px;
       --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
@@ -62,6 +64,8 @@
     .muted { color: var(--muted); font-size: 0.875rem; }
     .error-text { color: var(--danger); font-size: 0.875rem; min-height: 1.2em; }
     .status-text { color: var(--primary); font-size: 0.875rem; min-height: 1.2em; }
+    .mt-sm { margin-top: 0.5rem; }
+    .mt-md { margin-top: 1rem; }
 
     .auth-screen {
       display: none;
@@ -91,6 +95,24 @@
       border-radius: 999px;
       background: #dbeafe;
       color: var(--primary);
+    }
+    .badge-ok {
+      display: inline-block;
+      font-size: 0.75rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: #dcfce7;
+      color: #15803d;
+      font-weight: 600;
+    }
+    .badge-neutral {
+      display: inline-block;
+      font-size: 0.75rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: #334155;
+      font-weight: 600;
     }
 
     .info-box {
@@ -134,11 +156,15 @@
       gap: 0.5rem;
     }
     .row-between { justify-content: space-between; width: 100%; }
+    .wrap-gap { flex-wrap: wrap; gap: 0.5rem; }
     .brand-inline { display: flex; align-items: center; gap: 0.5rem; }
     .sub-meta { font-size: 0.78rem; color: var(--muted); }
 
-    .pill { font-size: 0.72rem; padding: 0.15rem 0.5rem; border-radius: 999px; font-weight: 600; }
+    .pill { font-size: 0.72rem; padding: 0.15rem 0.55rem; border-radius: 999px; font-weight: 600; display: inline-block; }
     .pill-ok { background: #dcfce7; color: #166534; }
+    .pill-warn { background: #fef3c7; color: #92400e; }
+    .pill-danger { background: #fee2e2; color: #b91c1c; }
+    .pill-muted { background: #e2e8f0; color: #475569; }
 
     .body-grid { display: flex; flex: 1; min-height: calc(100vh - 58px); }
     .sidebar {
@@ -151,38 +177,59 @@
       justify-content: space-between;
       flex-shrink: 0;
     }
+    .nav-list { display: flex; flex-direction: column; gap: 0.25rem; }
+    .nav-item {
+      width: 100%;
+      text-align: left;
+      border: none;
+      background: transparent;
+      padding: 0.65rem 0.8rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .nav-item:hover { background: var(--surface-2); }
+    .nav-item.active { background: #eff6ff; color: var(--primary); font-weight: 700; }
     .sidebar-footer { padding-top: 0.75rem; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 0.5rem; }
 
-    .main-content { flex: 1; padding: 1.25rem; overflow-x: hidden; }
+    .main-content { flex: 1; padding: 1.15rem; overflow-x: hidden; }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 1.25rem;
+      padding: 1.15rem;
       box-shadow: var(--shadow);
     }
+    .card-header { margin-bottom: 0.9rem; }
 
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8rem; }
     .stack-md { display: flex; flex-direction: column; gap: 0.75rem; }
     .form-group { display: flex; flex-direction: column; gap: 0.3rem; }
     .form-group label { font-size: 0.82rem; font-weight: 600; color: #334155; }
+    .checkbox-inline { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.86rem; cursor: pointer; }
+    .checkbox-inline input { width: auto; }
 
     input, select {
       width: 100%;
-      padding: 0.55rem 0.7rem;
+      padding: 0.52rem 0.7rem;
       border: 1px solid #cbd5e1;
       border-radius: 8px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       background: #fff;
       color: var(--text);
     }
     input:focus, select:focus { outline: 2px solid rgba(37, 99, 235, 0.25); border-color: var(--primary); }
     .select-sm { width: auto; min-width: 150px; padding: 0.35rem 0.55rem; font-size: 0.82rem; }
+    .input-sm { width: auto; min-width: 210px; padding: 0.42rem 0.65rem; font-size: 0.85rem; }
 
     .btn {
       border: 1px solid transparent;
       border-radius: 8px;
-      padding: 0.52rem 0.9rem;
-      font-size: 0.88rem;
+      padding: 0.52rem 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
@@ -190,20 +237,66 @@
       justify-content: center;
       gap: 0.35rem;
     }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
     .btn-secondary { background: var(--secondary); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
     .btn-outline { background: #fff; color: var(--text); border-color: #cbd5e1; }
+    .btn-outline:hover:not(:disabled) { background: var(--surface-2); }
     .btn-ghost { background: transparent; color: var(--muted); }
-    .btn-ghost:hover { background: var(--surface-2); color: var(--text); }
-    .btn-sm { padding: 0.35rem 0.65rem; font-size: 0.8rem; }
+    .btn-ghost:hover:not(:disabled) { background: var(--surface-2); color: var(--text); }
+    .btn-sm { padding: 0.34rem 0.62rem; font-size: 0.78rem; }
     .btn-lg { padding: 0.72rem 1.1rem; font-size: 0.96rem; }
     .btn-full { width: 100%; }
     .btn-icon { padding: 0.4rem 0.6rem; background: var(--surface-2); border: 1px solid var(--border); }
 
-    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; margin-top: 1rem; }
-    .kpi-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 0.8rem; display: flex; flex-direction: column; gap: 0.2rem; }
-    .kpi-card strong { font-size: 1.15rem; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.75rem; }
+    .kpi-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      text-align: left;
+    }
+    .kpi-card strong { font-size: 1.18rem; }
+    .kpi-clickable { cursor: pointer; }
+    .kpi-clickable:hover { border-color: var(--primary); }
+
+    .table-responsive { overflow-x: auto; }
+    .data-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    .data-table th, .data-table td { padding: 0.55rem 0.6rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+    .data-table th { background: var(--surface-2); font-weight: 700; color: #334155; }
+    .prod-thumb { width: 38px; height: 38px; border-radius: 7px; object-fit: cover; background: #e2e8f0; border: 1px solid var(--border); flex-shrink: 0; }
+    .photo-preview-wrap { display: flex; align-items: center; gap: 0.65rem; }
+    .photo-preview { width: 58px; height: 58px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-radius: 14px;
+      padding: 1rem 1.2rem;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+    }
+    .modal-header { padding-bottom: 0.55rem; border-bottom: 1px solid var(--border); }
+    .modal-body { padding: 0.9rem 0; }
+    .modal-footer { display: flex; justify-content: flex-end; gap: 0.5rem; padding-top: 0.6rem; border-top: 1px solid var(--border); }
 
     .toast-container { position: fixed; bottom: 1rem; right: 1rem; z-index: 80; display: flex; flex-direction: column; gap: 0.45rem; }
     .toast { background: #0f172a; color: #fff; padding: 0.65rem 0.9rem; border-radius: 10px; font-size: 0.86rem; box-shadow: var(--shadow); }
@@ -212,6 +305,7 @@
 
     .mobile-only { display: none; }
     @media (max-width: 900px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
       .mobile-only { display: inline-flex; }
       .sidebar {
         position: fixed;
@@ -264,7 +358,7 @@
         <div id="quick-user-chips" class="chips-wrap"></div>
       </div>
 
-      <form id="staff-login-form" class="stack-md">
+      <form id="staff-login-form" class="stack-md mt-sm">
         <div class="form-group">
           <label for="login-username">Usuario interno</label>
           <input id="login-username" type="text" autocomplete="username" placeholder="admin" required />
@@ -279,7 +373,7 @@
     </div>
   </section>
 
-  <!-- APP PRINCIPAL (SIN PESTAÑAS DE MÓDULOS, LISTA PARA IR AGREGANDO UNA POR UNA) -->
+  <!-- APP PRINCIPAL -->
   <div id="app-shell" class="app-shell hidden">
     <header class="topbar">
       <div class="topbar-left">
@@ -307,32 +401,147 @@
 
     <div class="body-grid">
       <aside id="sidebar" class="sidebar">
-        <div>
-          <p class="muted">Sin pestañas activas. Dime cuál quieres construir primero.</p>
-        </div>
+        <nav class="nav-list">
+          <button class="nav-item active" type="button">📦 Inventario</button>
+        </nav>
         <div class="sidebar-footer">
-          <button id="btn-install-pwa" class="btn btn-secondary btn-sm btn-full hidden">📲 Instalar aplicación</button>
+          <button id="btn-install-pwa" class="btn btn-secondary btn-sm btn-full hidden" type="button">📲 Instalar aplicación</button>
           <small class="muted">Sincronización en tiempo real activa.</small>
         </div>
       </aside>
 
       <main id="main-content" class="main-content">
-        <div class="card">
-          <h2>Base Sincronizada Lista</h2>
-          <p class="muted">
-            La conexión con Google, el usuario <strong>admin</strong> y la escucha en tiempo real de la organización están activos.
-            Indícame qué pestaña o módulo quieres que armemos primero.
-          </p>
+        <!-- PESTAÑA INVENTARIO -->
+        <section id="view-inventory">
+          <div class="card">
+            <div class="card-header row-between wrap-gap">
+              <div>
+                <h2>Inventario por Tienda</h2>
+                <p class="muted">Crea productos, ingresa mercadería, ajusta existencias y gestiona ítems sin control de stock.</p>
+              </div>
+              <div class="row-gap wrap-gap">
+                <button id="btn-open-new-product" class="btn btn-primary btn-sm" type="button">+ Nuevo producto</button>
+                <button id="btn-open-incoming-stock" class="btn btn-success btn-sm" type="button">📥 Ingresar mercadería</button>
+                <button id="btn-open-adjust-stock" class="btn btn-outline btn-sm" type="button">⚖️ Ajuste / Conteo</button>
+                <button id="btn-open-transfer-stock" class="btn btn-secondary btn-sm" type="button">🔄 Transferir</button>
+              </div>
+            </div>
 
-          <div class="kpi-grid">
-            <div class="kpi-card"><span class="muted">Tiendas</span><strong id="sync-count-stores">0</strong></div>
-            <div class="kpi-card"><span class="muted">Usuarios</span><strong id="sync-count-users">0</strong></div>
-            <div class="kpi-card"><span class="muted">Productos</span><strong id="sync-count-products">0</strong></div>
-            <div class="kpi-card"><span class="muted">Clientes</span><strong id="sync-count-customers">0</strong></div>
-            <div class="kpi-card"><span class="muted">Ventas</span><strong id="sync-count-sales">0</strong></div>
+            <!-- Indicadores clave -->
+            <div class="kpi-grid">
+              <div class="kpi-card">
+                <span class="muted">Productos activos</span>
+                <strong id="inv-kpi-active-products">0</strong>
+              </div>
+              <div class="kpi-card">
+                <span class="muted">Unidades físicas en stock</span>
+                <strong id="inv-kpi-total-units">0</strong>
+              </div>
+              <button id="inv-kpi-alerts-card" class="kpi-card kpi-clickable" type="button" title="Filtrar stock bajo o agotado">
+                <span class="muted">Alertas (Bajo / Agotado)</span>
+                <strong id="inv-kpi-alerts">0</strong>
+              </button>
+              <div class="kpi-card">
+                <span class="muted">Valor en inventario (Venta)</span>
+                <strong id="inv-kpi-sale-value">$0.00</strong>
+              </div>
+              <div id="inv-kpi-cost-card" class="kpi-card admin-only-col">
+                <span class="muted">Valor en inventario (Costo)</span>
+                <strong id="inv-kpi-cost-value">$0.00</strong>
+              </div>
+            </div>
+
+            <!-- Filtros y buscador -->
+            <div class="row-between wrap-gap mt-md mb-sm">
+              <div class="row-gap wrap-gap">
+                <input id="inv-search-input" class="input-sm" type="text" placeholder="Buscar nombre, SKU o código..." />
+                <select id="inv-category-filter" class="select-sm">
+                  <option value="all">Todas las categorías</option>
+                </select>
+                <select id="inv-status-filter" class="select-sm">
+                  <option value="all">Todos los estados</option>
+                  <option value="low_or_out">⚠️ Stock bajo o agotado</option>
+                  <option value="low">🟡 Stock bajo</option>
+                  <option value="out">🔴 Agotado (0)</option>
+                  <option value="no_stock">∞ Sin control de stock</option>
+                </select>
+              </div>
+              <button id="btn-inv-reset-filters" class="btn btn-ghost btn-sm" type="button">Limpiar filtros</button>
+            </div>
+
+            <!-- Tabla de existencias -->
+            <div class="table-responsive mt-sm">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Producto</th>
+                    <th>Código / SKU</th>
+                    <th>Control</th>
+                    <th class="admin-only-col">Costo</th>
+                    <th>P. Venta</th>
+                    <th>Stock actual</th>
+                    <th>Stock mín.</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="inventory-table-body"></tbody>
+              </table>
+            </div>
           </div>
-        </div>
+
+          <!-- Kardex -->
+          <div class="card mt-md">
+            <div class="card-header row-between wrap-gap">
+              <div>
+                <h3>Kardex de Movimientos</h3>
+                <p class="muted">Solo registra cambios físicos de productos con control de stock.</p>
+              </div>
+              <select id="kardex-type-filter" class="select-sm">
+                <option value="all">Todos los movimientos</option>
+                <option value="purchase_in">Entrada mercadería</option>
+                <option value="manual_out">Salida manual</option>
+                <option value="count_adj">Ajuste / Conteo</option>
+                <option value="transfer_out">Transferencia salida</option>
+                <option value="transfer_in">Transferencia entrada</option>
+                <option value="sale_out">Venta</option>
+                <option value="sale_void_in">Anulación venta</option>
+              </select>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Fecha / Hora</th>
+                    <th>Tienda</th>
+                    <th>Producto</th>
+                    <th>Tipo</th>
+                    <th>Anterior</th>
+                    <th>Delta</th>
+                    <th>Resultante</th>
+                    <th>Responsable</th>
+                    <th>Motivo</th>
+                  </tr>
+                </thead>
+                <tbody id="kardex-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
       </main>
+    </div>
+  </div>
+
+  <!-- MODAL -->
+  <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div id="modal-card" class="modal-card">
+      <div class="modal-header row-between">
+        <h3 id="modal-title">Detalle</h3>
+        <button id="btn-modal-close" class="btn btn-ghost btn-sm" type="button">✕</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+      <div id="modal-footer" class="modal-footer"></div>
     </div>
   </div>
 
@@ -387,7 +596,7 @@
     };
 
     // =========================================================================
-    // 3. ESTADO Y SERVICIO FIRESTORE SINCRONIZADO
+    // 3. ESTADO, UTILIDADES Y SERVICIO FIRESTORE
     // =========================================================================
     const AppState = {
       googleUser: null,
@@ -420,6 +629,78 @@
     function roleLabel(r) {
       return ({ admin: 'Administrador', cashier: 'Vendedor/Cajero', warehouse: 'Bodeguero' })[r] || r;
     }
+
+    function formatMoney(n) {
+      return `${AppState.orgData?.currencySymbol || '$'}${Number(n || 0).toFixed(2)}`;
+    }
+
+    function normalizeText(s) {
+      return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+    }
+
+    function tracksStock(product) {
+      return product?.trackStock !== false;
+    }
+
+    function getStockForStore(storeId, product) {
+      if (!tracksStock(product)) return null;
+      return Number(AppState.inventoryMap.get(`${storeId}_${product.id}`)?.stock || 0);
+    }
+
+    function getMinStockForStore(storeId, product) {
+      if (!tracksStock(product)) return null;
+      const rec = AppState.inventoryMap.get(`${storeId}_${product.id}`);
+      return (rec && rec.minStock !== undefined && rec.minStock !== null)
+        ? Number(rec.minStock)
+        : Number(product.defaultMinStock ?? 5);
+    }
+
+    const UI = {
+      toast(msg, type = 'info') {
+        const el = document.createElement('div');
+        el.className = `toast ${type}`;
+        el.textContent = msg;
+        document.getElementById('toast-container').appendChild(el);
+        setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 250); }, 3200);
+      },
+      openModal({ title, bodyHtml, footerHtml = '' }) {
+        document.getElementById('modal-title').textContent = title;
+        document.getElementById('modal-body').innerHTML = bodyHtml;
+        document.getElementById('modal-footer').innerHTML = footerHtml;
+        document.getElementById('modal-backdrop').classList.remove('hidden');
+      },
+      closeModal() {
+        document.getElementById('modal-backdrop').classList.add('hidden');
+        document.getElementById('modal-body').innerHTML = '';
+        document.getElementById('modal-footer').innerHTML = '';
+      },
+      compressImageFile(file, maxSize = 480, quality = 0.72) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            const img = new Image();
+            img.onload = () => {
+              let { width, height } = img;
+              if (width > height && width > maxSize) { height = Math.round((height * maxSize) / width); width = maxSize; }
+              else if (height >= width && height > maxSize) { width = Math.round((width * maxSize) / height); height = maxSize; }
+              const canvas = document.createElement('canvas');
+              canvas.width = width; canvas.height = height;
+              canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+              resolve(canvas.toDataURL('image/jpeg', quality));
+            };
+            img.onerror = reject;
+            img.src = ev.target.result;
+          };
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      },
+      formatTimestamp(ts) {
+        if (!ts) return '-';
+        const d = ts.toDate ? ts.toDate() : new Date(ts);
+        return isNaN(d.getTime()) ? '-' : d.toLocaleString('es-EC', { dateStyle: 'short', timeStyle: 'short' });
+      }
+    };
 
     const DBService = {
       orgRef(orgId) { return db.collection('orgs').doc(orgId); },
@@ -483,11 +764,181 @@
           ref.collection('sales').orderBy('createdAt', 'desc').limit(500).onSnapshot((qs) => { AppState.sales = qs.docs.map((d) => ({ id: d.id, ...d.data() })); onDataChanged('sales'); })
         ];
         AppState.unsubscribes.push(...subs);
+      },
+
+      async saveProductWithInitialStock({ orgId, storeId, productId, payload, initialStock, staffSession }) {
+        const col = this.orgRef(orgId).collection('products');
+        const data = {
+          ...payload,
+          trackStock: Boolean(payload.trackStock),
+          normalizedName: normalizeText(payload.name),
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        };
+
+        if (productId) {
+          await col.doc(productId).update(data);
+          return productId;
+        }
+
+        const prodRef = await col.add({ ...data, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
+        const initQty = data.trackStock ? Math.max(0, Number(initialStock || 0)) : 0;
+        const minDef = data.trackStock ? Number(data.defaultMinStock ?? 5) : 0;
+
+        for (const st of AppState.stores) {
+          const stockVal = (st.id === storeId) ? initQty : 0;
+          await this.orgRef(orgId).collection('storeInventory').doc(`${st.id}_${prodRef.id}`).set({
+            storeId: st.id,
+            productId: prodRef.id,
+            stock: stockVal,
+            minStock: minDef,
+            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+          }, { merge: true });
+        }
+
+        if (data.trackStock && initQty > 0) {
+          await this.orgRef(orgId).collection('kardex').doc().set({
+            date: firebase.firestore.FieldValue.serverTimestamp(),
+            storeId,
+            storeName: getStoreName(storeId),
+            productId: prodRef.id,
+            productName: data.name,
+            barcode: data.barcode || '',
+            sku: data.sku || '',
+            type: 'purchase_in',
+            previousStock: 0,
+            delta: initQty,
+            resultingStock: initQty,
+            reason: 'Stock inicial al crear producto',
+            staffUserId: staffSession.staffUserId,
+            staffUsername: staffSession.username,
+            staffRole: staffSession.role,
+            transferId: null
+          });
+        }
+        return prodRef.id;
+      },
+
+      async adjustInventory({ orgId, storeId, productId, mode, value, reason, staffSession, customMinStock, newCostPrice }) {
+        const product = AppState.products.find((p) => p.id === productId);
+        if (!product) throw new Error('Producto no encontrado.');
+        if (!tracksStock(product)) throw new Error('Este producto está configurado como "No lleva stock".');
+
+        const invRef = this.orgRef(orgId).collection('storeInventory').doc(`${storeId}_${productId}`);
+        const kRef = this.orgRef(orgId).collection('kardex').doc();
+        const prodRef = this.orgRef(orgId).collection('products').doc(productId);
+
+        await db.runTransaction(async (tx) => {
+          const snap = await tx.get(invRef);
+          const prevStock = snap.exists ? Number(snap.data().stock || 0) : 0;
+          const prevMin = snap.exists ? Number(snap.data().minStock ?? product.defaultMinStock ?? 5) : Number(product.defaultMinStock ?? 5);
+          const nextMin = (customMinStock !== undefined && customMinStock !== '') ? Math.max(0, Number(customMinStock)) : prevMin;
+          const numVal = Number(value || 0);
+          let nextStock = prevStock, delta = 0, type = 'count_adj';
+
+          if (mode === 'purchase_in') {
+            if (numVal <= 0) throw new Error('La cantidad de mercadería debe ser mayor a 0.');
+            delta = numVal;
+            nextStock = prevStock + delta;
+            type = 'purchase_in';
+          } else if (mode === 'manual_out') {
+            if (numVal <= 0) throw new Error('La cantidad debe ser mayor a 0.');
+            if (prevStock - numVal < 0) throw new Error(`Stock insuficiente (${prevStock} disponibles).`);
+            delta = -numVal;
+            nextStock = prevStock + delta;
+            type = 'manual_out';
+          } else if (mode === 'count_adj') {
+            if (numVal < 0) throw new Error('El stock no puede ser negativo.');
+            nextStock = numVal;
+            delta = nextStock - prevStock;
+            type = 'count_adj';
+          }
+
+          if (newCostPrice !== undefined && newCostPrice !== '' && !Number.isNaN(Number(newCostPrice))) {
+            tx.update(prodRef, { costPrice: Math.max(0, Number(newCostPrice)), updatedAt: firebase.firestore.FieldValue.serverTimestamp() });
+          }
+
+          tx.set(invRef, {
+            storeId,
+            productId,
+            stock: nextStock,
+            minStock: nextMin,
+            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+          }, { merge: true });
+
+          tx.set(kRef, {
+            date: firebase.firestore.FieldValue.serverTimestamp(),
+            storeId,
+            storeName: getStoreName(storeId),
+            productId,
+            productName: product.name,
+            barcode: product.barcode || '',
+            sku: product.sku || '',
+            type,
+            previousStock: prevStock,
+            delta,
+            resultingStock: nextStock,
+            reason: reason || (mode === 'purchase_in' ? 'Ingreso de mercadería' : 'Ajuste de inventario'),
+            staffUserId: staffSession.staffUserId,
+            staffUsername: staffSession.username,
+            staffRole: staffSession.role,
+            transferId: null
+          });
+        });
+      },
+
+      async transferBetweenStores({ orgId, fromStoreId, toStoreId, productId, qty, notes, staffSession }) {
+        if (!fromStoreId || !toStoreId || fromStoreId === toStoreId) throw new Error('Selecciona tiendas origen y destino distintas.');
+        const product = AppState.products.find((p) => p.id === productId);
+        if (!product) throw new Error('Producto no encontrado.');
+        if (!tracksStock(product)) throw new Error('Este producto no lleva stock y no requiere transferencia.');
+        const numQty = Number(qty || 0);
+        if (numQty <= 0) throw new Error('La cantidad debe ser mayor a 0.');
+
+        const fromRef = this.orgRef(orgId).collection('storeInventory').doc(`${fromStoreId}_${productId}`);
+        const toRef = this.orgRef(orgId).collection('storeInventory').doc(`${toStoreId}_${productId}`);
+        const trRef = this.orgRef(orgId).collection('transfers').doc();
+        const kOut = this.orgRef(orgId).collection('kardex').doc();
+        const kIn = this.orgRef(orgId).collection('kardex').doc();
+
+        await db.runTransaction(async (tx) => {
+          const fSnap = await tx.get(fromRef);
+          const tSnap = await tx.get(toRef);
+          const prevF = fSnap.exists ? Number(fSnap.data().stock || 0) : 0;
+          const prevT = tSnap.exists ? Number(tSnap.data().stock || 0) : 0;
+          if (prevF < numQty) throw new Error(`Stock insuficiente en ${getStoreName(fromStoreId)} (${prevF} disp.).`);
+
+          tx.set(fromRef, { storeId: fromStoreId, productId, stock: prevF - numQty, updatedAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true });
+          tx.set(toRef, { storeId: toStoreId, productId, stock: prevT + numQty, updatedAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true });
+          tx.set(trRef, {
+            fromStoreId,
+            fromStoreName: getStoreName(fromStoreId),
+            toStoreId,
+            toStoreName: getStoreName(toStoreId),
+            items: [{ productId, productName: product.name, sku: product.sku, qty: numQty }],
+            notes: notes || '',
+            createdByStaffId: staffSession.staffUserId,
+            createdByStaffName: staffSession.fullName,
+            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+          });
+          const base = {
+            date: firebase.firestore.FieldValue.serverTimestamp(),
+            productId,
+            productName: product.name,
+            barcode: product.barcode || '',
+            sku: product.sku || '',
+            staffUserId: staffSession.staffUserId,
+            staffUsername: staffSession.username,
+            staffRole: staffSession.role,
+            transferId: trRef.id
+          };
+          tx.set(kOut, { ...base, storeId: fromStoreId, storeName: getStoreName(fromStoreId), type: 'transfer_out', previousStock: prevF, delta: -numQty, resultingStock: prevF - numQty, reason: notes || `Envío a ${getStoreName(toStoreId)}` });
+          tx.set(kIn, { ...base, storeId: toStoreId, storeName: getStoreName(toStoreId), type: 'transfer_in', previousStock: prevT, delta: numQty, resultingStock: prevT + numQty, reason: notes || `Recepción desde ${getStoreName(fromStoreId)}` });
+        });
       }
     };
 
     // =========================================================================
-    // 4. CONTROL DE SESIÓN Y VISTA BASE
+    // 4. CONTROL DE SESIÓN Y PESTAÑA INVENTARIO
     // =========================================================================
     (() => {
       let deferredInstallPrompt = null;
@@ -506,9 +957,9 @@
         document.getElementById('btn-install-pwa').classList.add('hidden');
       });
 
-      document.getElementById('btn-mobile-menu').addEventListener('click', () => {
-        document.getElementById('sidebar').classList.toggle('open');
-      });
+      document.getElementById('btn-modal-close').addEventListener('click', UI.closeModal);
+      document.getElementById('modal-backdrop').addEventListener('click', (e) => { if (e.target.id === 'modal-backdrop') UI.closeModal(); });
+      document.getElementById('btn-mobile-menu').addEventListener('click', () => document.getElementById('sidebar').classList.toggle('open'));
 
       document.getElementById('btn-google-login').addEventListener('click', async () => {
         document.getElementById('layer1-status').textContent = 'Conectando con Google...';
@@ -539,13 +990,13 @@
         AppState.orgId = orgId;
         DBService.subscribeOrgData(orgId, () => {
           if (!AppState.staffSession) renderLayer2Users();
-          else renderBaseApp();
+          else renderInventoryApp();
         });
         const existing = CryptoAuth.loadStaffSession(orgId);
         if (existing) {
           AppState.staffSession = existing;
           showScreen('app');
-          renderBaseApp();
+          renderInventoryApp();
         } else {
           showScreen('layer2');
           renderLayer2Users();
@@ -586,7 +1037,7 @@
         AppState.staffSession = CryptoAuth.saveStaffSession(AppState.orgId, u, storeId);
         document.getElementById('staff-login-form').reset();
         showScreen('app');
-        renderBaseApp();
+        renderInventoryApp();
       });
 
       document.getElementById('btn-lock-session').addEventListener('click', () => {
@@ -605,26 +1056,464 @@
           { id: sess.staffUserId, username: sess.username, fullName: sess.fullName, role: sess.role, assignedStoreId: sess.assignedStoreId, multiStoreAccess: sess.multiStoreAccess },
           sess.activeStoreId
         );
-        renderBaseApp();
+        renderInventoryApp();
       });
 
-      function renderBaseApp() {
+      function openProductModal(existingProduct = null) {
+        const isEdit = Boolean(existingProduct);
+        const isAdmin = AppState.staffSession?.role === 'admin';
+        const hasStock = isEdit ? tracksStock(existingProduct) : true;
+        const activeStoreId = getActiveStoreId();
+        const currentStoreStock = isEdit && hasStock ? getStockForStore(activeStoreId, existingProduct) : 0;
+        const currentStoreMin = isEdit && hasStock ? getMinStockForStore(activeStoreId, existingProduct) : 5;
+        let photoData = isEdit ? (existingProduct.photoBase64 || '') : '';
+
+        UI.openModal({
+          title: isEdit ? `Editar producto: ${existingProduct.name}` : 'Nuevo Producto',
+          bodyHtml: `
+            <div class="stack-md">
+              <div class="grid-2">
+                <div class="form-group">
+                  <label for="pm-name">Nombre *</label>
+                  <input id="pm-name" type="text" value="${isEdit ? (existingProduct.name || '') : ''}" required />
+                </div>
+                <div class="form-group">
+                  <label for="pm-sku">SKU interno *</label>
+                  <input id="pm-sku" type="text" value="${isEdit ? (existingProduct.sku || '') : ''}" required />
+                </div>
+              </div>
+
+              <div class="grid-3">
+                <div class="form-group">
+                  <label for="pm-barcode">Código de barras</label>
+                  <input id="pm-barcode" type="text" value="${isEdit ? (existingProduct.barcode || '') : ''}" />
+                </div>
+                <div class="form-group">
+                  <label for="pm-category">Categoría *</label>
+                  <input id="pm-category" type="text" value="${isEdit ? (existingProduct.category || 'General') : 'General'}" required />
+                </div>
+                <div class="form-group">
+                  <label for="pm-unit">Unidad *</label>
+                  <input id="pm-unit" type="text" value="${isEdit ? (existingProduct.unit || 'und') : 'und'}" required />
+                </div>
+              </div>
+
+              <div class="grid-3">
+                <div class="form-group ${isAdmin ? '' : 'hidden'}">
+                  <label for="pm-cost">Costo unitario</label>
+                  <input id="pm-cost" type="number" step="0.01" min="0" value="${isEdit ? (existingProduct.costPrice ?? 0) : 0}" />
+                </div>
+                <div class="form-group">
+                  <label for="pm-price">Precio de venta *</label>
+                  <input id="pm-price" type="number" step="0.01" min="0" value="${isEdit ? (existingProduct.salePrice ?? 0) : 0}" required />
+                </div>
+                <div class="form-group">
+                  <label for="pm-tax">IVA (%)</label>
+                  <input id="pm-tax" type="number" step="0.01" min="0" value="${isEdit ? (existingProduct.taxRate ?? AppState.orgData.taxRateDefault ?? 15) : (AppState.orgData.taxRateDefault ?? 15)}" />
+                </div>
+              </div>
+
+              <div class="info-box" style="margin:0;">
+                <label class="checkbox-inline">
+                  <input id="pm-no-stock" type="checkbox" ${!hasStock ? 'checked' : ''} />
+                  <strong>Este producto no lleva stock</strong> (servicios, mano de obra o ítems sin control físico)
+                </label>
+                <div id="pm-stock-fields" class="grid-2 mt-sm ${!hasStock ? 'hidden' : ''}">
+                  <div class="form-group ${isEdit ? 'hidden' : ''}">
+                    <label for="pm-init-stock">Stock inicial (${getStoreName(activeStoreId)})</label>
+                    <input id="pm-init-stock" type="number" min="0" step="1" value="0" />
+                  </div>
+                  <div class="form-group">
+                    <label for="pm-min-stock">Stock mínimo de alerta</label>
+                    <input id="pm-min-stock" type="number" min="0" step="1" value="${currentStoreMin}" />
+                  </div>
+                </div>
+                ${isEdit && hasStock ? `<div class="muted mt-sm">Stock actual en ${getStoreName(activeStoreId)}: <strong>${currentStoreStock}</strong> (usa "Ingresar mercadería" o "Ajuste / Conteo" para modificarlo).</div>` : ''}
+              </div>
+
+              <div class="form-group">
+                <label for="pm-photo">Fotografía del producto</label>
+                <input id="pm-photo" type="file" accept="image/*" capture="environment" />
+                <div class="photo-preview-wrap mt-sm">
+                  <img id="pm-photo-prev" src="${photoData}" alt="Vista previa" class="photo-preview ${photoData ? '' : 'hidden'}" />
+                  <button id="pm-photo-clear" type="button" class="btn btn-ghost btn-sm ${photoData ? '' : 'hidden'}">Quitar foto</button>
+                </div>
+              </div>
+
+              <label class="checkbox-inline">
+                <input id="pm-active" type="checkbox" ${(!isEdit || existingProduct.active !== false) ? 'checked' : ''} />
+                Producto activo
+              </label>
+            </div>
+          `,
+          footerHtml: `<button id="pm-save" class="btn btn-primary" type="button">Guardar producto</button>`
+        });
+
+        const noStockChk = document.getElementById('pm-no-stock');
+        noStockChk.addEventListener('change', () => {
+          document.getElementById('pm-stock-fields').classList.toggle('hidden', noStockChk.checked);
+        });
+
+        document.getElementById('pm-photo').addEventListener('change', async (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          photoData = await UI.compressImageFile(file);
+          const img = document.getElementById('pm-photo-prev');
+          img.src = photoData;
+          img.classList.remove('hidden');
+          document.getElementById('pm-photo-clear').classList.remove('hidden');
+        });
+
+        document.getElementById('pm-photo-clear').addEventListener('click', () => {
+          photoData = '';
+          document.getElementById('pm-photo-prev').classList.add('hidden');
+          document.getElementById('pm-photo-clear').classList.add('hidden');
+        });
+
+        document.getElementById('pm-save').addEventListener('click', async () => {
+          const name = document.getElementById('pm-name').value.trim();
+          const sku = document.getElementById('pm-sku').value.trim();
+          if (!name || !sku) return UI.toast('Nombre y SKU son obligatorios.', 'error');
+
+          const trackStockFlag = !document.getElementById('pm-no-stock').checked;
+          const minStockVal = parseInt(document.getElementById('pm-min-stock').value, 10) || 0;
+          const initStockVal = parseInt(document.getElementById('pm-init-stock').value, 10) || 0;
+
+          try {
+            const savedId = await DBService.saveProductWithInitialStock({
+              orgId: AppState.orgId,
+              storeId: activeStoreId,
+              productId: isEdit ? existingProduct.id : null,
+              initialStock: initStockVal,
+              staffSession: AppState.staffSession,
+              payload: {
+                name,
+                sku,
+                barcode: document.getElementById('pm-barcode').value.trim(),
+                category: document.getElementById('pm-category').value.trim() || 'General',
+                unit: document.getElementById('pm-unit').value.trim() || 'und',
+                costPrice: isAdmin ? (parseFloat(document.getElementById('pm-cost').value) || 0) : (existingProduct?.costPrice ?? 0),
+                salePrice: parseFloat(document.getElementById('pm-price').value) || 0,
+                taxRate: parseFloat(document.getElementById('pm-tax').value) || 0,
+                trackStock: trackStockFlag,
+                defaultMinStock: trackStockFlag ? minStockVal : 0,
+                presetDiscounts: existingProduct?.presetDiscounts || [],
+                photoBase64: photoData,
+                active: document.getElementById('pm-active').checked
+              }
+            });
+
+            if (isEdit && trackStockFlag) {
+              await db.collection('orgs').doc(AppState.orgId).collection('storeInventory').doc(`${activeStoreId}_${savedId}`).set({
+                storeId: activeStoreId,
+                productId: savedId,
+                minStock: minStockVal,
+                updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+              }, { merge: true });
+            }
+
+            UI.closeModal();
+            UI.toast(isEdit ? 'Producto actualizado.' : 'Producto creado.', 'success');
+          } catch (err) {
+            UI.toast(err.message || 'No se pudo guardar.', 'error');
+          }
+        });
+      }
+
+      function openMovementModal({ defaultMode = 'purchase_in', preselectedProductId = '' }) {
+        const stockProducts = AppState.products.filter((p) => p.active !== false && tracksStock(p));
+        if (!stockProducts.length) {
+          return UI.toast('No hay productos con control de stock para mover.', 'error');
+        }
+        const activeStoreId = getActiveStoreId();
+        const isAdmin = AppState.staffSession?.role === 'admin';
+        const chosenId = preselectedProductId && stockProducts.some((p) => p.id === preselectedProductId) ? preselectedProductId : stockProducts[0].id;
+        const chosenProd = stockProducts.find((p) => p.id === chosenId);
+
+        UI.openModal({
+          title: defaultMode === 'purchase_in' ? 'Ingresar Mercadería' : 'Ajuste / Conteo de Inventario',
+          bodyHtml: `
+            <div class="stack-md">
+              <div class="form-group">
+                <label for="mm-mode">Tipo de movimiento</label>
+                <select id="mm-mode">
+                  <option value="purchase_in" ${defaultMode === 'purchase_in' ? 'selected' : ''}>📥 Ingreso de mercadería / compra (+)</option>
+                  <option value="count_adj" ${defaultMode === 'count_adj' ? 'selected' : ''}>⚖️ Ajuste por conteo físico (stock exacto)</option>
+                  <option value="manual_out" ${defaultMode === 'manual_out' ? 'selected' : ''}>📤 Salida manual / merma (-)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="mm-product">Producto (solo ítems con control de stock)</label>
+                <select id="mm-product">
+                  ${stockProducts.map((p) => `<option value="${p.id}" ${p.id === chosenId ? 'selected' : ''}>${p.name} — Actual: ${getStockForStore(activeStoreId, p)} ${p.unit || 'und'}</option>`).join('')}
+                </select>
+              </div>
+
+              <div class="grid-2">
+                <div class="form-group">
+                  <label id="mm-val-label" for="mm-val">${defaultMode === 'count_adj' ? 'Stock físico exacto' : 'Cantidad'}</label>
+                  <input id="mm-val" type="number" min="0" step="1" value="${defaultMode === 'count_adj' ? getStockForStore(activeStoreId, chosenProd) : 1}" required />
+                </div>
+                <div class="form-group">
+                  <label for="mm-min">Stock mínimo en ${getStoreName(activeStoreId)}</label>
+                  <input id="mm-min" type="number" min="0" step="1" value="${getMinStockForStore(activeStoreId, chosenProd)}" />
+                </div>
+              </div>
+
+              <div class="form-group ${isAdmin ? '' : 'hidden'}">
+                <label for="mm-cost">Nuevo costo unitario (opcional)</label>
+                <input id="mm-cost" type="number" step="0.01" min="0" placeholder="${chosenProd.costPrice ?? 0}" />
+              </div>
+
+              <div class="form-group">
+                <label for="mm-reason">Motivo / Factura / Referencia</label>
+                <input id="mm-reason" type="text" placeholder="Ej. Factura #001-102 o conteo semanal" />
+              </div>
+            </div>
+          `,
+          footerHtml: `<button id="mm-save" class="btn btn-primary" type="button">Aplicar movimiento</button>`
+        });
+
+        const modeSel = document.getElementById('mm-mode');
+        const prodSel = document.getElementById('mm-product');
+        const valInput = document.getElementById('mm-val');
+        const minInput = document.getElementById('mm-min');
+        const valLabel = document.getElementById('mm-val-label');
+
+        const syncDefaults = () => {
+          const p = stockProducts.find((x) => x.id === prodSel.value) || chosenProd;
+          const m = modeSel.value;
+          valLabel.textContent = m === 'count_adj' ? 'Stock físico exacto' : 'Cantidad';
+          valInput.value = m === 'count_adj' ? getStockForStore(activeStoreId, p) : 1;
+          minInput.value = getMinStockForStore(activeStoreId, p);
+        };
+        modeSel.addEventListener('change', syncDefaults);
+        prodSel.addEventListener('change', syncDefaults);
+
+        document.getElementById('mm-save').addEventListener('click', async () => {
+          try {
+            await DBService.adjustInventory({
+              orgId: AppState.orgId,
+              storeId: activeStoreId,
+              productId: prodSel.value,
+              mode: modeSel.value,
+              value: valInput.value,
+              customMinStock: minInput.value,
+              newCostPrice: isAdmin ? document.getElementById('mm-cost').value : '',
+              reason: document.getElementById('mm-reason').value.trim(),
+              staffSession: AppState.staffSession
+            });
+            UI.closeModal();
+            UI.toast('Inventario y Kardex actualizados.', 'success');
+          } catch (err) {
+            UI.toast(err.message || 'Error al mover inventario.', 'error');
+          }
+        });
+      }
+
+      function openTransferModal(preselectedProductId = '') {
+        const activeStores = AppState.stores.filter((s) => s.active !== false);
+        const stockProducts = AppState.products.filter((p) => p.active !== false && tracksStock(p));
+        if (activeStores.length < 2) return UI.toast('Necesitas al menos 2 tiendas activas para transferir.', 'error');
+        if (!stockProducts.length) return UI.toast('No hay productos con control de stock para transferir.', 'error');
+
+        const fromDefault = getActiveStoreId() || activeStores[0].id;
+        const toDefault = activeStores.find((s) => s.id !== fromDefault)?.id || activeStores[0].id;
+        const prodDefault = preselectedProductId && stockProducts.some((p) => p.id === preselectedProductId) ? preselectedProductId : stockProducts[0].id;
+
+        UI.openModal({
+          title: 'Transferir Inventario Entre Tiendas',
+          bodyHtml: `
+            <div class="stack-md">
+              <div class="grid-2">
+                <div class="form-group">
+                  <label for="tm-from">Tienda origen</label>
+                  <select id="tm-from">${activeStores.map((s) => `<option value="${s.id}" ${s.id === fromDefault ? 'selected' : ''}>${s.name}</option>`).join('')}</select>
+                </div>
+                <div class="form-group">
+                  <label for="tm-to">Tienda destino</label>
+                  <select id="tm-to">${activeStores.map((s) => `<option value="${s.id}" ${s.id === toDefault ? 'selected' : ''}>${s.name}</option>`).join('')}</select>
+                </div>
+              </div>
+              <div class="grid-2">
+                <div class="form-group">
+                  <label for="tm-prod">Producto</label>
+                  <select id="tm-prod">${stockProducts.map((p) => `<option value="${p.id}" ${p.id === prodDefault ? 'selected' : ''}>${p.name}</option>`).join('')}</select>
+                </div>
+                <div class="form-group">
+                  <label for="tm-qty">Cantidad</label>
+                  <input id="tm-qty" type="number" min="1" step="1" value="1" required />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="tm-notes">Motivo / Guía</label>
+                <input id="tm-notes" type="text" placeholder="Reposición de sucursal" />
+              </div>
+            </div>
+          `,
+          footerHtml: `<button id="tm-save" class="btn btn-primary" type="button">Ejecutar transferencia</button>`
+        });
+
+        document.getElementById('tm-save').addEventListener('click', async () => {
+          try {
+            await DBService.transferBetweenStores({
+              orgId: AppState.orgId,
+              fromStoreId: document.getElementById('tm-from').value,
+              toStoreId: document.getElementById('tm-to').value,
+              productId: document.getElementById('tm-prod').value,
+              qty: document.getElementById('tm-qty').value,
+              notes: document.getElementById('tm-notes').value.trim(),
+              staffSession: AppState.staffSession
+            });
+            UI.closeModal();
+            UI.toast('Transferencia registrada en ambos locales.', 'success');
+          } catch (err) {
+            UI.toast(err.message || 'Error en transferencia.', 'error');
+          }
+        });
+      }
+
+      document.getElementById('btn-open-new-product').addEventListener('click', () => openProductModal(null));
+      document.getElementById('btn-open-incoming-stock').addEventListener('click', () => openMovementModal({ defaultMode: 'purchase_in' }));
+      document.getElementById('btn-open-adjust-stock').addEventListener('click', () => openMovementModal({ defaultMode: 'count_adj' }));
+      document.getElementById('btn-open-transfer-stock').addEventListener('click', () => openTransferModal());
+      document.getElementById('inv-kpi-alerts-card').addEventListener('click', () => {
+        document.getElementById('inv-status-filter').value = 'low_or_out';
+        renderInventoryApp();
+      });
+      document.getElementById('btn-inv-reset-filters').addEventListener('click', () => {
+        document.getElementById('inv-search-input').value = '';
+        document.getElementById('inv-category-filter').value = 'all';
+        document.getElementById('inv-status-filter').value = 'all';
+        renderInventoryApp();
+      });
+      ['inv-search-input', 'inv-category-filter', 'inv-status-filter', 'kardex-type-filter'].forEach((id) => {
+        document.getElementById(id).addEventListener('input', renderInventoryApp);
+        document.getElementById(id).addEventListener('change', renderInventoryApp);
+      });
+
+      function renderInventoryApp() {
         const sess = AppState.staffSession;
         if (!sess) return;
+        const isAdmin = sess.role === 'admin';
+        const storeId = getActiveStoreId();
+
         document.getElementById('header-org-name').textContent = AppState.orgData.name || 'Organización';
         document.getElementById('header-staff-info').textContent = `${sess.fullName} (${roleLabel(sess.role)})`;
-        document.getElementById('header-store-info').textContent = getStoreName(getActiveStoreId());
+        document.getElementById('header-store-info').textContent = getStoreName(storeId);
 
-        const sel = document.getElementById('active-store-select');
+        const stSel = document.getElementById('active-store-select');
         const avail = sess.multiStoreAccess ? AppState.stores.filter((s) => s.active !== false) : AppState.stores.filter((s) => s.id === sess.assignedStoreId);
-        sel.innerHTML = avail.map((s) => `<option value="${s.id}" ${s.id === sess.activeStoreId ? 'selected' : ''}>${s.name}</option>`).join('');
-        sel.disabled = !sess.multiStoreAccess && avail.length <= 1;
+        stSel.innerHTML = avail.map((s) => `<option value="${s.id}" ${s.id === sess.activeStoreId ? 'selected' : ''}>${s.name}</option>`).join('');
+        stSel.disabled = !sess.multiStoreAccess && avail.length <= 1;
 
-        document.getElementById('sync-count-stores').textContent = AppState.stores.length;
-        document.getElementById('sync-count-users').textContent = AppState.staffUsers.length;
-        document.getElementById('sync-count-products').textContent = AppState.products.length;
-        document.getElementById('sync-count-customers').textContent = AppState.customers.length;
-        document.getElementById('sync-count-sales').textContent = AppState.sales.length;
+        document.querySelectorAll('.admin-only-col').forEach((el) => el.classList.toggle('hidden', !isAdmin));
+
+        // Poblar filtro de categorías manteniendo selección
+        const catSel = document.getElementById('inv-category-filter');
+        const prevCat = catSel.value;
+        const cats = [...new Set(AppState.products.map((p) => p.category).filter(Boolean))];
+        catSel.innerHTML = `<option value="all">Todas las categorías</option>` + cats.map((c) => `<option value="${c}">${c}</option>`).join('');
+        if (cats.includes(prevCat)) catSel.value = prevCat;
+
+        const activeProds = AppState.products.filter((p) => p.active !== false);
+        let totalUnits = 0, alertCount = 0, saleVal = 0, costVal = 0;
+
+        const enriched = activeProds.map((p) => {
+          const hasStock = tracksStock(p);
+          const stock = hasStock ? getStockForStore(storeId, p) : null;
+          const minStock = hasStock ? getMinStockForStore(storeId, p) : null;
+          let statusKey = 'no_stock';
+          let statusBadge = `<span class="badge-neutral">Sin stock</span>`;
+
+          if (hasStock) {
+            totalUnits += stock;
+            saleVal += stock * Number(p.salePrice || 0);
+            costVal += stock * Number(p.costPrice || 0);
+            if (stock <= 0) {
+              statusKey = 'out';
+              statusBadge = `<span class="pill pill-danger">Agotado</span>`;
+              alertCount += 1;
+            } else if (stock <= minStock) {
+              statusKey = 'low';
+              statusBadge = `<span class="pill pill-warn">Stock bajo</span>`;
+              alertCount += 1;
+            } else {
+              statusKey = 'ok';
+              statusBadge = `<span class="pill pill-ok">OK</span>`;
+            }
+          }
+          return { p, hasStock, stock, minStock, statusKey, statusBadge };
+        });
+
+        document.getElementById('inv-kpi-active-products').textContent = activeProds.length;
+        document.getElementById('inv-kpi-total-units').textContent = totalUnits;
+        document.getElementById('inv-kpi-alerts').textContent = alertCount;
+        document.getElementById('inv-kpi-sale-value').textContent = formatMoney(saleVal);
+        document.getElementById('inv-kpi-cost-value').textContent = formatMoney(costVal);
+
+        const q = normalizeText(document.getElementById('inv-search-input').value);
+        const fCat = catSel.value;
+        const fStatus = document.getElementById('inv-status-filter').value;
+
+        const filtered = enriched.filter(({ p, hasStock, statusKey }) => {
+          if (fCat !== 'all' && p.category !== fCat) return false;
+          if (fStatus === 'low_or_out' && (!hasStock || (statusKey !== 'low' && statusKey !== 'out'))) return false;
+          if (fStatus === 'low' && statusKey !== 'low') return false;
+          if (fStatus === 'out' && statusKey !== 'out') return false;
+          if (fStatus === 'no_stock' && hasStock) return false;
+          if (q) {
+            const hay = `${normalizeText(p.name)} ${normalizeText(p.sku)} ${String(p.barcode || '').toLowerCase()} ${normalizeText(p.category)}`;
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        const tbody = document.getElementById('inventory-table-body');
+        tbody.innerHTML = filtered.map(({ p, hasStock, stock, minStock, statusBadge }) => {
+          const thumb = p.photoBase64 || 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40"><rect width="40" height="40" fill="%23e2e8f0"/></svg>';
+          return `
+            <tr>
+              <td>
+                <div class="row-gap">
+                  <img src="${thumb}" class="prod-thumb" alt="${p.name}" />
+                  <div>
+                    <strong>${p.name}</strong>
+                    <div class="muted">${p.category || 'General'} • ${p.unit || 'und'}</div>
+                  </div>
+                </div>
+              </td>
+              <td>${p.barcode || '-'}<div class="muted">${p.sku || '-'}</div></td>
+              <td>${hasStock ? '<span class="badge">Con stock</span>' : '<span class="badge-neutral">No lleva stock</span>'}</td>
+              <td class="admin-only-col ${isAdmin ? '' : 'hidden'}">${formatMoney(p.costPrice)}</td>
+              <td><strong>${formatMoney(p.salePrice)}</strong></td>
+              <td>${hasStock ? `<strong>${stock}</strong> ${p.unit || 'und'}` : `<span class="muted">No aplica</span>`}</td>
+              <td>${hasStock ? minStock : `<span class="muted">-</span>`}</td>
+              <td>${statusBadge}</td>
+              <td>
+                <div class="row-gap">
+                  <button type="button" class="btn btn-success btn-sm btn-row-in" data-id="${p.id}" ${hasStock ? '' : 'disabled'}>+ Mercadería</button>
+                  <button type="button" class="btn btn-outline btn-sm btn-row-adj" data-id="${p.id}" ${hasStock ? '' : 'disabled'}>Ajustar</button>
+                  <button type="button" class="btn btn-ghost btn-sm btn-row-edit" data-id="${p.id}">Editar</button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('') || `<tr><td colspan="9" class="muted">No hay productos que coincidan con el filtro.</td></tr>`;
+
+        tbody.querySelectorAll('.btn-row-in').forEach((b) => b.addEventListener('click', () => openMovementModal({ defaultMode: 'purchase_in', preselectedProductId: b.dataset.id })));
+        tbody.querySelectorAll('.btn-row-adj').forEach((b) => b.addEventListener('click', () => openMovementModal({ defaultMode: 'count_adj', preselectedProductId: b.dataset.id })));
+        tbody.querySelectorAll('.btn-row-edit').forEach((b) => {
+          const prod = AppState.products.find((x) => x.id === b.dataset.id);
+          if (prod) b.addEventListener('click', () => openProductModal(prod));
+        });
+
+        const kType = document.getElementById('kardex-type-filter').value;
+        const kRows = AppState.kardex.filter((k) => kType === 'all' || k.type === kType).slice(0, 100);
+        document.getElementById('kardex-table-body').innerHTML = kRows.map((k) =>
+          `<tr><td>${UI.formatTimestamp(k.date)}</td><td>${k.storeName}</td><td>${k.productName}</td><td><span class="badge">${k.type}</span></td><td>${k.previousStock}</td><td><strong>${Number(k.delta) > 0 ? '+' + k.delta : k.delta}</strong></td><td><strong>${k.resultingStock}</strong></td><td>${k.staffUsername}</td><td>${k.reason || '-'}</td></tr>`
+        ).join('') || `<tr><td colspan="9" class="muted">Sin movimientos registrados.</td></tr>`;
       }
     })();
   </script>
