@@ -7,6 +7,8 @@
   <meta name="theme-color" content="#0f172a" />
 
   <!-- Manifest dinámico en memoria para poder instalar como PWA desde un solo HTML -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Ctext x='32' y='42' font-size='28' text-anchor='middle' fill='%23ffffff' font-family='system-ui,sans-serif' font-weight='700'%3ESP%3C/text%3E%3C/svg%3E" />
+
   <script>
     (function setupInlineManifest() {
       const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="36" fill="#0f172a"/><text x="96" y="118" font-size="84" text-anchor="middle" fill="#ffffff" font-family="system-ui,sans-serif" font-weight="700">SP</text></svg>`;
@@ -14,7 +16,6 @@
       const manifestObj = {
         name: "StockPulse POS Multilocal",
         short_name: "StockPulse",
-        start_url: "./",
         display: "standalone",
         background_color: "#0f172a",
         theme_color: "#0f172a",
@@ -1750,8 +1751,20 @@
           });
           el.querySelector('.l-pre').addEventListener('change', (e) => { item.selectedPresetId = e.target.value; persistCartNow(); renderTotalsOnly(); });
           el.querySelector('.l-mt').addEventListener('change', (e) => { item.manualDiscountType = e.target.value; persistCartNow(); renderTotalsOnly(); });
-          el.querySelector('.l-mv').addEventListener('input', (e) => { item.manualDiscountValue = Math.max(0, parseFloat(e.target.value) || 0); persistCartNow(); renderTotalsOnly(); });
-        });
+          el.querySelector('.l-mv').addEventListener('input', (e) => {
+            let val = Math.max(0, parseFloat(e.target.value) || 0);
+            if (AppState.staffSession?.role !== 'admin' && item.manualDiscountType === 'percent') {
+              const maxPct = Number(AppState.orgData.maxManualDiscountPct ?? 15);
+              if (val > maxPct) {
+                val = maxPct;
+                e.target.value = maxPct;
+                UI.toast(`Tope máximo de descuento manual para cajero: ${maxPct}%`, 'info');
+              }
+            }
+            item.manualDiscountValue = val;
+            persistCartNow();
+            renderTotalsOnly();
+          });        });
         renderTotalsOnly();
       }
 
