@@ -5,10 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>StockPulse POS — Inventario y Ventas Multilocal</title>
   <meta name="theme-color" content="#0f172a" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Ctext x='32' y='42' font-size='28' text-anchor='middle' fill='%23ffffff' font-family='system-ui,sans-serif' font-weight='700'%3ESP%3C/text%3E%3C/svg%3E" />
 
   <!-- Manifest dinámico en memoria para poder instalar como PWA desde un solo HTML -->
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Ctext x='32' y='42' font-size='28' text-anchor='middle' fill='%23ffffff' font-family='system-ui,sans-serif' font-weight='700'%3ESP%3C/text%3E%3C/svg%3E" />
-
   <script>
     (function setupInlineManifest() {
       const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="36" fill="#0f172a"/><text x="96" y="118" font-size="84" text-anchor="middle" fill="#ffffff" font-family="system-ui,sans-serif" font-weight="700">SP</text></svg>`;
@@ -263,12 +262,12 @@
     .link-btn { background: none; border: none; color: var(--primary); font-size: 0.8rem; font-weight: 600; cursor: pointer; padding: 0; }
 
     .pos-layout { display: grid; grid-template-columns: 1.35fr 1fr; gap: 1rem; align-items: start; }
-    .pos-search-bar { display: flex; gap: 0.5rem; margin-bottom: 0.75rem; }
+    .pos-search-bar { display: flex; gap: 0.5rem; margin-bottom: 0.75rem; align-items: center; }
     .pos-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
       gap: 0.65rem;
-      max-height: 68vh;
+      max-height: 62vh;
       overflow-y: auto;
     }
     .pos-prod-card {
@@ -285,6 +284,48 @@
     .pos-prod-card:hover { border-color: var(--primary); }
     .pos-prod-card.out-of-stock { opacity: 0.55; }
     .pos-prod-img { width: 100%; height: 90px; object-fit: cover; border-radius: 7px; background: #e2e8f0; }
+
+    .product-spotlight {
+      display: flex;
+      gap: 0.9rem;
+      align-items: center;
+    }
+    .spotlight-photo {
+      width: 112px;
+      height: 112px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #e2e8f0;
+      flex-shrink: 0;
+    }
+    .spotlight-details { flex: 1; min-width: 0; }
+
+    .search-dropdown {
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      right: 0;
+      z-index: 35;
+      background: var(--surface);
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+      max-height: 260px;
+      overflow-y: auto;
+    }
+    .dropdown-item {
+      padding: 0.55rem 0.7rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+      cursor: pointer;
+      border-bottom: 1px solid var(--border);
+    }
+    .dropdown-item:last-child { border-bottom: none; }
+    .dropdown-item:hover { background: #eff6ff; }
+    .dropdown-thumb { width: 38px; height: 38px; border-radius: 6px; object-fit: cover; background: #e2e8f0; }
 
     .cart-items { max-height: 360px; overflow-y: auto; display: flex; flex-direction: column; gap: 0.55rem; margin: 0.65rem 0; }
     .cart-line {
@@ -393,9 +434,14 @@
     }
 
     @media print {
-      .topbar, .sidebar, .btn, .toast-container { display: none !important; }
+      .topbar, .sidebar, .btn, .toast-container, #btn-modal-close { display: none !important; }
       .main-content { padding: 0; }
       .card { box-shadow: none; border: none; }
+      .modal-backdrop { position: static; background: none; padding: 0; }
+      .modal-card { box-shadow: none; max-height: none; }
+      body.print-format-58mm .modal-card { width: 54mm; max-width: 54mm; font-size: 10px; margin: 0 auto; }
+      body.print-format-80mm .modal-card { width: 76mm; max-width: 76mm; font-size: 11px; margin: 0 auto; }
+      body.print-format-a4 .modal-card { width: 100%; max-width: 190mm; font-size: 13px; margin: 0 auto; }
     }
   </style>
 </head>
@@ -510,27 +556,60 @@
             <div class="pos-catalog-col card">
               <div class="card-header row-between wrap-gap">
                 <div>
-                  <h2>Venta Rápida</h2>
-                  <p class="muted">Escanea código de barras (cámara o lector USB) o busca por nombre/SKU.</p>
+                  <h2>Terminal de Ventas</h2>
+                  <p class="muted">Selecciona el estilo de búsqueda, escanea o elige un producto de la lista.</p>
                 </div>
                 <div class="row-gap">
-                  <button id="btn-pos-camera-scan" class="btn btn-secondary btn-sm">📷 Escanear cámara</button>
+                  <button id="btn-pos-camera-scan" class="btn btn-secondary btn-sm">📷 Cámara</button>
                   <button id="btn-pos-stop-scan" class="btn btn-ghost btn-sm hidden">⏹ Detener</button>
                 </div>
               </div>
+
               <div id="pos-scanner-box" class="scanner-box hidden"></div>
-              <div class="pos-search-bar">
-                <input id="pos-search-input" type="text" placeholder="Escanear código de barras o escribir nombre / SKU..." autocomplete="off" />
+
+              <div class="pos-search-bar wrap-gap">
+                <select id="pos-search-mode" class="select-sm" style="min-width:170px;" title="Estilo de búsqueda">
+                  <option value="both">Nombre y Código</option>
+                  <option value="name">Solo por Nombre</option>
+                  <option value="barcode">Solo por Código de barras</option>
+                </select>
+                <div class="dropdown-search-wrap" style="flex:1;position:relative;">
+                  <input id="pos-search-input" type="text" placeholder="Escribe el nombre o escanea código de barras / SKU..." autocomplete="off" />
+                  <div id="pos-name-dropdown" class="search-dropdown hidden"></div>
+                </div>
                 <button id="btn-pos-clear-search" class="btn btn-ghost btn-sm">Limpiar</button>
               </div>
+
               <div id="pos-low-stock-banner" class="alert-banner hidden"></div>
+
+              <!-- Apartado dedicado a la foto y detalle del producto seleccionado -->
+              <div id="pos-product-spotlight" class="product-spotlight subcard mb-md">
+                <img
+                  id="spotlight-img"
+                  src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><rect width='140' height='140' fill='%23e2e8f0'/><text x='50%' y='52%' dominant-baseline='middle' text-anchor='middle' fill='%2364748b' font-size='13'>Producto</text></svg>"
+                  alt="Vista del producto"
+                  class="spotlight-photo"
+                />
+                <div class="spotlight-details">
+                  <div class="row-between wrap-gap">
+                    <strong id="spotlight-name">Sin producto seleccionado</strong>
+                    <span id="spotlight-stock-badge" class="badge">Stock: -</span>
+                  </div>
+                  <div id="spotlight-meta" class="muted mt-sm">Escanea un código o busca un producto para ver su fotografía y detalle.</div>
+                  <div class="row-between mt-sm">
+                    <strong id="spotlight-price" style="font-size:1.05rem;">$0.00</strong>
+                    <button type="button" id="btn-spotlight-add" class="btn btn-primary btn-sm hidden">+ Agregar al carrito</button>
+                  </div>
+                </div>
+              </div>
+
               <div id="pos-product-grid" class="pos-grid"></div>
             </div>
 
             <div class="pos-cart-col card">
               <div class="card-header row-between">
                 <div>
-                  <h2>Carrito en Curso</h2>
+                  <h2>Detalle de Venta</h2>
                   <small id="cart-persistence-indicator" class="badge-ok">💾 Guardado automático activo</small>
                 </div>
                 <button id="btn-clear-cart" class="btn btn-danger btn-sm">Vaciar</button>
@@ -564,7 +643,20 @@
                 </select>
               </div>
 
-              <div id="pos-mixed-box" class="mixed-box hidden grid-3">
+              <div id="pos-cash-box" class="subcard mt-sm">
+                <div class="grid-2">
+                  <div class="form-group">
+                    <label for="pos-cash-received">Efectivo recibido</label>
+                    <input id="pos-cash-received" type="number" step="0.01" min="0" placeholder="0.00" />
+                  </div>
+                  <div class="form-group">
+                    <label>Cambio / Vuelto</label>
+                    <strong id="pos-cash-change" style="font-size:1.05rem;padding-top:0.35rem;">$0.00</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div id="pos-mixed-box" class="mixed-box hidden grid-3 mt-sm">
                 <div class="form-group"><label for="pay-mixed-cash">Efectivo</label><input id="pay-mixed-cash" type="number" step="0.01" min="0" value="0" /></div>
                 <div class="form-group"><label for="pay-mixed-transfer">Transferencia</label><input id="pay-mixed-transfer" type="number" step="0.01" min="0" value="0" /></div>
                 <div class="form-group"><label for="pay-mixed-card">Tarjeta</label><input id="pay-mixed-card" type="number" step="0.01" min="0" value="0" /></div>
@@ -917,12 +1009,21 @@
             </div>
 
             <div class="card">
-              <h2>Usuarios Operativos y Tope de Descuento</h2>
+              <h2>Usuarios Operativos y Ajustes de Caja</h2>
               <div class="subcard mb-md">
                 <label for="org-max-discount">Tope máximo de descuento manual para Vendedor/Cajero (%)</label>
                 <div class="row-gap mt-sm">
                   <input id="org-max-discount" type="number" min="0" max="100" step="0.5" value="15" />
-                  <button id="btn-save-org-settings" class="btn btn-secondary btn-sm">Guardar tope</button>
+                </div>
+
+                <label for="org-receipt-format" class="mt-md" style="display:block;">Formato de impresión de comprobantes</label>
+                <div class="row-gap mt-sm">
+                  <select id="org-receipt-format">
+                    <option value="80mm">Térmica 80 mm (POS estándar)</option>
+                    <option value="58mm">Térmica 58 mm (Ticket angosto)</option>
+                    <option value="a4">Hoja A4 (Comprobante carta/A4)</option>
+                  </select>
+                  <button id="btn-save-org-settings" class="btn btn-secondary btn-sm">Guardar ajustes</button>
                 </div>
               </div>
               <div id="staff-list" class="stack-sm"></div>
@@ -1070,7 +1171,7 @@
     const AppState = {
       googleUser: null,
       orgId: null,
-      orgData: { name: 'Mi Empresa', maxManualDiscountPct: 15, taxRateDefault: 15, currencySymbol: '$' },
+      orgData: { name: 'Mi Empresa', maxManualDiscountPct: 15, taxRateDefault: 15, currencySymbol: '$', receiptFormat: '80mm' },
       staffSession: null,
       activeView: 'pos',
       stores: [],
@@ -1224,6 +1325,7 @@
             maxManualDiscountPct: 15,
             taxRateDefault: 15,
             currencySymbol: '$',
+            receiptFormat: '80mm',
             createdAt: firebase.firestore.FieldValue.serverTimestamp()
           });
           const stRef = ref.collection('stores').doc();
@@ -1479,6 +1581,7 @@
       let deferredInstallPrompt = null;
       let productFormPhotoBase64 = '';
       let productPresetDraft = [];
+      let spotlightProductId = null;
 
       window.addEventListener('beforeinstallprompt', (e) => {
         e.preventDefault();
@@ -1649,7 +1752,100 @@
         renderInventoryAndKardex();
       });
 
-      // POS + Carrito Persistente
+      // POS + Visor de Foto + Búsqueda Desplegable + Carrito Persistente
+      function renderSpotlight(prod) {
+        const img = document.getElementById('spotlight-img');
+        const nameEl = document.getElementById('spotlight-name');
+        const stockBadge = document.getElementById('spotlight-stock-badge');
+        const metaEl = document.getElementById('spotlight-meta');
+        const priceEl = document.getElementById('spotlight-price');
+        const addBtn = document.getElementById('btn-spotlight-add');
+
+        if (!prod) {
+          spotlightProductId = null;
+          nameEl.textContent = 'Sin producto seleccionado';
+          stockBadge.textContent = 'Stock: -';
+          metaEl.textContent = 'Escanea un código o busca un producto para ver su fotografía y detalle.';
+          priceEl.textContent = formatMoney(0);
+          addBtn.classList.add('hidden');
+          return;
+        }
+
+        spotlightProductId = prod.id;
+        const st = getStockForStore(getActiveStoreId(), prod.id);
+        img.src = prod.photoBase64 || 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="140" height="140"><rect width="140" height="140" fill="%23e2e8f0"/><text x="50%" y="52%" dominant-baseline="middle" text-anchor="middle" fill="%2364748b" font-size="13">Sin foto</text></svg>';
+        nameEl.textContent = prod.name;
+        stockBadge.textContent = `Stock: ${st} ${prod.unit || 'und'}`;
+        metaEl.textContent = `SKU: ${prod.sku || '-'} • Código: ${prod.barcode || '-'} • IVA: ${prod.taxRate ?? AppState.orgData.taxRateDefault}%`;
+        priceEl.textContent = formatMoney(prod.salePrice);
+        addBtn.classList.toggle('hidden', st <= 0);
+      }
+
+      document.getElementById('btn-spotlight-add').addEventListener('click', () => {
+        if (spotlightProductId) addProductToCart(spotlightProductId, 1);
+      });
+
+      function matchesBySearchMode(prod, rawQuery, mode) {
+        const trimmed = String(rawQuery || '').trim();
+        if (!trimmed) return true;
+        const qNorm = normalizeText(trimmed);
+        const qRaw = trimmed.toLowerCase();
+        const barcode = String(prod.barcode || '').trim().toLowerCase();
+        const sku = String(prod.sku || '').trim().toLowerCase();
+        const nameNorm = normalizeText(prod.name);
+
+        if (mode === 'barcode') return barcode.includes(qRaw) || sku.includes(qRaw);
+        if (mode === 'name') return nameNorm.includes(qNorm);
+        return nameNorm.includes(qNorm) || barcode.includes(qRaw) || sku.includes(qRaw);
+      }
+
+      function renderSearchDropdown(rawQuery, mode, matchingProds) {
+        const dd = document.getElementById('pos-name-dropdown');
+        const showDropdown = Boolean(String(rawQuery || '').trim()) && mode !== 'barcode';
+        if (!showDropdown) {
+          dd.classList.add('hidden');
+          dd.innerHTML = '';
+          return;
+        }
+
+        const topMatches = matchingProds.slice(0, 8);
+        if (!topMatches.length) {
+          dd.innerHTML = `<div class="dropdown-item"><span class="muted">No se encontraron productos con "${rawQuery}".</span></div>`;
+          dd.classList.remove('hidden');
+          return;
+        }
+
+        dd.innerHTML = topMatches.map((p) => {
+          const st = getStockForStore(getActiveStoreId(), p.id);
+          const thumb = p.photoBase64 || 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40"><rect width="40" height="40" fill="%23e2e8f0"/></svg>';
+          return `
+            <div class="dropdown-item" data-pick-id="${p.id}">
+              <div class="row-gap">
+                <img src="${thumb}" class="dropdown-thumb" alt="${p.name}" />
+                <div>
+                  <strong>${p.name}</strong>
+                  <div class="muted">${p.sku || ''} ${p.barcode ? '• ' + p.barcode : ''} • Stock: ${st}</div>
+                </div>
+              </div>
+              <strong>${formatMoney(p.salePrice)}</strong>
+            </div>
+          `;
+        }).join('');
+        dd.classList.remove('hidden');
+
+        dd.querySelectorAll('[data-pick-id]').forEach((row) => {
+          row.addEventListener('click', () => {
+            const picked = AppState.products.find((x) => x.id === row.dataset.pickId);
+            if (picked) {
+              renderSpotlight(picked);
+              addProductToCart(picked.id, 1);
+            }
+            document.getElementById('pos-search-input').value = '';
+            dd.classList.add('hidden');
+          });
+        });
+      }
+
       async function loadCartForCurrentSession() {
         const sess = AppState.staffSession;
         if (!sess) return;
@@ -1666,6 +1862,7 @@
         const storeId = getActiveStoreId();
         const prod = AppState.products.find((p) => p.id === productId && p.active !== false);
         if (!prod) return UI.toast('Producto no disponible.', 'error');
+        renderSpotlight(prod);
         const avail = getStockForStore(storeId, prod.id);
         const existing = AppState.cart.items.find((i) => i.productId === prod.id);
         const nextQty = (existing ? existing.qty : 0) + qtyToAdd;
@@ -1713,13 +1910,21 @@
 
       function renderPOS() {
         const storeId = getActiveStoreId();
-        const q = normalizeText(document.getElementById('pos-search-input').value);
+        const rawQ = document.getElementById('pos-search-input').value;
+        const mode = document.getElementById('pos-search-mode').value || 'both';
         const low = getLowStockProducts(storeId);
         const banner = document.getElementById('pos-low-stock-banner');
         banner.classList.toggle('hidden', low.length === 0);
         if (low.length) banner.textContent = `⚠️ ${low.length} producto(s) con stock bajo/agotado en ${getStoreName(storeId)}.`;
 
-        const prods = AppState.products.filter((p) => p.active !== false && (!q || String(p.barcode || '').toLowerCase().includes(q) || normalizeText(p.sku).includes(q) || normalizeText(p.name).includes(q)));
+        const prods = AppState.products.filter((p) => p.active !== false && matchesBySearchMode(p, rawQ, mode));
+        renderSearchDropdown(rawQ, mode, prods);
+
+        if (spotlightProductId) {
+          const curSpot = AppState.products.find((p) => p.id === spotlightProductId);
+          if (curSpot) renderSpotlight(curSpot);
+        }
+
         const grid = document.getElementById('pos-product-grid');
         grid.innerHTML = prods.map((p) => {
           const st = getStockForStore(storeId, p.id);
@@ -1764,7 +1969,8 @@
             item.manualDiscountValue = val;
             persistCartNow();
             renderTotalsOnly();
-          });        });
+          });
+        });
         renderTotalsOnly();
       }
 
@@ -1775,19 +1981,39 @@
         document.getElementById('pos-sub-net').textContent = formatMoney(c.subtotalNet);
         document.getElementById('pos-total-tax').textContent = formatMoney(c.totalTax);
         document.getElementById('pos-grand-total').textContent = formatMoney(c.totalAmount);
-        document.getElementById('pos-payment-method').value = AppState.cart.paymentMethod || 'cash';
-        document.getElementById('pos-mixed-box').classList.toggle('hidden', AppState.cart.paymentMethod !== 'mixed');
+        const method = AppState.cart.paymentMethod || 'cash';
+        document.getElementById('pos-payment-method').value = method;
+        document.getElementById('pos-cash-box').classList.toggle('hidden', method !== 'cash');
+        document.getElementById('pos-mixed-box').classList.toggle('hidden', method !== 'mixed');
+        const rec = parseFloat(document.getElementById('pos-cash-received').value) || 0;
+        document.getElementById('pos-cash-change').textContent = formatMoney(Math.max(0, round2(rec - c.totalAmount)));
       }
 
       document.getElementById('pos-search-input').addEventListener('input', renderPOS);
+      document.getElementById('pos-search-mode').addEventListener('change', renderPOS);
+      document.getElementById('pos-cash-received').addEventListener('input', renderTotalsOnly);
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.dropdown-search-wrap')) {
+          document.getElementById('pos-name-dropdown')?.classList.add('hidden');
+        }
+      });
       document.getElementById('pos-search-input').addEventListener('keydown', (e) => {
         if (e.key === 'Enter') {
           const code = e.target.value.trim();
           const hit = AppState.products.find((p) => p.active !== false && (String(p.barcode || '').trim() === code || String(p.sku || '').toLowerCase() === code.toLowerCase()));
-          if (hit) { e.preventDefault(); addProductToCart(hit.id, 1); e.target.value = ''; }
+          if (hit) {
+            e.preventDefault();
+            addProductToCart(hit.id, 1);
+            e.target.value = '';
+            document.getElementById('pos-name-dropdown')?.classList.add('hidden');
+          }
         }
       });
-      document.getElementById('btn-pos-clear-search').addEventListener('click', () => { document.getElementById('pos-search-input').value = ''; renderPOS(); });
+      document.getElementById('btn-pos-clear-search').addEventListener('click', () => {
+        document.getElementById('pos-search-input').value = '';
+        document.getElementById('pos-name-dropdown')?.classList.add('hidden');
+        renderPOS();
+      });
       document.getElementById('btn-pos-camera-scan').addEventListener('click', async () => {
         document.getElementById('btn-pos-stop-scan').classList.remove('hidden');
         await BarcodeScanner.startCamera('pos-scanner-box', (code) => {
@@ -1834,6 +2060,7 @@
           const customer = AppState.customers.find((c) => c.id === AppState.cart.customerId) || null;
           const saleId = await DBService.createSaleTransaction({ orgId: AppState.orgId, storeId: getActiveStoreId(), staffSession: AppState.staffSession, customer, calculatedCart: calc, paymentMethod: method, paymentBreakdown: breakdown });
           AppState.cart.items = [];
+          document.getElementById('pos-cash-received').value = '';
           CartPersistence.clearCart(AppState.orgId, getActiveStoreId(), AppState.staffSession.staffUserId);
           renderPOS();
           UI.toast('Venta registrada.', 'success');
@@ -2022,14 +2249,24 @@
         }));
       }
 
+      function applyReceiptPrintFormat() {
+        const fmt = AppState.orgData.receiptFormat || '80mm';
+        document.body.classList.remove('print-format-58mm', 'print-format-80mm', 'print-format-a4');
+        document.body.classList.add(`print-format-${fmt}`);
+      }
+
       function openReceiptModal(sale) {
+        const fmt = AppState.orgData.receiptFormat || '80mm';
         const wa = encodeURIComponent(`Recibo ${sale.receiptNumber} - ${AppState.orgData.name}\nCliente: ${sale.customerSnapshot?.name || 'Consumidor Final'}\nTotal: ${formatMoney(sale.totalAmount)}`);
         UI.openModal({
           title: `Comprobante ${sale.receiptNumber}`,
-          bodyHtml: `<p><strong>${AppState.orgData.name}</strong> • ${sale.storeName}</p><p class="muted">${UI.formatTimestamp(sale.createdAt)} • ${sale.customerSnapshot?.name || 'Consumidor Final'}</p><table class="data-table mt-sm"><thead><tr><th>Ítem</th><th>P.Unit</th><th>Desc.</th><th>Total</th></tr></thead><tbody>${(sale.items || []).map((i) => `<tr><td>${i.name} (x${i.qty})</td><td>${formatMoney(i.unitSalePrice)}</td><td>-${formatMoney(i.lineDiscountTotal)}</td><td><strong>${formatMoney(i.lineTotal)}</strong></td></tr>`).join('')}</tbody></table><div class="totals-box mt-sm"><div class="tot-row grand-total"><span>TOTAL</span><strong>${formatMoney(sale.totalAmount)}</strong></div></div>`,
+          bodyHtml: `<p><strong>${AppState.orgData.name}</strong> • ${sale.storeName} <span class="badge">${fmt.toUpperCase()}</span></p><p class="muted">${UI.formatTimestamp(sale.createdAt)} • ${sale.customerSnapshot?.name || 'Consumidor Final'}</p><table class="data-table mt-sm"><thead><tr><th>Ítem</th><th>P.Unit</th><th>Desc.</th><th>Total</th></tr></thead><tbody>${(sale.items || []).map((i) => `<tr><td>${i.name} (x${i.qty})</td><td>${formatMoney(i.unitSalePrice)}</td><td>-${formatMoney(i.lineDiscountTotal)}</td><td><strong>${formatMoney(i.lineTotal)}</strong></td></tr>`).join('')}</tbody></table><div class="totals-box mt-sm"><div class="tot-row grand-total"><span>TOTAL</span><strong>${formatMoney(sale.totalAmount)}</strong></div></div>`,
           footerHtml: `<a class="btn btn-success btn-sm" target="_blank" rel="noopener" href="https://wa.me/?text=${wa}">WhatsApp</a><button type="button" id="btn-pr" class="btn btn-primary btn-sm">Imprimir / PDF</button>`
         });
-        document.getElementById('btn-pr').addEventListener('click', () => window.print());
+        document.getElementById('btn-pr').addEventListener('click', () => {
+          applyReceiptPrintFormat();
+          window.print();
+        });
       }
       ['sales-search-input', 'sales-status-filter'].forEach((id) => document.getElementById(id).addEventListener('input', renderSalesView));
 
@@ -2117,6 +2354,7 @@
       // Usuarios y Roles
       function renderUsersView() {
         document.getElementById('org-max-discount').value = AppState.orgData.maxManualDiscountPct ?? 15;
+        document.getElementById('org-receipt-format').value = AppState.orgData.receiptFormat || '80mm';
         document.getElementById('staff-store').innerHTML = `<option value="">-- Tienda --</option>` + AppState.stores.map((s) => `<option value="${s.id}">${s.name}</option>`).join('');
         document.getElementById('staff-list').innerHTML = AppState.staffUsers.map((u) => `<div class="list-item-card"><div><strong>${u.fullName}</strong> <code>@${u.username}</code> <span class="badge">${roleLabel(u.role)}</span><div class="muted">${u.multiStoreAccess ? 'Multilocal' : getStoreName(u.assignedStoreId)}</div></div><button type="button" class="btn btn-outline btn-sm btn-eu" data-id="${u.id}">Editar</button></div>`).join('');
         document.querySelectorAll('.btn-eu').forEach((b) => b.addEventListener('click', () => {
@@ -2139,8 +2377,10 @@
         document.getElementById('btn-staff-reset').click(); UI.toast('Usuario guardado.', 'success');
       });
       document.getElementById('btn-save-org-settings').addEventListener('click', async () => {
-        await db.collection('orgs').doc(AppState.orgId).update({ maxManualDiscountPct: parseFloat(document.getElementById('org-max-discount').value) || 0 });
-        UI.toast('Tope actualizado.', 'success');
+        const maxManualDiscountPct = parseFloat(document.getElementById('org-max-discount').value) || 0;
+        const receiptFormat = document.getElementById('org-receipt-format').value || '80mm';
+        await db.collection('orgs').doc(AppState.orgId).update({ maxManualDiscountPct, receiptFormat });
+        UI.toast(`Ajustes guardados (Comprobante: ${receiptFormat.toUpperCase()}).`, 'success');
       });
 
       syncReportPeriodInput();
