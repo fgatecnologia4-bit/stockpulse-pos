@@ -31,7 +31,8 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  
   <style>
     :root {
       --bg: #f1f5f9;
@@ -1339,6 +1340,69 @@
     // =========================================================================
     // 4. SERVICIO FIRESTORE (SINCRONIZACIÓN EN TIEMPO REAL)
     // =========================================================================
+    const BarcodeScanner = (() => {
+  let qrInstance = null;
+  let activeBoxId = null;
+  let streamRef = null;
+
+  async function start(boxId, onDecoded) {
+    await stop();
+    activeBoxId = boxId;
+    const box = document.getElementById(boxId);
+    if (!box) return;
+    box.classList.remove('hidden');
+    box.innerHTML = `<div class="row-between mb-sm"><span>Apunta la cámara al código...</span><button type="button" id="pm-stop-scan" class="btn btn-outline btn-sm">Cerrar</button></div><div id="${boxId}-reader"></div>`;
+    document.getElementById('pm-stop-scan').addEventListener('click', stop);
+
+    const finish = async (code) => {
+      const clean = String(code || '').trim();
+      if (!clean) return;
+      await stop();
+      onDecoded(clean);
+    };
+
+    if (window.Html5Qrcode) {
+      try {
+        qrInstance = new Html5Qrcode(`${boxId}-reader`);
+        await qrInstance.start({ facingMode: 'environment' }, { fps: 10, qrbox: { width: 240, height: 130 } }, (txt) => finish(txt), () => {});
+        return;
+      } catch (_) {}
+    }
+
+    if ('BarcodeDetector' in window && navigator.mediaDevices?.getUserMedia) {
+      const reader = document.getElementById(`${boxId}-reader`);
+      reader.innerHTML = `<video autoplay playsinline style="width:100%;max-height:220px;border-radius:8px;"></video>`;
+      const video = reader.querySelector('video');
+      streamRef = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+      video.srcObject = streamRef;
+      const detector = new BarcodeDetector({ formats: ['ean_13', 'ean_8', 'upc_a', 'upc_e', 'code_128', 'code_39', 'qr_code'] });
+      const loop = async () => {
+        if (!activeBoxId || !video.srcObject) return;
+        try {
+          const codes = await detector.detect(video);
+          if (codes.length && codes[0].rawValue) { await finish(codes[0].rawValue); return; }
+        } catch (_) {}
+        requestAnimationFrame(loop);
+      };
+      requestAnimationFrame(loop);
+    } else {
+      document.getElementById(`${boxId}-reader`).innerHTML = `<span>Cámara no disponible aquí. Abre el sitio por HTTPS y permite el acceso a la cámara.</span>`;
+    }
+  }
+
+  async function stop() {
+    if (qrInstance) { try { await qrInstance.stop(); await qrInstance.clear(); } catch (_) {} qrInstance = null; }
+    if (streamRef) { streamRef.getTracks().forEach((t) => t.stop()); streamRef = null; }
+    if (activeBoxId) {
+      const box = document.getElementById(activeBoxId);
+      if (box) { box.innerHTML = ''; box.classList.add('hidden'); }
+      activeBoxId = null;
+    }
+  }
+
+  return { start, stop };
+})();
+    
     const DBService = {
       orgRef(orgId) { return db.collection('orgs').doc(orgId); },
 
@@ -1694,7 +1758,13 @@
       document.getElementById('btn-modal-close').addEventListener('click', UI.closeModal);
       document.getElementById('modal-backdrop').addEventListener('click', (e) => { if (e.target.id === 'modal-backdrop') UI.closeModal(); });
       document.getElementById('btn-mobile-menu').addEventListener('click', () => document.getElementById('sidebar').classList.toggle('open'));
-
+      closeModal() {
+        BarcodeScanner.stop();
+        document.getElementById('modal-backdrop').classList.add('hidden');
+        document.getElementById('modal-body').innerHTML = '';
+        document.getElementById('modal-footer').innerHTML = '';
+      },
+      
       // NAVEGACIÓN ENTRE VISTAS
       function switchView(viewName) {
         AppState.currentView = viewName;
@@ -2492,17 +2562,12 @@
               <div class="grid-3">
                 <div class="form-group">
                   <label for="pm-barcode">Código de barras</label>
-                  <input id="pm-barcode" type="text" value="${isEdit ? (existingProduct.barcode || '') : ''}" />
+                  <div class="row-gap">
+                    <input id="pm-barcode" type="text" value="${isEdit ? (existingProduct.barcode || '') : ''}" />
+                    <button id="pm-scan-barcode" type="button" class="btn btn-outline btn-sm">📷 Cámara</button>
+                  </div>
+                  <div id="pm-scanner-box" class="hidden mt-sm" style="background:#0f172a;padding:8px;border-radius:8px;color:#fff;"></div>
                 </div>
-                <div class="form-group">
-                  <label for="pm-category">Categoría *</label>
-                  <input id="pm-category" type="text" value="${isEdit ? (existingProduct.category || 'General') : 'General'}" required />
-                </div>
-                <div class="form-group">
-                  <label for="pm-unit">Unidad *</label>
-                  <input id="pm-unit" type="text" value="${isEdit ? (existingProduct.unit || 'und') : 'und'}" required />
-                </div>
-              </div>
 
               <div class="grid-3">
                 <div class="form-group ${isAdmin ? '' : 'hidden'}">
@@ -2562,6 +2627,10 @@
             </div>
           `,
           footerHtml: `<button id="pm-save" class="btn btn-primary" type="button">Guardar producto</button>`
+          footerHtml: `
+          ${isEdit ? '<button id="pm-delete" class="btn btn-danger" type="button">🗑️ Eliminar</button>' : ''}
+          <button id="pm-save" class="btn btn-primary" type="button">Guardar producto</button>
+          `
         });
 
         function renderPresetList() {
@@ -2658,6 +2727,31 @@
                 photoBase64: photoData,
                 active: document.getElementById('pm-active').checked
               }
+              document.getElementById('pm-scan-barcode')?.addEventListener('click', () => {
+  BarcodeScanner.start('pm-scanner-box', (code) => {
+    document.getElementById('pm-barcode').value = code;
+    const skuEl = document.getElementById('pm-sku');
+    if (skuEl && !skuEl.value.trim()) skuEl.value = code;
+  });
+});
+
+document.getElementById('pm-delete')?.addEventListener('click', async () => {
+  if (!isEdit || !existingProduct?.id) return;
+  if (!confirm(`¿Eliminar definitivamente el producto "${existingProduct.name}"?`)) return;
+  try {
+    const orgRef = db.collection('orgs').doc(AppState.orgId);
+    for (const st of AppState.stores) {
+      await orgRef.collection('storeInventory').doc(`${st.id}_${existingProduct.id}`).delete().catch(() => {});
+    }
+    await orgRef.collection('products').doc(existingProduct.id).delete();
+    await DBService.logAudit('Eliminar producto', `${existingProduct.name} (SKU: ${existingProduct.sku || '-'})`);
+    await BarcodeScanner.stop();
+    UI.closeModal();
+    UI.toast('Producto eliminado.', 'success');
+  } catch (err) {
+    UI.toast(err.message || 'No se pudo eliminar el producto.', 'error');
+  }
+});
             });
 
             if (isEdit && trackStockFlag) {
