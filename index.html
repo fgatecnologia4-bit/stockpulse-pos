@@ -1404,6 +1404,21 @@
         });
       },
 
+      async ensureDefaultStoreIfMissing(orgId) {
+        const ref = this.orgRef(orgId);
+        const stSnap = await ref.collection('stores').limit(1).get();
+        if (stSnap.empty) {
+          await ref.collection('stores').add({
+            name: 'Tienda Principal',
+            code: 'MAT',
+            address: '',
+            phone: '',
+            active: true,
+            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+          });
+        }
+      },
+
       async ensureOrganizationAndDefaultAdmin(user) {
         const orgId = `org_${user.uid}`;
         const ref = this.orgRef(orgId);
@@ -1417,15 +1432,6 @@
             taxRateDefault: 15,
             currencySymbol: '$',
             receiptFormat: '80mm',
-            createdAt: firebase.firestore.FieldValue.serverTimestamp()
-          });
-          const stRef = ref.collection('stores').doc();
-          await stRef.set({
-            name: 'Tienda Principal',
-            code: 'MAT',
-            address: '',
-            phone: '',
-            active: true,
             createdAt: firebase.firestore.FieldValue.serverTimestamp()
           });
           const pinHash = await CryptoAuth.hashPin(orgId, 'admin', '1234');
@@ -1442,6 +1448,7 @@
             updatedAt: firebase.firestore.FieldValue.serverTimestamp()
           });
         }
+        await this.ensureDefaultStoreIfMissing(orgId);
         return orgId;
       },
 
@@ -1450,7 +1457,13 @@
         const ref = this.orgRef(orgId);
         const subs = [
           ref.onSnapshot((d) => { if (d.exists) AppState.orgData = { ...AppState.orgData, ...d.data() }; onDataChanged('org'); }),
-          ref.collection('stores').onSnapshot((qs) => { AppState.stores = qs.docs.map((d) => ({ id: d.id, ...d.data() })); onDataChanged('stores'); }),
+          ref.collection('stores').onSnapshot((qs) => {
+            AppState.stores = qs.docs.map((d) => ({ id: d.id, ...d.data() }));
+            if (qs.empty && AppState.orgId) {
+              DBService.ensureDefaultStoreIfMissing(AppState.orgId).catch(() => {});
+            }
+            onDataChanged('stores');
+          }),
           ref.collection('staffUsers').onSnapshot((qs) => { AppState.staffUsers = qs.docs.map((d) => ({ id: d.id, ...d.data() })); onDataChanged('staffUsers'); }),
           ref.collection('products').onSnapshot((qs) => { AppState.products = qs.docs.map((d) => ({ id: d.id, ...d.data() })); onDataChanged('products'); }),
           ref.collection('storeInventory').onSnapshot((qs) => {
@@ -1981,8 +1994,8 @@
 
         stSel.innerHTML = avail.length
           ? avail.map((s) => `<option value="${s.id}" ${s.id === sess.activeStoreId ? 'selected' : ''}>${s.name || s.code || 'Tienda'}</option>`).join('')
-          : `<option value="">Sin tiendas registradas</option>`;
-        stSel.disabled = avail.length <= 1;
+          : `<option value="">Cargando tienda...</option>`;
+        stSel.disabled = avail.length === 0;
 
         // Visibilidad de pestañas según permisos del trabajador
         document.querySelector('[data-view="pos"]').classList.toggle('hidden', !hasPerm('canSell'));
@@ -3653,7 +3666,8 @@
         document.getElementById('set-max-disc').value = AppState.orgData.maxManualDiscountPct ?? 15;
         document.getElementById('set-receipt-format').value = AppState.orgData.receiptFormat || '80mm';
 
-        document.getElementById('stores-table-body').innerHTML = AppState.stores.map((s) => `
+        document.getElementById('stores-table-body').innerHTML = AppState.stores.length
+          ? AppState.stores.map((s) => `
           <tr>
             <td><strong>${s.name}</strong></td>
             <td>${s.code}</td>
@@ -3661,7 +3675,8 @@
             <td><span class="pill ${s.active !== false ? 'pill-ok' : 'pill-danger'}">${s.active !== false ? 'Activa' : 'Inactiva'}</span></td>
             <td><button type="button" class="btn btn-outline btn-sm btn-st-edit" data-id="${s.id}">Editar</button></td>
           </tr>
-        `).join('');
+        `).join('')
+          : `<tr><td colspan="5" class="muted">No hay tiendas cargadas aún. Usa "+ Nueva tienda" o espera la sincronización.</td></tr>`;
         document.querySelectorAll('.btn-st-edit').forEach((b) => {
           const s = AppState.stores.find((x) => x.id === b.dataset.id);
           if (s) b.addEventListener('click', () => openStoreModal(s));
