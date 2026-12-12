@@ -1976,9 +1976,24 @@
         cashPill.className = `pill ${openShift ? 'pill-ok' : 'pill-warn'}`;
 
         const stSel = document.getElementById('active-store-select');
-        const avail = sess.multiStoreAccess ? AppState.stores.filter((s) => s.active !== false) : AppState.stores.filter((s) => s.id === sess.assignedStoreId);
-        stSel.innerHTML = avail.map((s) => `<option value="${s.id}" ${s.id === sess.activeStoreId ? 'selected' : ''}>${s.name}</option>`).join('');
-        stSel.disabled = !sess.multiStoreAccess && avail.length <= 1;
+        const activeList = AppState.stores.filter((s) => s.active !== false);
+        let avail = sess.multiStoreAccess ? activeList : activeList.filter((s) => s.id === sess.assignedStoreId);
+        if (!avail.length && activeList.length) avail = activeList;
+        if (!avail.length && AppState.stores.length) avail = AppState.stores;
+
+        if (avail.length && !avail.some((s) => s.id === sess.activeStoreId)) {
+          sess.activeStoreId = avail[0].id;
+          CryptoAuth.saveStaffSession(
+            AppState.orgId,
+            { id: sess.staffUserId, username: sess.username, fullName: sess.fullName, role: sess.role, assignedStoreId: sess.assignedStoreId, multiStoreAccess: sess.multiStoreAccess, permissions: sess.permissions },
+            sess.activeStoreId
+          );
+        }
+
+        stSel.innerHTML = avail.length
+          ? avail.map((s) => `<option value="${s.id}" ${s.id === sess.activeStoreId ? 'selected' : ''}>${s.name || s.code || 'Tienda'}</option>`).join('')
+          : `<option value="">Sin tiendas registradas</option>`;
+        stSel.disabled = avail.length <= 1;
 
         // Visibilidad de pestañas según permisos del trabajador
         document.querySelector('[data-view="pos"]').classList.toggle('hidden', !hasPerm('canSell'));
