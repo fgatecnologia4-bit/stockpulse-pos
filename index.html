@@ -604,8 +604,11 @@
                   />
                   <div id="pos-name-dropdown" class="search-dropdown hidden"></div>
                 </div>
+                <button id="btn-pos-scan-camera" class="btn btn-outline btn-sm" type="button">📷 Escanear</button>
                 <button id="btn-pos-clear-search" class="btn btn-ghost btn-sm" type="button">Limpiar <kbd class="key-hint">Esc</kbd></button>
               </div>
+
+              <div id="pos-scanner-box" class="hidden mb-sm" style="background:#0f172a;padding:8px;border-radius:8px;color:#fff;"></div>
 
               <!-- Visor dedicado de fotografía y ficha del producto activo -->
               <div id="pos-product-spotlight" class="product-spotlight subcard mb-md">
@@ -1305,6 +1308,7 @@
         document.getElementById('modal-backdrop').classList.remove('hidden');
       },
       closeModal() {
+        BarcodeScanner.stop();
         document.getElementById('modal-backdrop').classList.add('hidden');
         document.getElementById('modal-body').innerHTML = '';
         document.getElementById('modal-footer').innerHTML = '';
@@ -1758,12 +1762,6 @@
       document.getElementById('btn-modal-close').addEventListener('click', UI.closeModal);
       document.getElementById('modal-backdrop').addEventListener('click', (e) => { if (e.target.id === 'modal-backdrop') UI.closeModal(); });
       document.getElementById('btn-mobile-menu').addEventListener('click', () => document.getElementById('sidebar').classList.toggle('open'));
-      closeModal() {
-        BarcodeScanner.stop();
-        document.getElementById('modal-backdrop').classList.add('hidden');
-        document.getElementById('modal-body').innerHTML = '';
-        document.getElementById('modal-footer').innerHTML = '';
-      },
       
       // NAVEGACIÓN ENTRE VISTAS
       function switchView(viewName) {
@@ -2351,7 +2349,23 @@
           }
         }
       });
+      document.getElementById('btn-pos-scan-camera')?.addEventListener('click', () => {
+        BarcodeScanner.start('pos-scanner-box', (code) => {
+          const activeProds = AppState.products.filter((p) => p.active !== false);
+          const exact = activeProds.find((p) => String(p.barcode || '').toLowerCase() === code.toLowerCase() || String(p.sku || '').toLowerCase() === code.toLowerCase());
+          if (exact) {
+            addProductToCart(exact, 1);
+            UI.toast(`Agregado: ${exact.name}`, 'success');
+          } else {
+            document.getElementById('pos-search-input').value = code;
+            renderPOS();
+            UI.toast(`Código ${code} no encontrado en catálogo.`, 'error');
+          }
+        });
+      });
+
       document.getElementById('btn-pos-clear-search').addEventListener('click', () => {
+        BarcodeScanner.stop();
         document.getElementById('pos-search-input').value = '';
         document.getElementById('pos-name-dropdown').classList.add('hidden');
         renderPOS();
@@ -2568,6 +2582,15 @@
                   </div>
                   <div id="pm-scanner-box" class="hidden mt-sm" style="background:#0f172a;padding:8px;border-radius:8px;color:#fff;"></div>
                 </div>
+                <div class="form-group">
+                  <label for="pm-category">Categoría</label>
+                  <input id="pm-category" type="text" value="${isEdit ? (existingProduct.category || 'General') : 'General'}" />
+                </div>
+                <div class="form-group">
+                  <label for="pm-unit">Unidad</label>
+                  <input id="pm-unit" type="text" value="${isEdit ? (existingProduct.unit || 'und') : 'und'}" />
+                </div>
+              </div>
 
               <div class="grid-3">
                 <div class="form-group ${isAdmin ? '' : 'hidden'}">
@@ -2626,10 +2649,9 @@
               </label>
             </div>
           `,
-          footerHtml: `<button id="pm-save" class="btn btn-primary" type="button">Guardar producto</button>`
           footerHtml: `
-          ${isEdit ? '<button id="pm-delete" class="btn btn-danger" type="button">🗑️ Eliminar</button>' : ''}
-          <button id="pm-save" class="btn btn-primary" type="button">Guardar producto</button>
+            ${isEdit ? '<button id="pm-delete" class="btn btn-danger" type="button">🗑️ Eliminar</button>' : ''}
+            <button id="pm-save" class="btn btn-primary" type="button">Guardar producto</button>
           `
         });
 
@@ -2727,31 +2749,6 @@
                 photoBase64: photoData,
                 active: document.getElementById('pm-active').checked
               }
-              document.getElementById('pm-scan-barcode')?.addEventListener('click', () => {
-  BarcodeScanner.start('pm-scanner-box', (code) => {
-    document.getElementById('pm-barcode').value = code;
-    const skuEl = document.getElementById('pm-sku');
-    if (skuEl && !skuEl.value.trim()) skuEl.value = code;
-  });
-});
-
-document.getElementById('pm-delete')?.addEventListener('click', async () => {
-  if (!isEdit || !existingProduct?.id) return;
-  if (!confirm(`¿Eliminar definitivamente el producto "${existingProduct.name}"?`)) return;
-  try {
-    const orgRef = db.collection('orgs').doc(AppState.orgId);
-    for (const st of AppState.stores) {
-      await orgRef.collection('storeInventory').doc(`${st.id}_${existingProduct.id}`).delete().catch(() => {});
-    }
-    await orgRef.collection('products').doc(existingProduct.id).delete();
-    await DBService.logAudit('Eliminar producto', `${existingProduct.name} (SKU: ${existingProduct.sku || '-'})`);
-    await BarcodeScanner.stop();
-    UI.closeModal();
-    UI.toast('Producto eliminado.', 'success');
-  } catch (err) {
-    UI.toast(err.message || 'No se pudo eliminar el producto.', 'error');
-  }
-});
             });
 
             if (isEdit && trackStockFlag) {
@@ -2763,6 +2760,32 @@ document.getElementById('pm-delete')?.addEventListener('click', async () => {
             UI.toast(isEdit ? 'Producto actualizado.' : 'Producto creado.', 'success');
           } catch (err) {
             UI.toast(err.message || 'No se pudo guardar.', 'error');
+          }
+        });
+
+        document.getElementById('pm-scan-barcode')?.addEventListener('click', () => {
+          BarcodeScanner.start('pm-scanner-box', (code) => {
+            document.getElementById('pm-barcode').value = code;
+            const skuEl = document.getElementById('pm-sku');
+            if (skuEl && !skuEl.value.trim()) skuEl.value = code;
+          });
+        });
+
+        document.getElementById('pm-delete')?.addEventListener('click', async () => {
+          if (!isEdit || !existingProduct?.id) return;
+          if (!confirm(`¿Eliminar definitivamente el producto "${existingProduct.name}"?`)) return;
+          try {
+            const orgRef = db.collection('orgs').doc(AppState.orgId);
+            for (const st of AppState.stores) {
+              await orgRef.collection('storeInventory').doc(`${st.id}_${existingProduct.id}`).delete().catch(() => {});
+            }
+            await orgRef.collection('products').doc(existingProduct.id).delete();
+            await DBService.logAudit('Eliminar producto', `${existingProduct.name} (SKU: ${existingProduct.sku || '-'})`);
+            await BarcodeScanner.stop();
+            UI.closeModal();
+            UI.toast('Producto eliminado.', 'success');
+          } catch (err) {
+            UI.toast(err.message || 'No se pudo eliminar el producto.', 'error');
           }
         });
       }
