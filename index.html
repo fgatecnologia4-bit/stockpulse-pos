@@ -2311,11 +2311,27 @@
           const idx = Number(el.dataset.idx);
           const item = AppState.cart[idx];
           el.querySelector('.l-del').addEventListener('click', () => { AppState.cart.splice(idx, 1); persistCartNow(); renderPOS(); });
-          el.querySelector('.l-qty').addEventListener('input', (e) => {
-            item.qty = Math.max(1, parseInt(e.target.value, 10) || 1);
-            persistCartNow();
-            renderPOS();
-          });
+          el.querySelector('.l-qty').addEventListener('change', (e) => {
+          const parsed = parseInt(e.target.value, 10);
+          const nextQty = Number.isFinite(parsed) && parsed >= 1 ? parsed : 1;
+          const prod = AppState.products.find((p) => p.id === item.productId);
+          const storeId = getActiveStoreId();
+          const hasStock = prod ? prod.trackStock !== false : true;
+          const avail = hasStock && prod ? getStockForStore(storeId, prod) : Infinity;
+        
+          if (hasStock && nextQty > avail && document.getElementById('pos-doc-type').value === 'sale') {
+            UI.toast(`Stock máximo alcanzado (${avail} disp.).`, 'error');
+            item.qty = Math.max(1, avail);
+          } else {
+            item.qty = nextQty;
+          }
+        
+          persistCartNow();
+          renderPOS();
+        });
+
+
+          
           el.querySelector('.l-preset').addEventListener('change', (e) => { item.presetDiscountId = e.target.value; persistCartNow(); renderPOS(); });
           el.querySelector('.l-mt').addEventListener('change', (e) => { item.manualDiscountType = e.target.value; persistCartNow(); renderPOS(); });
           el.querySelector('.l-mv').addEventListener('input', (e) => {
