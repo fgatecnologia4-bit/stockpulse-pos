@@ -553,12 +553,9 @@
       </aside>
 
       <main id="main-content" class="main-content">
-        <!-- =============================================================== -->
-        <!-- 1. TERMINAL DE VENTAS (POS)                                     -->
-        <!-- =============================================================== -->
+        <!-- 1. TERMINAL DE VENTAS (POS) -->
         <section id="view-pos" class="view active">
           <div class="pos-layout">
-            <!-- Columna Izquierda: Búsqueda configurable, lista desplegable y visor de producto -->
             <div class="card">
               <div class="card-header row-between wrap-gap">
                 <div>
@@ -571,7 +568,6 @@
                 </div>
               </div>
 
-              <!-- Estilo de búsqueda: Ambos / Nombre / Código de barras -->
               <div class="row-gap wrap-gap mb-sm">
                 <select id="pos-search-mode" class="select-sm" style="min-width:175px;">
                   <option value="both">Buscar: Nombre y Código</option>
@@ -593,7 +589,6 @@
 
               <div id="pos-scanner-box" class="hidden mb-sm" style="background:#0f172a;padding:8px;border-radius:8px;color:#fff;"></div>
 
-              <!-- Visor dedicado de fotografía y ficha del producto activo -->
               <div id="pos-product-spotlight" class="product-spotlight subcard mb-md">
                 <img
                   id="spotlight-img"
@@ -617,7 +612,6 @@
               <div id="pos-product-grid" class="pos-grid"></div>
             </div>
 
-            <!-- Columna Derecha: Detalle de Venta, Carrito Persistente y Cobro -->
             <div class="card">
               <div class="card-header row-between wrap-gap">
                 <div>
@@ -695,9 +689,7 @@
           </div>
         </section>
 
-        <!-- =============================================================== -->
-        <!-- 2. INVENTARIO Y CATÁLOGO                                        -->
-        <!-- =============================================================== -->
+        <!-- 2. INVENTARIO Y CATÁLOGO -->
         <section id="view-inventory" class="view">
           <div class="card">
             <div class="card-header row-between wrap-gap">
@@ -797,9 +789,7 @@
           </div>
         </section>
 
-        <!-- =============================================================== -->
-        <!-- 3. CONTROL DE CAJA (APERTURA, GASTOS MENORES Y ARQUEO)          -->
-        <!-- =============================================================== -->
+        <!-- 3. CONTROL DE CAJA -->
         <section id="view-cashbox" class="view">
           <div class="card">
             <div class="card-header row-between wrap-gap">
@@ -844,9 +834,7 @@
           </div>
         </section>
 
-        <!-- =============================================================== -->
-        <!-- 4. VENTAS, PROFORMAS Y CRÉDITOS / ABONOS                        -->
-        <!-- =============================================================== -->
+        <!-- 4. VENTAS, PROFORMAS Y CRÉDITOS -->
         <section id="view-sales" class="view">
           <div class="card">
             <div class="card-header row-between wrap-gap">
@@ -888,9 +876,7 @@
           </div>
         </section>
 
-        <!-- =============================================================== -->
-        <!-- 5. CLIENTES                                                     -->
-        <!-- =============================================================== -->
+        <!-- 5. CLIENTES -->
         <section id="view-customers" class="view">
           <div class="card">
             <div class="card-header row-between wrap-gap">
@@ -924,9 +910,7 @@
           </div>
         </section>
 
-        <!-- =============================================================== -->
-        <!-- 6. REPORTES, ROTACIÓN Y BITÁCORA DE AUDITORÍA                   -->
-        <!-- =============================================================== -->
+        <!-- 6. REPORTES Y AUDITORÍA -->
         <section id="view-reports" class="view">
           <div class="card">
             <div class="card-header row-between wrap-gap">
@@ -986,12 +970,9 @@
           </div>
         </section>
 
-        <!-- =============================================================== -->
-        <!-- 7. TIENDAS, PERSONAL CON PERMISOS FINOS Y AJUSTES               -->
-        <!-- =============================================================== -->
+        <!-- 7. TIENDAS, PERSONAL Y AJUSTES -->
         <section id="view-settings" class="view">
           <div class="grid-2">
-            <!-- Ajustes generales e impresión -->
             <div class="card">
               <h3>Configuración General e Impresión</h3>
               <form id="org-settings-form" class="stack-md mt-sm">
@@ -1025,7 +1006,6 @@
               </form>
             </div>
 
-            <!-- Tiendas / Sucursales -->
             <div class="card">
               <div class="row-between">
                 <h3>Tiendas y Bodegas</h3>
@@ -1040,7 +1020,6 @@
             </div>
           </div>
 
-          <!-- Usuarios y Permisos Individuales -->
           <div class="card mt-md">
             <div class="row-between wrap-gap">
               <div>
@@ -1328,67 +1307,67 @@
     // 4. SERVICIO FIRESTORE (SINCRONIZACIÓN EN TIEMPO REAL)
     // =========================================================================
     const BarcodeScanner = (() => {
-  let qrInstance = null;
-  let activeBoxId = null;
-  let streamRef = null;
+      let qrInstance = null;
+      let activeBoxId = null;
+      let streamRef = null;
 
-  async function start(boxId, onDecoded) {
-    await stop();
-    activeBoxId = boxId;
-    const box = document.getElementById(boxId);
-    if (!box) return;
-    box.classList.remove('hidden');
-    box.innerHTML = `<div class="row-between mb-sm"><span>Apunta la cámara al código...</span><button type="button" id="pm-stop-scan" class="btn btn-outline btn-sm">Cerrar</button></div><div id="${boxId}-reader"></div>`;
-    document.getElementById('pm-stop-scan').addEventListener('click', stop);
+      async function start(boxId, onDecoded) {
+        await stop();
+        activeBoxId = boxId;
+        const box = document.getElementById(boxId);
+        if (!box) return;
+        box.classList.remove('hidden');
+        box.innerHTML = `<div class="row-between mb-sm"><span>Apunta la cámara al código...</span><button type="button" id="pm-stop-scan" class="btn btn-outline btn-sm">Cerrar</button></div><div id="${boxId}-reader"></div>`;
+        document.getElementById('pm-stop-scan').addEventListener('click', stop);
 
-    const finish = async (code) => {
-      const clean = String(code || '').trim();
-      if (!clean) return;
-      await stop();
-      onDecoded(clean);
-    };
+        const finish = async (code) => {
+          const clean = String(code || '').trim();
+          if (!clean) return;
+          await stop();
+          onDecoded(clean);
+        };
 
-    if (window.Html5Qrcode) {
-      try {
-        qrInstance = new Html5Qrcode(`${boxId}-reader`);
-        await qrInstance.start({ facingMode: 'environment' }, { fps: 10, qrbox: { width: 240, height: 130 } }, (txt) => finish(txt), () => {});
-        return;
-      } catch (_) {}
-    }
+        if (window.Html5Qrcode) {
+          try {
+            qrInstance = new Html5Qrcode(`${boxId}-reader`);
+            await qrInstance.start({ facingMode: 'environment' }, { fps: 10, qrbox: { width: 240, height: 130 } }, (txt) => finish(txt), () => {});
+            return;
+          } catch (_) {}
+        }
 
-    if ('BarcodeDetector' in window && navigator.mediaDevices?.getUserMedia) {
-      const reader = document.getElementById(`${boxId}-reader`);
-      reader.innerHTML = `<video autoplay playsinline style="width:100%;max-height:220px;border-radius:8px;"></video>`;
-      const video = reader.querySelector('video');
-      streamRef = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
-      video.srcObject = streamRef;
-      const detector = new BarcodeDetector({ formats: ['ean_13', 'ean_8', 'upc_a', 'upc_e', 'code_128', 'code_39', 'qr_code'] });
-      const loop = async () => {
-        if (!activeBoxId || !video.srcObject) return;
-        try {
-          const codes = await detector.detect(video);
-          if (codes.length && codes[0].rawValue) { await finish(codes[0].rawValue); return; }
-        } catch (_) {}
-        requestAnimationFrame(loop);
-      };
-      requestAnimationFrame(loop);
-    } else {
-      document.getElementById(`${boxId}-reader`).innerHTML = `<span>Cámara no disponible aquí. Abre el sitio por HTTPS y permite el acceso a la cámara.</span>`;
-    }
-  }
+        if ('BarcodeDetector' in window && navigator.mediaDevices?.getUserMedia) {
+          const reader = document.getElementById(`${boxId}-reader`);
+          reader.innerHTML = `<video autoplay playsinline style="width:100%;max-height:220px;border-radius:8px;"></video>`;
+          const video = reader.querySelector('video');
+          streamRef = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+          video.srcObject = streamRef;
+          const detector = new BarcodeDetector({ formats: ['ean_13', 'ean_8', 'upc_a', 'upc_e', 'code_128', 'code_39', 'qr_code'] });
+          const loop = async () => {
+            if (!activeBoxId || !video.srcObject) return;
+            try {
+              const codes = await detector.detect(video);
+              if (codes.length && codes[0].rawValue) { await finish(codes[0].rawValue); return; }
+            } catch (_) {}
+            requestAnimationFrame(loop);
+          };
+          requestAnimationFrame(loop);
+        } else {
+          document.getElementById(`${boxId}-reader`).innerHTML = `<span>Cámara no disponible aquí. Abre el sitio por HTTPS y permite el acceso a la cámara.</span>`;
+        }
+      }
 
-  async function stop() {
-    if (qrInstance) { try { await qrInstance.stop(); await qrInstance.clear(); } catch (_) {} qrInstance = null; }
-    if (streamRef) { streamRef.getTracks().forEach((t) => t.stop()); streamRef = null; }
-    if (activeBoxId) {
-      const box = document.getElementById(activeBoxId);
-      if (box) { box.innerHTML = ''; box.classList.add('hidden'); }
-      activeBoxId = null;
-    }
-  }
+      async function stop() {
+        if (qrInstance) { try { await qrInstance.stop(); await qrInstance.clear(); } catch (_) {} qrInstance = null; }
+        if (streamRef) { streamRef.getTracks().forEach((t) => t.stop()); streamRef = null; }
+        if (activeBoxId) {
+          const box = document.getElementById(activeBoxId);
+          if (box) { box.innerHTML = ''; box.classList.add('hidden'); }
+          activeBoxId = null;
+        }
+      }
 
-  return { start, stop };
-})();
+      return { start, stop };
+    })();
     
     const DBService = {
       orgRef(orgId) { return db.collection('orgs').doc(orgId); },
@@ -1761,8 +1740,36 @@
         document.getElementById('btn-install-pwa').classList.add('hidden');
       });
 
-      document.getElementById('btn-modal-close').addEventListener('click', UI.closeModal);
-      document.getElementById('modal-backdrop').addEventListener('click', (e) => { if (e.target.id === 'modal-backdrop') UI.closeModal(); });
+      function focusPosSearchInput({ force = false } = {}) {
+        if (!AppState.staffSession || AppState.currentView !== 'pos') return;
+        const modalOpen = !document.getElementById('modal-backdrop')?.classList.contains('hidden');
+        if (modalOpen) return;
+        const posSection = document.getElementById('view-pos');
+        const input = document.getElementById('pos-search-input');
+        if (!posSection || posSection.classList.contains('hidden') || !input) return;
+
+        setTimeout(() => {
+          const stillModal = !document.getElementById('modal-backdrop')?.classList.contains('hidden');
+          if (stillModal || AppState.currentView !== 'pos') return;
+          const active = document.activeElement;
+          if (!force && active && active !== document.body && active !== input) {
+            if (active.closest('.modal-backdrop, #modal-card, #pos-scanner-box')) return;
+            if (['INPUT', 'TEXTAREA', 'SELECT'].includes(active.tagName)) return;
+          }
+          input.focus();
+        }, 50);
+      }
+
+      document.getElementById('btn-modal-close').addEventListener('click', () => {
+        UI.closeModal();
+        focusPosSearchInput();
+      });
+      document.getElementById('modal-backdrop').addEventListener('click', (e) => {
+        if (e.target.id === 'modal-backdrop') {
+          UI.closeModal();
+          focusPosSearchInput();
+        }
+      });
       document.getElementById('btn-mobile-menu').addEventListener('click', () => document.getElementById('sidebar').classList.toggle('open'));
       
       // NAVEGACIÓN ENTRE VISTAS
@@ -1772,6 +1779,7 @@
         document.querySelectorAll('.view').forEach((v) => v.classList.toggle('active', v.id === `view-${viewName}`));
         document.getElementById('sidebar').classList.remove('open');
         renderCurrentView();
+        if (viewName === 'pos') focusPosSearchInput({ force: true });
       }
 
       document.querySelectorAll('.nav-item').forEach((btn) => {
@@ -1784,11 +1792,16 @@
         const modalOpen = !document.getElementById('modal-backdrop').classList.contains('hidden');
 
         if (e.key === 'Escape') {
-          if (modalOpen) { UI.closeModal(); return; }
+          if (modalOpen) {
+            UI.closeModal();
+            focusPosSearchInput();
+            return;
+          }
           document.getElementById('pos-name-dropdown')?.classList.add('hidden');
           if (AppState.currentView === 'pos') {
             const inp = document.getElementById('pos-search-input');
             if (inp && inp.value) { inp.value = ''; renderPOS(); }
+            focusPosSearchInput({ force: true });
           }
           return;
         }
@@ -1825,7 +1838,7 @@
         if (e.key === 'F2') {
           e.preventDefault();
           if (AppState.currentView !== 'pos') switchView('pos');
-          setTimeout(() => document.getElementById('pos-search-input')?.focus(), 40);
+          else focusPosSearchInput({ force: true });
           return;
         }
 
@@ -1897,6 +1910,7 @@
           restorePersistedCart();
           showScreen('app');
           renderAllChromeAndView();
+          focusPosSearchInput();
         } else {
           showScreen('layer2');
           renderLayer2Users();
@@ -1997,7 +2011,6 @@
           : `<option value="">Cargando tienda...</option>`;
         stSel.disabled = avail.length === 0;
 
-        // Visibilidad de pestañas según permisos del trabajador
         document.querySelector('[data-view="pos"]').classList.toggle('hidden', !hasPerm('canSell'));
         document.querySelector('[data-view="reports"]').classList.toggle('hidden', !hasPerm('canViewReports'));
         document.querySelector('[data-view="settings"]').classList.toggle('hidden', !hasPerm('canManageSettings') && !isAdmin);
@@ -2198,17 +2211,14 @@
         const mode = document.getElementById('pos-search-mode').value;
         const rawQ = document.getElementById('pos-search-input').value;
 
-        // Clientes selector
         const custSel = document.getElementById('pos-customer-select');
         const prevCust = custSel.value;
         custSel.innerHTML = `<option value="">Consumidor Final (9999999999)</option>` +
           AppState.customers.map((c) => `<option value="${c.id}">${c.name} (${c.taxId || 'S/N'})</option>`).join('');
         if (prevCust) custSel.value = prevCust;
 
-        // Ventas en espera badge
         document.getElementById('held-sales-count').textContent = CartStore.getHeldList().length;
 
-        // Dropdown predictivo por nombre
         const dropdown = document.getElementById('pos-name-dropdown');
         const filtered = activeProds.filter((p) => matchesBySearchMode(p, rawQ, mode));
         if (rawQ.trim() && (mode === 'name' || mode === 'both') && filtered.length) {
@@ -2236,6 +2246,7 @@
                 addProductToCart(prod, 1);
                 document.getElementById('pos-search-input').value = '';
                 dropdown.classList.add('hidden');
+                focusPosSearchInput({ force: true });
               }
             });
           });
@@ -2243,11 +2254,9 @@
           dropdown.classList.add('hidden');
         }
 
-        // Spotlight
         const spotProd = activeProds.find((p) => p.id === AppState.selectedSpotlightProductId) || filtered[0] || null;
         renderSpotlight(spotProd);
 
-        // Grid de catálogo rápido
         const grid = document.getElementById('pos-product-grid');
         grid.innerHTML = filtered.slice(0, 30).map((p) => {
           const hasStock = tracksStock(p);
@@ -2272,7 +2281,6 @@
           });
         });
 
-        // Líneas del carrito
         const { items, totals } = calculateCartTotals();
         const cartBox = document.getElementById('cart-items-container');
         cartBox.innerHTML = items.map((line, idx) => {
@@ -2312,26 +2320,24 @@
           const item = AppState.cart[idx];
           el.querySelector('.l-del').addEventListener('click', () => { AppState.cart.splice(idx, 1); persistCartNow(); renderPOS(); });
           el.querySelector('.l-qty').addEventListener('change', (e) => {
-          const parsed = parseInt(e.target.value, 10);
-          const nextQty = Number.isFinite(parsed) && parsed >= 1 ? parsed : 1;
-          const prod = AppState.products.find((p) => p.id === item.productId);
-          const storeId = getActiveStoreId();
-          const hasStock = prod ? prod.trackStock !== false : true;
-          const avail = hasStock && prod ? getStockForStore(storeId, prod) : Infinity;
-        
-          if (hasStock && nextQty > avail && document.getElementById('pos-doc-type').value === 'sale') {
-            UI.toast(`Stock máximo alcanzado (${avail} disp.).`, 'error');
-            item.qty = Math.max(1, avail);
-          } else {
-            item.qty = nextQty;
-          }
-        
-          persistCartNow();
-          renderPOS();
-        });
-
-
+            const parsed = parseInt(e.target.value, 10);
+            const nextQty = Number.isFinite(parsed) && parsed >= 1 ? parsed : 1;
+            const prod = AppState.products.find((p) => p.id === item.productId);
+            const storeId = getActiveStoreId();
+            const hasStock = prod ? prod.trackStock !== false : true;
+            const avail = hasStock && prod ? getStockForStore(storeId, prod) : Infinity;
           
+            if (hasStock && nextQty > avail && document.getElementById('pos-doc-type').value === 'sale') {
+              UI.toast(`Stock máximo alcanzado (${avail} disp.).`, 'error');
+              item.qty = Math.max(1, avail);
+            } else {
+              item.qty = nextQty;
+            }
+          
+            persistCartNow();
+            renderPOS();
+          });
+
           el.querySelector('.l-preset').addEventListener('change', (e) => { item.presetDiscountId = e.target.value; persistCartNow(); renderPOS(); });
           el.querySelector('.l-mt').addEventListener('change', (e) => { item.manualDiscountType = e.target.value; persistCartNow(); renderPOS(); });
           el.querySelector('.l-mv').addEventListener('input', (e) => {
@@ -2367,7 +2373,10 @@
       }
 
       document.getElementById('pos-search-input').addEventListener('input', renderPOS);
-      document.getElementById('pos-search-mode').addEventListener('change', renderPOS);
+      document.getElementById('pos-search-mode').addEventListener('change', () => {
+        renderPOS();
+        focusPosSearchInput({ force: true });
+      });
       document.getElementById('pos-search-input').addEventListener('keydown', (e) => {
         if (e.key === 'Enter') {
           e.preventDefault();
@@ -2379,6 +2388,7 @@
             addProductToCart(exact, 1);
             e.target.value = '';
             document.getElementById('pos-name-dropdown').classList.add('hidden');
+            focusPosSearchInput({ force: true });
           }
         }
       });
@@ -2394,6 +2404,7 @@
             renderPOS();
             UI.toast(`Código ${code} no encontrado en catálogo.`, 'error');
           }
+          focusPosSearchInput({ force: true });
         });
       });
 
@@ -2402,6 +2413,7 @@
         document.getElementById('pos-search-input').value = '';
         document.getElementById('pos-name-dropdown').classList.add('hidden');
         renderPOS();
+        focusPosSearchInput({ force: true });
       });
       document.getElementById('pos-cash-received').addEventListener('input', renderTotalsOnly);
       document.getElementById('pos-doc-type').addEventListener('change', (e) => {
@@ -2422,6 +2434,7 @@
         AppState.cart = [];
         CartStore.clear();
         renderPOS();
+        focusPosSearchInput();
       });
       document.getElementById('btn-pos-quick-customer').addEventListener('click', () => openCustomerModal(null, (newId) => {
         renderPOS();
@@ -2443,6 +2456,7 @@
         AppState.cart = [];
         CartStore.clear();
         renderPOS();
+        focusPosSearchInput({ force: true });
         UI.toast('Venta guardada en espera.', 'success');
       });
 
@@ -2470,6 +2484,7 @@
             renderPOS();
             if (picked.customerId) document.getElementById('pos-customer-select').value = picked.customerId;
             document.getElementById('pos-sale-note').value = picked.note || '';
+            focusPosSearchInput({ force: true });
           });
         });
       });
@@ -2578,7 +2593,7 @@
       }
 
       // =====================================================================
-      // MÓDULO 2: INVENTARIO Y CATÁLOGO (CON "NO LLEVA STOCK" Y DUPLICADOS)
+      // MÓDULO 2: INVENTARIO Y CATÁLOGO
       // =====================================================================
       function openProductModal(existingProduct = null) {
         const isEdit = Boolean(existingProduct);
@@ -2658,7 +2673,6 @@
                 ${isEdit && hasStock ? `<div class="muted mt-sm">Stock actual en ${getStoreName(activeStoreId)}: <strong>${currentStoreStock}</strong>.</div>` : ''}
               </div>
 
-              <!-- Descuentos preconfigurados -->
               <div class="subcard">
                 <div class="row-between">
                   <strong>Descuentos predefinidos (Promo / Mayoreo)</strong>
@@ -3075,7 +3089,7 @@
       }
 
       // =====================================================================
-      // MÓDULO 3: CONTROL DE CAJA (APERTURA, GASTOS MENORES Y ARQUEO)
+      // MÓDULO 3: CONTROL DE CAJA
       // =====================================================================
       function computeShiftMetrics(shift) {
         if (!shift) return { opening: 0, cashSales: 0, expenses: 0, expected: 0 };
