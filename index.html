@@ -1900,13 +1900,30 @@
         AppState.googleUser = user;
         const orgId = await DBService.ensureOrganizationAndDefaultAdmin(user);
         AppState.orgId = orgId;
-        DBService.subscribeOrgData(orgId, () => {
-          if (!AppState.staffSession) renderLayer2Users();
-          else renderAllChromeAndView();
+
+        // Precarga síncrona de tiendas antes de abrir la pantalla
+        try {
+          const stSnap = await DBService.orgRef(orgId).collection('stores').get();
+          AppState.stores = stSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        } catch (_) {}
+
+        DBService.subscribeOrgData(orgId, (kind) => {
+          if (!AppState.staffSession) {
+            renderLayer2Users();
+          } else {
+            if (kind === 'stores' && !AppState.staffSession.activeStoreId && AppState.stores.length) {
+              AppState.staffSession.activeStoreId = AppState.stores[0].id;
+            }
+            renderAllChromeAndView();
+          }
         });
+
         const existing = CryptoAuth.loadStaffSession(orgId);
         if (existing) {
           AppState.staffSession = existing;
+          if (!AppState.staffSession.activeStoreId && AppState.stores.length) {
+            AppState.staffSession.activeStoreId = AppState.stores[0].id;
+          }
           restorePersistedCart();
           showScreen('app');
           renderAllChromeAndView();
