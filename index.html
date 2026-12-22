@@ -2369,6 +2369,12 @@
             }
             item.manualDiscountValue = val;
             persistCartNow();
+            const { items: updatedItems } = calculateCartTotals();
+            const uLine = updatedItems[idx];
+            if (uLine) {
+              const lineTotalEl = el.querySelector('.row-gap strong');
+              if (lineTotalEl) lineTotalEl.textContent = formatMoney(uLine.lineTotal);
+            }
             renderTotalsOnly();
           });
         });
@@ -2506,8 +2512,10 @@
         });
       });
 
-      // Cobrar o guardar proforma
+      // Cobrar o guardar proforma (con bloqueo anti-doble clic para mayor rapidez y seguridad)
+      let isCheckingOut = false;
       document.getElementById('btn-checkout-sale').addEventListener('click', async () => {
+        if (isCheckingOut) return;
         if (!AppState.cart.length) return UI.toast('Agrega productos antes de continuar.', 'error');
         const docType = document.getElementById('pos-doc-type').value;
         const { items, totals } = calculateCartTotals();
@@ -2542,6 +2550,11 @@
           }
         }
 
+        isCheckingOut = true;
+        const btnChk = document.getElementById('btn-checkout-sale');
+        const prevBtnHtml = btnChk.innerHTML;
+        btnChk.disabled = true;
+        btnChk.textContent = '⏳ Procesando...';
         try {
           const savedDoc = await DBService.registerDocument({
             orgId: AppState.orgId,
@@ -2565,6 +2578,10 @@
           UI.toast(docType === 'quote' ? 'Proforma guardada.' : 'Venta registrada correctamente.', 'success');
         } catch (err) {
           UI.toast(err.message || 'No se pudo procesar el documento.', 'error');
+        } finally {
+          isCheckingOut = false;
+          btnChk.disabled = false;
+          btnChk.innerHTML = prevBtnHtml;
         }
       });
 
@@ -2589,12 +2606,16 @@
               <div><strong>Atendido por:</strong> ${doc.staffName}</div>
               ${doc.note ? `<div><strong>Nota:</strong> ${doc.note}</div>` : ''}
               <hr/>
-              ${(doc.items || []).map((it) => `
-                <div class="row-between">
-                  <span>${it.qty}x ${it.name}</span>
+              ${(doc.items || []).map((it) => {
+                const hasDisc = Number(it.lineDiscountTotal || 0) > 0;
+                const discStyle = hasDisc ? 'background:#fef3c7;border-radius:4px;padding:2px 4px;margin:2px 0;text-decoration:underline;text-decoration-color:#d97706;' : '';
+                return `
+                <div class="row-between" style="${discStyle}">
+                  <span>${it.qty}x ${it.name}${hasDisc ? ` <small style="color:#b45309;font-weight:700;">(Desc. -${formatMoney(it.lineDiscountTotal)})</small>` : ''}</span>
                   <strong>${formatMoney(it.lineTotal)}</strong>
                 </div>
-              `).join('')}
+                `;
+              }).join('')}
               <hr/>
               <div class="row-between"><span>Subtotal:</span><span>${formatMoney(doc.subtotalNet)}</span></div>
               <div class="row-between"><span>IVA:</span><span>${formatMoney(doc.totalTax)}</span></div>
@@ -3301,15 +3322,20 @@
         document.getElementById('sales-table-body').innerHTML = rows.map((s) => {
           const stLabel = ({ completed: 'Completada', credit: 'Crédito / Pendiente', quote: 'Proforma', voided: 'Anulada' })[s.status] || s.status;
           const stCls = ({ completed: 'pill-ok', credit: 'pill-warn', quote: 'badge', voided: 'pill-danger' })[s.status] || 'badge';
+          const discItems = (s.items || []).filter((it) => Number(it.lineDiscountTotal || 0) > 0);
+          const hasAnyDisc = discItems.length > 0 || Number(s.totalDiscounts || 0) > 0;
+          const discNote = hasAnyDisc
+            ? `<div style="margin-top:2px;font-size:0.74rem;background:#fef3c7;color:#92400e;padding:2px 6px;border-radius:4px;display:inline-block;text-decoration:underline;text-decoration-color:#d97706;">🏷️ Desc. (${discItems.length}): ${discItems.map((it) => it.name).join(', ')}</div>`
+            : '';
           return `
-            <tr>
-              <td><strong>${s.receiptNumber}</strong></td>
+            <tr ${hasAnyDisc ? 'style="background:#fffbeb;"' : ''}>
+              <td><strong>${s.receiptNumber}</strong>${discNote}</td>
               <td>${UI.formatTimestamp(s.createdAt)}</td>
               <td>${s.storeName}</td>
               <td>${s.customerSnapshot?.name || 'Consumidor Final'}</td>
               <td>${s.staffUsername}</td>
               <td>${s.paymentMethod}</td>
-              <td><strong>${formatMoney(s.totalAmount)}</strong></td>
+              <td><strong>${formatMoney(s.totalAmount)}</strong>${hasAnyDisc ? `<div class="muted" style="color:#b45309;font-size:0.74rem;">-${formatMoney(s.totalDiscounts || 0)}</div>` : ''}</td>
               <td class="${Number(s.balanceDue) > 0 ? 'text-danger' : ''}">${formatMoney(s.balanceDue || 0)}</td>
               <td><span class="${stCls}">${stLabel}</span></td>
               <td>
