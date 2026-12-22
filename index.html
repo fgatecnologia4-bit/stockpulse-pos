@@ -2078,7 +2078,14 @@
           if (item.presetDiscountId && prod?.presetDiscounts?.length) {
             const rule = prod.presetDiscounts.find((r) => r.id === item.presetDiscountId);
             if (rule) {
-              presetDiscAmt = rule.type === 'percent' ? gross * (Number(rule.value) / 100) : Number(rule.value);
+              if (rule.type === 'final_price') {
+                const targetGross = Number(rule.value) * qty;
+                presetDiscAmt = Math.max(0, gross - targetGross);
+              } else if (rule.type === 'percent') {
+                presetDiscAmt = gross * (Number(rule.value) / 100);
+              } else {
+                presetDiscAmt = Number(rule.value);
+              }
               presetObj = { ...rule, amount: Number(presetDiscAmt.toFixed(2)) };
             }
           }
@@ -2329,7 +2336,7 @@
                 <input type="number" class="l-qty" min="1" step="1" value="${line.qty}" title="Cantidad" />
                 <select class="l-preset" title="Descuento preconfigurado">
                   <option value="">Sin desc. promo</option>
-                  ${presets.map((r) => `<option value="${r.id}" ${rawItem.presetDiscountId === r.id ? 'selected' : ''}>${r.label} (${r.type === 'percent' ? r.value + '%' : formatMoney(r.value)})</option>`).join('')}
+                  ${presets.map((r) => `<option value="${r.id}" ${rawItem.presetDiscountId === r.id ? 'selected' : ''}>${r.label} (${r.type === 'final_price' ? 'P. Final ' + formatMoney(r.value) : (r.type === 'percent' ? r.value + '%' : '-' + formatMoney(r.value))})</option>`).join('')}
                 </select>
                 <select class="l-mt" title="Tipo desc. manual">
                   <option value="final_price" ${rawItem.manualDiscountType === 'final_price' ? 'selected' : ''}>P. Final $</option>
@@ -2760,6 +2767,7 @@
             <div class="grid-3">
               <input type="text" class="pr-lbl" data-i="${i}" value="${r.label}" placeholder="Ej. Mayoreo" />
               <select class="pr-type" data-i="${i}">
+                <option value="final_price" ${r.type === 'final_price' ? 'selected' : ''}>Precio final ($)</option>
                 <option value="percent" ${r.type === 'percent' ? 'selected' : ''}>Porcentaje (%)</option>
                 <option value="fixed" ${r.type === 'fixed' ? 'selected' : ''}>Monto fijo ($)</option>
               </select>
@@ -2777,7 +2785,7 @@
         renderPresetList();
 
         document.getElementById('pm-add-disc').addEventListener('click', () => {
-          presets.push({ id: `DISC-${Date.now()}`, label: 'Promo', type: 'percent', value: 10 });
+          presets.push({ id: `DISC-${Date.now()}`, label: 'Promo', type: 'final_price', value: 0 });
           renderPresetList();
         });
 
