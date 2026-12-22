@@ -2189,7 +2189,7 @@
             taxRate: product.taxRate,
             qty: qtyToAdd,
             presetDiscountId: '',
-            manualDiscountType: 'percent',
+            manualDiscountType: 'final_price',
             manualDiscountValue: 0
           });
         }
@@ -2339,9 +2339,7 @@
                   ${presets.map((r) => `<option value="${r.id}" ${rawItem.presetDiscountId === r.id ? 'selected' : ''}>${r.label} (${r.type === 'final_price' ? 'P. Final ' + formatMoney(r.value) : (r.type === 'percent' ? r.value + '%' : '-' + formatMoney(r.value))})</option>`).join('')}
                 </select>
                 <select class="l-mt" title="Tipo desc. manual">
-                  <option value="final_price" ${rawItem.manualDiscountType === 'final_price' ? 'selected' : ''}>P. Final $</option>
-                  <option value="percent" ${rawItem.manualDiscountType === 'percent' ? 'selected' : ''}>Desc. %</option>
-                  <option value="fixed" ${rawItem.manualDiscountType === 'fixed' ? 'selected' : ''}>Desc. $</option>
+                  <option value="final_price" selected>P. Final $</option>
                 </select>
                 <input type="number" class="l-mv" min="0" step="0.01" value="${rawItem.manualDiscountValue || 0}" title="Precio final o descuento" />
               </div>
@@ -2767,9 +2765,7 @@
             <div class="grid-3">
               <input type="text" class="pr-lbl" data-i="${i}" value="${r.label}" placeholder="Ej. Mayoreo" />
               <select class="pr-type" data-i="${i}">
-                <option value="final_price" ${r.type === 'final_price' ? 'selected' : ''}>Precio final ($)</option>
-                <option value="percent" ${r.type === 'percent' ? 'selected' : ''}>Porcentaje (%)</option>
-                <option value="fixed" ${r.type === 'fixed' ? 'selected' : ''}>Monto fijo ($)</option>
+                <option value="final_price" selected>Precio final ($)</option>
               </select>
               <div class="row-gap">
                 <input type="number" class="pr-val" data-i="${i}" step="0.5" min="0" value="${r.value}" />
