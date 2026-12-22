@@ -2654,6 +2654,11 @@
       // =====================================================================
       function openProductModal(existingProduct = null) {
         const isEdit = Boolean(existingProduct);
+        const existingCategories = [...new Set([
+          'General',
+          ...AppState.products.map((p) => (p.category || '').trim()).filter(Boolean)
+        ])].sort((a, b) => a.localeCompare(b, 'es', { sensitivity: 'base' }));
+        const currentCategory = isEdit ? (existingProduct.category || 'General') : 'General';
         const isAdmin = AppState.staffSession?.role === 'admin';
         const hasStock = isEdit ? tracksStock(existingProduct) : true;
         const activeStoreId = getActiveStoreId();
@@ -2688,8 +2693,12 @@
                   <div id="pm-scanner-box" class="hidden mt-sm" style="background:#0f172a;padding:8px;border-radius:8px;color:#fff;"></div>
                 </div>
                 <div class="form-group">
-                  <label for="pm-category">Categoría</label>
-                  <input id="pm-category" type="text" value="${isEdit ? (existingProduct.category || 'General') : 'General'}" />
+                  <label for="pm-category-select">Categoría</label>
+                  <select id="pm-category-select">
+                    ${existingCategories.map((c) => `<option value="${c.replace(/"/g, '&quot;')}" ${c.toLowerCase() === currentCategory.toLowerCase() ? 'selected' : ''}>${c}</option>`).join('')}
+                    <option value="__new__">+ Nueva categoría...</option>
+                  </select>
+                  <input id="pm-category" type="text" class="mt-sm ${existingCategories.some((c) => c.toLowerCase() === currentCategory.toLowerCase()) ? 'hidden' : ''}" value="${currentCategory.replace(/"/g, '&quot;')}" placeholder="Escribe nueva categoría..." />
                 </div>
                 <div class="form-group">
                   <label for="pm-unit">Unidad</label>
@@ -2805,6 +2814,19 @@
         document.getElementById('pm-name').addEventListener('input', checkDuplicates);
         document.getElementById('pm-barcode').addEventListener('input', checkDuplicates);
 
+        const catSelect = document.getElementById('pm-category-select');
+        const catInput = document.getElementById('pm-category');
+        catSelect.addEventListener('change', () => {
+          if (catSelect.value === '__new__') {
+            catInput.classList.remove('hidden');
+            catInput.value = '';
+            catInput.focus();
+          } else {
+            catInput.classList.add('hidden');
+            catInput.value = catSelect.value;
+          }
+        });
+
         const noStockChk = document.getElementById('pm-no-stock');
         noStockChk.addEventListener('change', () => document.getElementById('pm-stock-fields').classList.toggle('hidden', noStockChk.checked));
 
@@ -2841,7 +2863,11 @@
               payload: {
                 name, sku,
                 barcode: document.getElementById('pm-barcode').value.trim(),
-                category: document.getElementById('pm-category').value.trim() || 'General',
+                category: (() => {
+                  const selVal = document.getElementById('pm-category-select').value;
+                  const txtVal = document.getElementById('pm-category').value.trim();
+                  return selVal === '__new__' ? (txtVal || 'General') : (txtVal || selVal || 'General');
+                })(),
                 unit: document.getElementById('pm-unit').value.trim() || 'und',
                 costPrice: isAdmin ? (parseFloat(document.getElementById('pm-cost').value) || 0) : (existingProduct?.costPrice ?? 0),
                 salePrice: parseFloat(document.getElementById('pm-price').value) || 0,
