@@ -870,35 +870,6 @@
               </div>
             </div>
 
-            <!-- Tabla de detalle de venta -->
-            <div class="pos-table-wrap">
-              <table class="pos-detail-table">
-                <thead>
-                  <tr>
-                    <th style="width:110px;">Código / SKU</th>
-                    <th style="width:82px;">Cant.</th>
-                    <th>Producto</th>
-                    <th style="width:150px;">Promo</th>
-                    <th style="width:95px;">P. Base</th>
-                    <th style="width:105px;">P. Final $</th>
-                    <th style="width:95px;">Total</th>
-                    <th style="width:46px;"></th>
-                  </tr>
-                </thead>
-                <tbody id="cart-items-container"></tbody>
-              </table>
-            </div>
-
-            <!-- Catálogo visual plegable -->
-            <div class="row-between wrap-gap" style="padding:0 0.15rem;">
-              <input id="pos-sale-note" type="text" style="max-width:460px;background:#fff;" placeholder="Nota interna / Serie / Entrega (opcional)..." />
-              <button type="button" id="btn-toggle-pos-catalog" class="btn btn-outline btn-sm">🗂️ Ocultar / Mostrar catálogo visual</button>
-            </div>
-
-            <div id="pos-catalog-drawer" class="pos-catalog-drawer">
-              <div id="pos-product-grid" class="pos-grid" style="max-height:220px;"></div>
-            </div>
-
             <!-- Pie de cobro y totales -->
             <div class="pos-footer-grid">
               <div class="pos-pay-card">
@@ -944,6 +915,35 @@
                   ✅ COBRAR <kbd class="key-hint">F9</kbd>
                 </button>
               </div>
+            </div>
+
+            <!-- Tabla de detalle de venta -->
+            <div class="pos-table-wrap">
+              <table class="pos-detail-table">
+                <thead>
+                  <tr>
+                    <th style="width:110px;">Código / SKU</th>
+                    <th style="width:82px;">Cant.</th>
+                    <th>Producto</th>
+                    <th style="width:150px;">Promo</th>
+                    <th style="width:95px;">P. Base</th>
+                    <th style="width:105px;">P. Final $</th>
+                    <th style="width:95px;">Total</th>
+                    <th style="width:46px;"></th>
+                  </tr>
+                </thead>
+                <tbody id="cart-items-container"></tbody>
+              </table>
+            </div>
+
+            <!-- Catálogo visual plegable -->
+            <div class="row-between wrap-gap" style="padding:0 0.15rem;">
+              <input id="pos-sale-note" type="text" style="max-width:460px;background:#fff;" placeholder="Nota interna / Serie / Entrega (opcional)..." />
+              <button type="button" id="btn-toggle-pos-catalog" class="btn btn-outline btn-sm">🗂️ Ocultar / Mostrar catálogo visual</button>
+            </div>
+
+            <div id="pos-catalog-drawer" class="pos-catalog-drawer">
+              <div id="pos-product-grid" class="pos-grid" style="max-height:220px;"></div>
             </div>
           </div>
         </section>
