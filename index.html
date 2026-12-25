@@ -619,6 +619,26 @@
       padding: 0.65rem;
     }
 
+    
+    .pos-main-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 0.65rem;
+      align-items: start;
+    }
+    .pos-side-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    .pos-main-grid .pos-table-wrap {
+      min-height: 295px;
+      max-height: 410px;
+    }
+    @media (max-width: 960px) {
+      .pos-main-grid { grid-template-columns: 1fr; }
+    }
+
     .pos-footer-grid {
       display: grid;
       grid-template-columns: 1.2fr 1fr;
@@ -665,7 +685,27 @@
     .pos-cobrar-btn:hover:not(:disabled) { background: #15803d; }
 
     @media (max-width: 960px) {
-      .pos-top-grid, .pos-footer-grid { grid-template-columns: 1fr; }
+      .pos-top-grid, 
+    .pos-main-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 0.65rem;
+      align-items: start;
+    }
+    .pos-side-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    .pos-main-grid .pos-table-wrap {
+      min-height: 295px;
+      max-height: 410px;
+    }
+    @media (max-width: 960px) {
+      .pos-main-grid { grid-template-columns: 1fr; }
+    }
+
+    .pos-footer-grid { grid-template-columns: 1fr; }
       .pos-photo-box { width: 96px; height: 96px; }
     }
 
@@ -847,6 +887,75 @@
               </div>
             </div>
 
+            <!-- Área principal: Izquierda (Tabla de productos seleccionados) | Derecha (Totales, Cobro y Método de pago) -->
+            <div class="pos-main-grid">
+              <!-- Tabla de detalle de venta (productos seleccionados) -->
+              <div class="pos-table-wrap">
+                <table class="pos-detail-table">
+                  <thead>
+                    <tr>
+                      <th style="width:105px;">Código / SKU</th>
+                      <th style="width:74px;">Cant.</th>
+                      <th>Producto</th>
+                      <th style="width:135px;">Promo</th>
+                      <th style="width:82px;">P. Base</th>
+                      <th style="width:92px;">P. Final $</th>
+                      <th style="width:85px;">Total</th>
+                      <th style="width:42px;"></th>
+                    </tr>
+                  </thead>
+                  <tbody id="cart-items-container"></tbody>
+                </table>
+              </div>
+
+              <!-- Panel derecho: Totales, Cobro y Método de pago -->
+              <div class="pos-side-panel">
+                <div class="pos-totals-card">
+                  <div class="tot-row"><span>Subtotal bruto</span><strong id="pos-sub-gross">$0.00</strong></div>
+                  <div class="tot-row"><span>Descuentos totales</span><strong id="pos-total-disc" class="text-danger">-$0.00</strong></div>
+                  <div class="tot-row"><span>Subtotal neto</span><strong id="pos-sub-net">$0.00</strong></div>
+                  <div class="tot-row"><span>IVA</span><strong id="pos-total-tax">$0.00</strong></div>
+                  <div class="pos-total-banner">
+                    <span>TOTAL</span>
+                    <span id="pos-grand-total">$0.00</span>
+                  </div>
+                  <button id="btn-checkout-sale" class="pos-cobrar-btn" type="button">
+                    ✅ COBRAR <kbd class="key-hint">F9</kbd>
+                  </button>
+                </div>
+
+                <div class="pos-pay-card">
+                  <div id="pos-payment-section" class="stack-md">
+                    <div class="grid-2">
+                      <div class="form-group">
+                        <label for="pos-payment-method">Método de pago</label>
+                        <select id="pos-payment-method">
+                          <option value="cash">Efectivo</option>
+                          <option value="transfer">Transferencia</option>
+                          <option value="card">Tarjeta</option>
+                          <option value="credit">Crédito / Saldo pendiente</option>
+                          <option value="mixed">Mixto</option>
+                        </select>
+                      </div>
+                      <div id="pos-cash-box" class="form-group">
+                        <label for="pos-cash-received">Efectivo recibido (Vuelto: <span id="pos-cash-change">$0.00</span>)</label>
+                        <input id="pos-cash-received" type="number" step="0.01" min="0" placeholder="0.00" />
+                      </div>
+                      <div id="pos-credit-box" class="form-group hidden">
+                        <label for="pos-credit-advance">Abono inicial recibido</label>
+                        <input id="pos-credit-advance" type="number" step="0.01" min="0" value="0" />
+                      </div>
+                    </div>
+                    <div id="pos-mixed-box" class="grid-3 hidden">
+                      <div class="form-group"><label for="pay-mixed-cash">Efectivo</label><input id="pay-mixed-cash" type="number" step="0.01" min="0" value="0" /></div>
+                      <div class="form-group"><label for="pay-mixed-transfer">Transferencia</label><input id="pay-mixed-transfer" type="number" step="0.01" min="0" value="0" /></div>
+                      <div class="form-group"><label for="pay-mixed-card">Tarjeta</label><input id="pay-mixed-card" type="number" step="0.01" min="0" value="0" /></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
             <!-- Franja de producto cargado -->
             <div id="pos-product-spotlight" class="pos-spotlight-bar">
               <div style="min-width:0;flex:1;">
@@ -868,72 +977,6 @@
                   <button type="button" id="btn-spotlight-add" class="btn btn-primary btn-sm">+ Agregar</button>
                 </div>
               </div>
-            </div>
-
-            <!-- Pie de cobro y totales -->
-            <div class="pos-footer-grid">
-              <div class="pos-pay-card">
-                <div id="pos-payment-section" class="stack-md">
-                  <div class="grid-2">
-                    <div class="form-group">
-                      <label for="pos-payment-method">Método de pago</label>
-                      <select id="pos-payment-method">
-                        <option value="cash">Efectivo</option>
-                        <option value="transfer">Transferencia</option>
-                        <option value="card">Tarjeta</option>
-                        <option value="credit">Crédito / Saldo pendiente</option>
-                        <option value="mixed">Mixto</option>
-                      </select>
-                    </div>
-                    <div id="pos-cash-box" class="form-group">
-                      <label for="pos-cash-received">Efectivo recibido (Vuelto: <span id="pos-cash-change">$0.00</span>)</label>
-                      <input id="pos-cash-received" type="number" step="0.01" min="0" placeholder="0.00" />
-                    </div>
-                    <div id="pos-credit-box" class="form-group hidden">
-                      <label for="pos-credit-advance">Abono inicial recibido</label>
-                      <input id="pos-credit-advance" type="number" step="0.01" min="0" value="0" />
-                    </div>
-                  </div>
-                  <div id="pos-mixed-box" class="grid-3 hidden">
-                    <div class="form-group"><label for="pay-mixed-cash">Efectivo</label><input id="pay-mixed-cash" type="number" step="0.01" min="0" value="0" /></div>
-                    <div class="form-group"><label for="pay-mixed-transfer">Transferencia</label><input id="pay-mixed-transfer" type="number" step="0.01" min="0" value="0" /></div>
-                    <div class="form-group"><label for="pay-mixed-card">Tarjeta</label><input id="pay-mixed-card" type="number" step="0.01" min="0" value="0" /></div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="pos-totals-card">
-                <div class="tot-row"><span>Subtotal bruto</span><strong id="pos-sub-gross">$0.00</strong></div>
-                <div class="tot-row"><span>Descuentos totales</span><strong id="pos-total-disc" class="text-danger">-$0.00</strong></div>
-                <div class="tot-row"><span>Subtotal neto</span><strong id="pos-sub-net">$0.00</strong></div>
-                <div class="tot-row"><span>IVA</span><strong id="pos-total-tax">$0.00</strong></div>
-                <div class="pos-total-banner">
-                  <span>TOTAL</span>
-                  <span id="pos-grand-total">$0.00</span>
-                </div>
-                <button id="btn-checkout-sale" class="pos-cobrar-btn" type="button">
-                  ✅ COBRAR <kbd class="key-hint">F9</kbd>
-                </button>
-              </div>
-            </div>
-
-            <!-- Tabla de detalle de venta -->
-            <div class="pos-table-wrap">
-              <table class="pos-detail-table">
-                <thead>
-                  <tr>
-                    <th style="width:110px;">Código / SKU</th>
-                    <th style="width:82px;">Cant.</th>
-                    <th>Producto</th>
-                    <th style="width:150px;">Promo</th>
-                    <th style="width:95px;">P. Base</th>
-                    <th style="width:105px;">P. Final $</th>
-                    <th style="width:95px;">Total</th>
-                    <th style="width:46px;"></th>
-                  </tr>
-                </thead>
-                <tbody id="cart-items-container"></tbody>
-              </table>
             </div>
 
             <!-- Catálogo visual plegable -->
