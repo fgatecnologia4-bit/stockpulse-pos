@@ -462,6 +462,213 @@
       #modal-backdrop { position: static; background: none; padding: 0; }
       #modal-card { box-shadow: none; max-height: none; width: 100%; max-width: 100%; padding: 0; }
     }
+
+    /* === DISEÑO TERMINAL DE VENTAS (ESTILO ESCRITORIO / AKASIA) === */
+    .pos-desk {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      background: #e2e8f0;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 0.65rem;
+    }
+    .pos-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.45rem;
+      background: #0f172a;
+      color: #fff;
+      padding: 0.5rem 0.7rem;
+      border-radius: 10px;
+    }
+    .pos-toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .pos-tb-btn {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      border-radius: 7px;
+      padding: 0.36rem 0.68rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.32rem;
+    }
+    .pos-tb-btn:hover { background: #334155; border-color: #64748b; }
+    .pos-tb-btn.danger { background: #7f1d1d; border-color: #991b1b; }
+    .pos-tb-btn.danger:hover { background: #991b1b; }
+
+    .pos-top-grid {
+      display: grid;
+      grid-template-columns: 128px 1fr 270px;
+      gap: 0.65rem;
+      align-items: stretch;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 0.65rem;
+    }
+    .pos-photo-box {
+      width: 128px;
+      height: 128px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .pos-photo-box img { width: 100%; height: 100%; object-fit: cover; }
+
+    .pos-search-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.45rem;
+      min-width: 0;
+    }
+    .pos-search-row {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+    .pos-search-big {
+      font-size: 0.96rem;
+      font-weight: 600;
+      border: 2px solid #2563eb;
+      padding: 0.5rem 0.7rem;
+      border-radius: 8px;
+    }
+    .pos-meta-strip {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.4rem;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 0.5rem 0.65rem;
+    }
+
+    .pos-spotlight-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      background: linear-gradient(90deg, #eff6ff 0%, #f8fafc 100%);
+      border: 1px solid #bfdbfe;
+      border-left: 4px solid #2563eb;
+      border-radius: 8px;
+      padding: 0.45rem 0.7rem;
+    }
+
+    .pos-table-wrap {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      overflow-x: auto;
+      min-height: 210px;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+    .pos-detail-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+    .pos-detail-table thead th {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: #1e293b;
+      color: #fff;
+      padding: 0.52rem 0.55rem;
+      text-align: left;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .pos-detail-table tbody td {
+      padding: 0.45rem 0.5rem;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: middle;
+    }
+    .pos-detail-table tbody tr:nth-child(even) { background: #f8fafc; }
+    .pos-detail-table tbody tr:hover { background: #eff6ff; }
+    .pos-detail-table input, .pos-detail-table select {
+      padding: 0.3rem 0.42rem;
+      font-size: 0.82rem;
+    }
+
+    .pos-catalog-drawer {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 0.65rem;
+    }
+
+    .pos-footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 0.65rem;
+      align-items: stretch;
+    }
+    .pos-pay-card, .pos-totals-card {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 0.7rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.45rem;
+    }
+    .pos-total-banner {
+      background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
+      color: #fff;
+      border-radius: 9px;
+      padding: 0.6rem 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+    .pos-cobrar-btn {
+      width: 100%;
+      padding: 0.78rem 1rem;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      background: #16a34a;
+      color: #fff;
+      border: none;
+      border-radius: 9px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+    }
+    .pos-cobrar-btn:hover:not(:disabled) { background: #15803d; }
+
+    @media (max-width: 960px) {
+      .pos-top-grid, .pos-footer-grid { grid-template-columns: 1fr; }
+      .pos-photo-box { width: 96px; height: 96px; }
+    }
+
   </style>
 </head>
 <body>
@@ -566,147 +773,177 @@
       <main id="main-content" class="main-content">
         <!-- 1. TERMINAL DE VENTAS (POS) -->
         <section id="view-pos" class="view active">
-          <div class="pos-layout">
-            <div class="card">
-              <div class="card-header row-between wrap-gap">
-                <div>
-                  <h2>Terminal de Ventas</h2>
-                  <p class="muted">Selecciona criterio de búsqueda, escanea o elige desde la lista.</p>
-                </div>
-                <div class="row-gap wrap-gap">
-                  <button id="btn-pos-hold-sale" class="btn btn-outline btn-sm" type="button">⏸ En espera <kbd class="key-hint">F4</kbd></button>
-                  <button id="btn-pos-resume-list" class="btn btn-outline btn-sm" type="button">📂 Retomar (<span id="held-sales-count">0</span>)</button>
-                </div>
+          <div class="pos-desk">
+            <!-- Barra superior tipo escritorio -->
+            <div class="pos-toolbar">
+              <div class="pos-toolbar-group">
+                <button type="button" id="btn-tb-quote" class="pos-tb-btn">📄 Cotización</button>
+                <button type="button" id="btn-pos-hold-sale" class="pos-tb-btn">⏸ Vent. Espera <kbd class="key-hint">F4</kbd></button>
+                <button type="button" id="btn-pos-resume-list" class="pos-tb-btn">📂 Retomar (<span id="held-sales-count">0</span>)</button>
+                <button type="button" id="btn-tb-sales" class="pos-tb-btn">🧾 Ventas</button>
+                <button type="button" id="btn-tb-cashbox" class="pos-tb-btn">💵 Cerrar turno</button>
               </div>
-
-              <div class="row-gap wrap-gap mb-sm">
-                <select id="pos-search-mode" class="select-sm" style="min-width:175px;">
-                  <option value="both">Buscar: Nombre y Código</option>
-                  <option value="name">Solo por Nombre</option>
-                  <option value="barcode">Solo por Código de barras</option>
-                </select>
-                <div style="flex:1;position:relative;min-width:220px;">
-                  <input
-                    id="pos-search-input"
-                    type="text"
-                    placeholder="[F2] Escribe el nombre o escanea el código de barras..."
-                    autocomplete="off"
-                  />
-                  <div id="pos-name-dropdown" class="search-dropdown hidden"></div>
-                </div>
-                <button id="btn-pos-scan-camera" class="btn btn-outline btn-sm" type="button">📷 Escanear</button>
-                <button id="btn-pos-clear-search" class="btn btn-ghost btn-sm" type="button">Limpiar <kbd class="key-hint">Esc</kbd></button>
+              <div class="pos-toolbar-group">
+                <small class="badge-ok">💾 Guardado automático</small>
+                <button type="button" id="btn-clear-cart" class="pos-tb-btn danger">🗑️ Vaciar</button>
               </div>
-
-              <div id="pos-scanner-box" class="hidden mb-sm" style="background:#0f172a;padding:8px;border-radius:8px;color:#fff;"></div>
-
-              <div id="pos-product-spotlight" class="product-spotlight mb-md">
-                <img
-                  id="spotlight-img"
-                  src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='124' height='124'><rect width='124' height='124' fill='%23e2e8f0'/><text x='50%' y='52%' dominant-baseline='middle' text-anchor='middle' fill='%2364748b' font-size='12'>Producto</text></svg>"
-                  alt="Vista del producto"
-                  class="spotlight-photo"
-                />
-                <div class="spotlight-details">
-                  <div class="row-between wrap-gap">
-                    <div>
-                      <span class="sub-meta" style="text-transform:uppercase;letter-spacing:0.04em;font-weight:700;color:var(--primary);">Producto cargado</span>
-                      <h3 id="spotlight-name" style="margin:0;font-size:1.08rem;">Sin producto seleccionado</h3>
-                    </div>
-                    <span id="spotlight-stock-badge" class="badge">Stock: -</span>
-                  </div>
-                  <div id="spotlight-tags" class="spotlight-tags"></div>
-                  <div id="spotlight-meta" class="muted">Escanea un código o busca un producto para ver su fotografía y ficha.</div>
-                  <div class="spotlight-actions">
-                    <strong id="spotlight-price" style="font-size:1.25rem;color:var(--text);">$0.00</strong>
-                    <div id="spotlight-add-controls" class="row-gap hidden">
-                      <div class="qty-stepper">
-                        <button type="button" id="btn-spotlight-minus" aria-label="Restar cantidad">−</button>
-                        <input type="number" id="spotlight-qty" min="1" step="1" value="1" />
-                        <button type="button" id="btn-spotlight-plus" aria-label="Sumar cantidad">+</button>
-                      </div>
-                      <button type="button" id="btn-spotlight-add" class="btn btn-primary btn-sm">+ Agregar al detalle</button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div id="pos-product-grid" class="pos-grid"></div>
             </div>
 
-            <div class="card">
-              <div class="card-header row-between wrap-gap">
-                <div>
-                  <h2>Detalle de Venta</h2>
-                  <small class="badge-ok">💾 Guardado automático activo</small>
-                </div>
-                <button id="btn-clear-cart" class="btn btn-danger btn-sm" type="button">Vaciar</button>
+            <!-- Cabecera: Foto + Cliente/Buscador + Tipo doc/Modo -->
+            <div class="pos-top-grid">
+              <div class="pos-photo-box">
+                <img
+                  id="spotlight-img"
+                  src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='128' height='128'><rect width='128' height='128' fill='%23e2e8f0'/><text x='50%' y='52%' dominant-baseline='middle' text-anchor='middle' fill='%2364748b' font-size='12'>Producto</text></svg>"
+                  alt="Vista del producto"
+                />
               </div>
 
-              <div class="grid-2">
-                <div class="form-group">
-                  <div class="row-between">
-                    <label for="pos-customer-select">Cliente</label>
-                    <button id="btn-pos-quick-customer" class="link-btn" type="button">+ Nuevo</button>
+              <div class="pos-search-panel">
+                <div class="pos-search-row">
+                  <div style="flex:1;min-width:200px;">
+                    <div class="row-between">
+                      <label for="pos-customer-select" style="font-size:0.75rem;font-weight:700;color:#334155;">Cliente</label>
+                      <button id="btn-pos-quick-customer" class="link-btn" type="button">+ Nuevo</button>
+                    </div>
+                    <select id="pos-customer-select"></select>
                   </div>
-                  <select id="pos-customer-select"></select>
                 </div>
+
+                <div class="pos-search-row">
+                  <div style="flex:1;position:relative;min-width:220px;">
+                    <input
+                      id="pos-search-input"
+                      class="pos-search-big"
+                      type="text"
+                      placeholder="[F2] Escanea código o escribe nombre del producto..."
+                      autocomplete="off"
+                    />
+                    <div id="pos-name-dropdown" class="search-dropdown hidden"></div>
+                  </div>
+                  <button id="btn-pos-scan-camera" class="btn btn-outline btn-sm" type="button">📷 Escanear</button>
+                  <button id="btn-pos-clear-search" class="btn btn-ghost btn-sm" type="button">Limpiar <kbd class="key-hint">Esc</kbd></button>
+                </div>
+
+                <div id="pos-scanner-box" class="hidden" style="background:#0f172a;padding:8px;border-radius:8px;color:#fff;"></div>
+              </div>
+
+              <div class="pos-meta-strip">
                 <div class="form-group">
-                  <label for="pos-doc-type">Tipo de documento</label>
+                  <label for="pos-doc-type" style="font-size:0.75rem;">Tipo de documento</label>
                   <select id="pos-doc-type">
                     <option value="sale">Venta directa (Descuenta stock)</option>
-                    <option value="quote">Proforma / Cotización (No descuenta stock)</option>
+                    <option value="quote">Proforma / Cotización</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="pos-search-mode" style="font-size:0.75rem;">Modo de búsqueda</label>
+                  <select id="pos-search-mode">
+                    <option value="both">Nombre y Código</option>
+                    <option value="name">Solo por Nombre</option>
+                    <option value="barcode">Solo por Código</option>
                   </select>
                 </div>
               </div>
+            </div>
 
-              <div class="form-group mt-sm">
-                <label for="pos-sale-note">Nota interna / Serie / Entrega (opcional)</label>
-                <input id="pos-sale-note" type="text" placeholder="Observación de entrega, serie o garantía..." />
+            <!-- Franja de producto cargado -->
+            <div id="pos-product-spotlight" class="pos-spotlight-bar">
+              <div style="min-width:0;flex:1;">
+                <div class="row-gap wrap-gap">
+                  <strong id="spotlight-name" style="font-size:0.98rem;">Sin producto seleccionado</strong>
+                  <span id="spotlight-stock-badge" class="badge">Stock: -</span>
+                  <div id="spotlight-tags" class="spotlight-tags"></div>
+                </div>
+                <div id="spotlight-meta" class="muted" style="font-size:0.78rem;">Escanea un código o busca un producto para ver su ficha y foto.</div>
+              </div>
+              <div class="row-gap wrap-gap">
+                <strong id="spotlight-price" style="font-size:1.18rem;color:#0f172a;">$0.00</strong>
+                <div id="spotlight-add-controls" class="row-gap hidden">
+                  <div class="qty-stepper">
+                    <button type="button" id="btn-spotlight-minus" aria-label="Restar cantidad">−</button>
+                    <input type="number" id="spotlight-qty" min="1" step="1" value="1" />
+                    <button type="button" id="btn-spotlight-plus" aria-label="Sumar cantidad">+</button>
+                  </div>
+                  <button type="button" id="btn-spotlight-add" class="btn btn-primary btn-sm">+ Agregar</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tabla de detalle de venta -->
+            <div class="pos-table-wrap">
+              <table class="pos-detail-table">
+                <thead>
+                  <tr>
+                    <th style="width:110px;">Código / SKU</th>
+                    <th style="width:82px;">Cant.</th>
+                    <th>Producto</th>
+                    <th style="width:150px;">Promo</th>
+                    <th style="width:95px;">P. Base</th>
+                    <th style="width:105px;">P. Final $</th>
+                    <th style="width:95px;">Total</th>
+                    <th style="width:46px;"></th>
+                  </tr>
+                </thead>
+                <tbody id="cart-items-container"></tbody>
+              </table>
+            </div>
+
+            <!-- Catálogo visual plegable -->
+            <div class="row-between wrap-gap" style="padding:0 0.15rem;">
+              <input id="pos-sale-note" type="text" style="max-width:460px;background:#fff;" placeholder="Nota interna / Serie / Entrega (opcional)..." />
+              <button type="button" id="btn-toggle-pos-catalog" class="btn btn-outline btn-sm">🗂️ Ocultar / Mostrar catálogo visual</button>
+            </div>
+
+            <div id="pos-catalog-drawer" class="pos-catalog-drawer">
+              <div id="pos-product-grid" class="pos-grid" style="max-height:220px;"></div>
+            </div>
+
+            <!-- Pie de cobro y totales -->
+            <div class="pos-footer-grid">
+              <div class="pos-pay-card">
+                <div id="pos-payment-section" class="stack-md">
+                  <div class="grid-2">
+                    <div class="form-group">
+                      <label for="pos-payment-method">Método de pago</label>
+                      <select id="pos-payment-method">
+                        <option value="cash">Efectivo</option>
+                        <option value="transfer">Transferencia</option>
+                        <option value="card">Tarjeta</option>
+                        <option value="credit">Crédito / Saldo pendiente</option>
+                        <option value="mixed">Mixto</option>
+                      </select>
+                    </div>
+                    <div id="pos-cash-box" class="form-group">
+                      <label for="pos-cash-received">Efectivo recibido (Vuelto: <span id="pos-cash-change">$0.00</span>)</label>
+                      <input id="pos-cash-received" type="number" step="0.01" min="0" placeholder="0.00" />
+                    </div>
+                    <div id="pos-credit-box" class="form-group hidden">
+                      <label for="pos-credit-advance">Abono inicial recibido</label>
+                      <input id="pos-credit-advance" type="number" step="0.01" min="0" value="0" />
+                    </div>
+                  </div>
+                  <div id="pos-mixed-box" class="grid-3 hidden">
+                    <div class="form-group"><label for="pay-mixed-cash">Efectivo</label><input id="pay-mixed-cash" type="number" step="0.01" min="0" value="0" /></div>
+                    <div class="form-group"><label for="pay-mixed-transfer">Transferencia</label><input id="pay-mixed-transfer" type="number" step="0.01" min="0" value="0" /></div>
+                    <div class="form-group"><label for="pay-mixed-card">Tarjeta</label><input id="pay-mixed-card" type="number" step="0.01" min="0" value="0" /></div>
+                  </div>
+                </div>
               </div>
 
-              <div id="cart-items-container" class="cart-items"></div>
-
-              <div class="totals-box">
+              <div class="pos-totals-card">
                 <div class="tot-row"><span>Subtotal bruto</span><strong id="pos-sub-gross">$0.00</strong></div>
                 <div class="tot-row"><span>Descuentos totales</span><strong id="pos-total-disc" class="text-danger">-$0.00</strong></div>
                 <div class="tot-row"><span>Subtotal neto</span><strong id="pos-sub-net">$0.00</strong></div>
                 <div class="tot-row"><span>IVA</span><strong id="pos-total-tax">$0.00</strong></div>
-                <div class="tot-row grand-total"><span>TOTAL</span><strong id="pos-grand-total">$0.00</strong></div>
-              </div>
-
-              <div id="pos-payment-section" class="stack-md">
-                <div class="grid-2">
-                  <div class="form-group">
-                    <label for="pos-payment-method">Método de pago</label>
-                    <select id="pos-payment-method">
-                      <option value="cash">Efectivo</option>
-                      <option value="transfer">Transferencia</option>
-                      <option value="card">Tarjeta</option>
-                      <option value="credit">Crédito / Saldo pendiente</option>
-                      <option value="mixed">Mixto</option>
-                    </select>
-                  </div>
-                  <div id="pos-cash-box" class="form-group">
-                    <label for="pos-cash-received">Efectivo recibido (Vuelto: <span id="pos-cash-change">$0.00</span>)</label>
-                    <input id="pos-cash-received" type="number" step="0.01" min="0" placeholder="0.00" />
-                  </div>
-                  <div id="pos-credit-box" class="form-group hidden">
-                    <label for="pos-credit-advance">Abono inicial recibido</label>
-                    <input id="pos-credit-advance" type="number" step="0.01" min="0" value="0" />
-                  </div>
+                <div class="pos-total-banner">
+                  <span>TOTAL</span>
+                  <span id="pos-grand-total">$0.00</span>
                 </div>
-
-                <div id="pos-mixed-box" class="grid-3 hidden">
-                  <div class="form-group"><label for="pay-mixed-cash">Efectivo</label><input id="pay-mixed-cash" type="number" step="0.01" min="0" value="0" /></div>
-                  <div class="form-group"><label for="pay-mixed-transfer">Transferencia</label><input id="pay-mixed-transfer" type="number" step="0.01" min="0" value="0" /></div>
-                  <div class="form-group"><label for="pay-mixed-card">Tarjeta</label><input id="pay-mixed-card" type="number" step="0.01" min="0" value="0" /></div>
-                </div>
+                <button id="btn-checkout-sale" class="pos-cobrar-btn" type="button">
+                  ✅ COBRAR <kbd class="key-hint">F9</kbd>
+                </button>
               </div>
-
-              <button id="btn-checkout-sale" class="btn btn-success btn-lg btn-full mt-sm" type="button">
-                ✅ Confirmar y Cobrar <kbd class="key-hint">F9</kbd>
-              </button>
             </div>
           </div>
         </section>
@@ -2372,31 +2609,29 @@
           const rawItem = AppState.cart[idx];
           const presets = prod?.presetDiscounts || [];
           return `
-            <div class="cart-line" data-idx="${idx}">
-              <div class="row-between">
-                <div>
-                  <strong>${line.name}</strong>
-                  <div class="muted">${line.lineDiscountTotal > 0 ? `<span style="text-decoration:line-through;color:#94a3b8;">${formatMoney(line.unitSalePrice)}</span> → <strong style="color:#b45309;">${formatMoney(line.lineNetBeforeTax / line.qty)}</strong>` : formatMoney(line.unitSalePrice)} c/u • IVA ${line.taxRate}%</div>
-                </div>
-                <div class="row-gap">
-                  <strong>${formatMoney(line.lineTotal)}</strong>
-                  <button type="button" class="btn btn-ghost btn-sm l-del" title="Quitar">✕</button>
-                </div>
-              </div>
-              <div class="cart-line-controls">
-                <input type="number" class="l-qty" min="1" step="1" value="${line.qty}" title="Cantidad" />
+            <tr class="cart-line" data-idx="${idx}">
+              <td><small>${line.barcode || line.sku || '-'}</small></td>
+              <td><input type="number" class="l-qty" min="1" step="1" value="${line.qty}" title="Cantidad" /></td>
+              <td>
+                <strong>${line.name}</strong>
+                <div class="muted">${line.lineDiscountTotal > 0 ? `<span style="text-decoration:line-through;color:#94a3b8;">${formatMoney(line.unitSalePrice)}</span> → <strong style="color:#b45309;">${formatMoney(line.lineNetBeforeTax / line.qty)}</strong>` : formatMoney(line.unitSalePrice)} c/u • IVA ${line.taxRate}%</div>
+              </td>
+              <td>
                 <select class="l-preset" title="Descuento preconfigurado">
-                  <option value="">Sin desc. promo</option>
-                  ${presets.map((r) => `<option value="${r.id}" ${rawItem.presetDiscountId === r.id ? 'selected' : ''}>${r.label} (${r.type === 'final_price' ? 'P. Final ' + formatMoney(r.value) : (r.type === 'percent' ? r.value + '%' : '-' + formatMoney(r.value))})</option>`).join('')}
+                  <option value="">Sin promo</option>
+                  ${presets.map((r) => `<option value="${r.id}" ${rawItem.presetDiscountId === r.id ? 'selected' : ''}>${r.label} (${formatMoney(r.value)})</option>`).join('')}
                 </select>
-                <select class="l-mt" title="Tipo desc. manual">
-                  <option value="final_price" selected>P. Final $</option>
-                </select>
-                <input type="number" class="l-mv" min="0" step="0.01" value="${rawItem.manualDiscountValue || 0}" title="Precio final o descuento" />
-              </div>
-            </div>
+              </td>
+              <td>${formatMoney(line.unitSalePrice)}</td>
+              <td>
+                <select class="l-mt hidden"><option value="final_price" selected>P. Final $</option></select>
+                <input type="number" class="l-mv" min="0" step="0.01" value="${rawItem.manualDiscountValue || 0}" title="Precio final unitario ($)" />
+              </td>
+              <td class="row-gap"><strong>${formatMoney(line.lineTotal)}</strong></td>
+              <td><button type="button" class="btn btn-ghost btn-sm l-del" title="Quitar">✕</button></td>
+            </tr>
           `;
-        }).join('') || `<p class="muted">El detalle de venta está vacío. Escanea o selecciona productos.</p>`;
+        }).join('') || `<tr><td colspan="8" class="muted" style="text-align:center;padding:1.5rem;">El detalle de venta está vacío. Escanea o selecciona productos.</td></tr>`;
 
         cartBox.querySelectorAll('.cart-line').forEach((el) => {
           const idx = Number(el.dataset.idx);
