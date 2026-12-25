@@ -15,7 +15,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
   <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
-  
+
   <style>
     :root {
       --bg: #f1f5f9;
@@ -164,7 +164,7 @@
     }
     .row-between { justify-content: space-between; width: 100%; }
     .wrap-gap { flex-wrap: wrap; gap: 0.5rem; }
-    .brand-inline { display: flex; align-items: center; gap: 0.5rem; }
+    .brand-inline { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
     .sub-meta { font-size: 0.78rem; color: var(--muted); }
 
     .pill { font-size: 0.72rem; padding: 0.16rem 0.55rem; border-radius: 999px; font-weight: 600; display: inline-block; }
@@ -255,6 +255,7 @@
       align-items: center;
       justify-content: center;
       gap: 0.38rem;
+      text-decoration: none;
     }
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .btn-primary { background: var(--primary); color: #fff; }
@@ -287,8 +288,6 @@
     .kpi-clickable { cursor: pointer; }
     .kpi-clickable:hover { border-color: var(--primary); }
 
-    /* POS / TERMINAL DE VENTAS */
-    .pos-layout { display: grid; grid-template-columns: 1.15fr 1fr; gap: 1rem; align-items: start; }
     .search-dropdown {
       position: absolute;
       top: calc(100% + 4px);
@@ -314,29 +313,7 @@
     .dropdown-item:last-child { border-bottom: none; }
     .dropdown-item:hover { background: #eff6ff; }
 
-    .product-spotlight {
-      display: grid;
-      grid-template-columns: 124px 1fr;
-      gap: 1rem;
-      align-items: center;
-      background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
-      border: 1px solid #bfdbfe;
-      border-left: 4px solid var(--primary);
-      border-radius: 12px;
-      padding: 0.9rem 1rem;
-    }
-    .spotlight-photo {
-      width: 124px;
-      height: 124px;
-      border-radius: 10px;
-      object-fit: cover;
-      border: 1px solid #cbd5e1;
-      background: #e2e8f0;
-      flex-shrink: 0;
-    }
-    .spotlight-details { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.35rem; }
     .spotlight-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
-    .spotlight-actions { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; flex-wrap: wrap; margin-top: 0.25rem; }
     .qty-stepper { display: inline-flex; align-items: center; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; overflow: hidden; }
     .qty-stepper button { border: none; background: var(--surface-2); padding: 0.32rem 0.6rem; font-weight: 700; cursor: pointer; }
     .qty-stepper input { width: 48px; border: none; text-align: center; padding: 0.32rem 0.2rem; font-weight: 700; }
@@ -364,26 +341,6 @@
     .prod-tile:disabled { opacity: 0.5; cursor: not-allowed; }
     .prod-tile img { width: 100%; height: 84px; object-fit: cover; border-radius: 7px; background: #e2e8f0; }
 
-    .cart-items {
-      display: flex;
-      flex-direction: column;
-      gap: 0.55rem;
-      max-height: 360px;
-      overflow-y: auto;
-      margin: 0.75rem 0;
-    }
-    .cart-line {
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      border-radius: 10px;
-      padding: 0.6rem 0.75rem;
-    }
-    .cart-line-controls {
-      display: grid;
-      grid-template-columns: 78px 1fr 82px 84px;
-      gap: 0.4rem;
-      margin-top: 0.45rem;
-    }
     .totals-box {
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
@@ -434,15 +391,13 @@
     .receipt-a4 { max-width: 100%; font-size: 0.9rem; }
 
     .toast-container { position: fixed; bottom: 1rem; right: 1rem; z-index: 80; display: flex; flex-direction: column; gap: 0.45rem; }
-    .toast { background: #0f172a; color: #fff; padding: 0.62rem 0.9rem; border-radius: 10px; font-size: 0.85rem; box-shadow: var(--shadow); }
+    .toast { background: #0f172a; color: #fff; padding: 0.62rem 0.9rem; border-radius: 10px; font-size: 0.85rem; box-shadow: var(--shadow); transition: opacity 0.25s ease; }
     .toast.success { background: #15803d; }
     .toast.error { background: #b91c1c; }
 
     .mobile-only { display: none; }
     @media (max-width: 960px) {
-      .pos-layout { grid-template-columns: 1fr; }
       .grid-2, .grid-3 { grid-template-columns: 1fr; }
-      .cart-line-controls { grid-template-columns: 1fr 1fr; }
       .mobile-only { display: inline-flex; }
       .sidebar {
         position: fixed;
@@ -463,7 +418,7 @@
       #modal-card { box-shadow: none; max-height: none; width: 100%; max-width: 100%; padding: 0; }
     }
 
-    /* === DISEÑO TERMINAL DE VENTAS (ESTILO ESCRITORIO / AKASIA) === */
+    /* === DISEÑO TERMINAL DE VENTAS (ESTILO ESCRITORIO) === */
     .pos-desk {
       display: flex;
       flex-direction: column;
@@ -619,7 +574,6 @@
       padding: 0.65rem;
     }
 
-    
     .pos-main-grid {
       display: grid;
       grid-template-columns: 1.45fr 1fr;
@@ -634,9 +588,6 @@
     .pos-main-grid .pos-table-wrap {
       min-height: 295px;
       max-height: 410px;
-    }
-    @media (max-width: 960px) {
-      .pos-main-grid { grid-template-columns: 1fr; }
     }
 
     .pos-footer-grid {
@@ -685,30 +636,11 @@
     .pos-cobrar-btn:hover:not(:disabled) { background: #15803d; }
 
     @media (max-width: 960px) {
-      .pos-top-grid, 
-    .pos-main-grid {
-      display: grid;
-      grid-template-columns: 1.45fr 1fr;
-      gap: 0.65rem;
-      align-items: start;
-    }
-    .pos-side-panel {
-      display: flex;
-      flex-direction: column;
-      gap: 0.65rem;
-    }
-    .pos-main-grid .pos-table-wrap {
-      min-height: 295px;
-      max-height: 410px;
-    }
-    @media (max-width: 960px) {
       .pos-main-grid { grid-template-columns: 1fr; }
-    }
-
-    .pos-footer-grid { grid-template-columns: 1fr; }
+      .pos-top-grid { grid-template-columns: 1fr; }
+      .pos-footer-grid { grid-template-columns: 1fr; }
       .pos-photo-box { width: 96px; height: 96px; }
     }
-
   </style>
 </head>
 <body>
@@ -814,7 +746,6 @@
         <!-- 1. TERMINAL DE VENTAS (POS) -->
         <section id="view-pos" class="view active">
           <div class="pos-desk">
-            <!-- Barra superior tipo escritorio -->
             <div class="pos-toolbar">
               <div class="pos-toolbar-group">
                 <button type="button" id="btn-tb-quote" class="pos-tb-btn">📄 Cotización</button>
@@ -829,7 +760,6 @@
               </div>
             </div>
 
-            <!-- Cabecera: Foto + Cliente/Buscador + Tipo doc/Modo -->
             <div class="pos-top-grid">
               <div class="pos-photo-box">
                 <img
@@ -887,9 +817,7 @@
               </div>
             </div>
 
-            <!-- Área principal: Izquierda (Tabla de productos seleccionados) | Derecha (Totales, Cobro y Método de pago) -->
             <div class="pos-main-grid">
-              <!-- Tabla de detalle de venta (productos seleccionados) -->
               <div class="pos-table-wrap">
                 <table class="pos-detail-table">
                   <thead>
@@ -908,7 +836,6 @@
                 </table>
               </div>
 
-              <!-- Panel derecho: Totales, Cobro y Método de pago -->
               <div class="pos-side-panel">
                 <div class="pos-totals-card">
                   <div class="tot-row"><span>Subtotal bruto</span><strong id="pos-sub-gross">$0.00</strong></div>
@@ -920,7 +847,7 @@
                     <span id="pos-grand-total">$0.00</span>
                   </div>
                   <button id="btn-checkout-sale" class="pos-cobrar-btn" type="button">
-                    ✅ COBRAR <kbd class="key-hint">F9</kbd>
+                    ✅ Confirmar y Cobrar <kbd class="key-hint">F9</kbd>
                   </button>
                 </div>
 
@@ -956,7 +883,6 @@
               </div>
             </div>
 
-            <!-- Franja de producto cargado -->
             <div id="pos-product-spotlight" class="pos-spotlight-bar">
               <div style="min-width:0;flex:1;">
                 <div class="row-gap wrap-gap">
@@ -979,7 +905,6 @@
               </div>
             </div>
 
-            <!-- Catálogo visual plegable -->
             <div class="row-between wrap-gap" style="padding:0 0.15rem;">
               <input id="pos-sale-note" type="text" style="max-width:460px;background:#fff;" placeholder="Nota interna / Serie / Entrega (opcional)..." />
               <button type="button" id="btn-toggle-pos-catalog" class="btn btn-outline btn-sm">🗂️ Ocultar / Mostrar catálogo visual</button>
@@ -1423,6 +1348,20 @@
       }
     };
 
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function escapeCsv(val) {
+      const s = String(val ?? '');
+      return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+    }
+
     function resolveUserPermissions(staffUser) {
       if (staffUser?.role === 'admin') return { ...DEFAULT_ROLE_PERMS.admin };
       const base = DEFAULT_ROLE_PERMS[staffUser?.role] || DEFAULT_ROLE_PERMS.cashier;
@@ -1610,7 +1549,7 @@
     };
 
     // =========================================================================
-    // 4. SERVICIO FIRESTORE (SINCRONIZACIÓN EN TIEMPO REAL)
+    // 4. ESCÁNER Y SERVICIO FIRESTORE
     // =========================================================================
     const BarcodeScanner = (() => {
       let qrInstance = null;
@@ -1674,7 +1613,7 @@
 
       return { start, stop };
     })();
-    
+
     const DBService = {
       orgRef(orgId) { return db.collection('orgs').doc(orgId); },
 
@@ -2032,6 +1971,17 @@
         });
       }
 
+      function updateSyncPill() {
+        const pill = document.getElementById('header-sync-pill');
+        if (!pill) return;
+        const online = navigator.onLine;
+        pill.textContent = online ? 'Sincronizado' : 'Sin conexión';
+        pill.className = `pill ${online ? 'pill-ok' : 'pill-danger'}`;
+      }
+      window.addEventListener('online', updateSyncPill);
+      window.addEventListener('offline', updateSyncPill);
+      updateSyncPill();
+
       window.addEventListener('beforeinstallprompt', (e) => {
         e.preventDefault();
         deferredInstallPrompt = e;
@@ -2077,8 +2027,7 @@
         }
       });
       document.getElementById('btn-mobile-menu').addEventListener('click', () => document.getElementById('sidebar').classList.toggle('open'));
-      
-      // NAVEGACIÓN ENTRE VISTAS
+
       function switchView(viewName) {
         AppState.currentView = viewName;
         document.querySelectorAll('.nav-item').forEach((btn) => btn.classList.toggle('active', btn.dataset.view === viewName));
@@ -2092,7 +2041,19 @@
         btn.addEventListener('click', () => switchView(btn.dataset.view));
       });
 
-      // ATAJOS DE TECLADO GLOBALES Y VISIBLES
+      // Botones rápidos de la barra POS
+      document.getElementById('btn-tb-quote').addEventListener('click', () => {
+        const docSel = document.getElementById('pos-doc-type');
+        docSel.value = docSel.value === 'quote' ? 'sale' : 'quote';
+        docSel.dispatchEvent(new Event('change'));
+      });
+      document.getElementById('btn-tb-sales').addEventListener('click', () => switchView('sales'));
+      document.getElementById('btn-tb-cashbox').addEventListener('click', () => switchView('cashbox'));
+      document.getElementById('btn-toggle-pos-catalog').addEventListener('click', () => {
+        document.getElementById('pos-catalog-drawer')?.classList.toggle('hidden');
+      });
+
+      // ATAJOS DE TECLADO
       document.addEventListener('keydown', (e) => {
         if (!AppState.staffSession) return;
         const modalOpen = !document.getElementById('modal-backdrop').classList.contains('hidden');
@@ -2112,18 +2073,8 @@
           return;
         }
 
-        if (e.key === 'F1') {
-          e.preventDefault();
-          openShortcutsModal();
-          return;
-        }
-
-        if (e.altKey && e.key.toLowerCase() === 'l') {
-          e.preventDefault();
-          document.getElementById('btn-lock-session').click();
-          return;
-        }
-
+        if (e.key === 'F1') { e.preventDefault(); openShortcutsModal(); return; }
+        if (e.altKey && e.key.toLowerCase() === 'l') { e.preventDefault(); document.getElementById('btn-lock-session').click(); return; }
         if (e.altKey && ['1', '2', '3', '4', '5', '6', '7'].includes(e.key)) {
           e.preventDefault();
           const map = { '1': 'pos', '2': 'inventory', '3': 'cashbox', '4': 'sales', '5': 'customers', '6': 'reports', '7': 'settings' };
@@ -2132,32 +2083,11 @@
           if (navBtn && !navBtn.classList.contains('hidden')) switchView(target);
           return;
         }
-
-        if (e.altKey && e.key.toLowerCase() === 'n' && hasPerm('canManageProducts')) {
-          e.preventDefault();
-          openProductModal(null);
-          return;
-        }
-
+        if (e.altKey && e.key.toLowerCase() === 'n' && hasPerm('canManageProducts')) { e.preventDefault(); openProductModal(null); return; }
         if (modalOpen) return;
-
-        if (e.key === 'F2') {
-          e.preventDefault();
-          if (AppState.currentView !== 'pos') switchView('pos');
-          else focusPosSearchInput({ force: true });
-          return;
-        }
-
-        if (e.key === 'F4' && AppState.currentView === 'pos') {
-          e.preventDefault();
-          document.getElementById('btn-pos-hold-sale')?.click();
-          return;
-        }
-
-        if (e.key === 'F9' && AppState.currentView === 'pos') {
-          e.preventDefault();
-          document.getElementById('btn-checkout-sale')?.click();
-        }
+        if (e.key === 'F2') { e.preventDefault(); if (AppState.currentView !== 'pos') switchView('pos'); else focusPosSearchInput({ force: true }); return; }
+        if (e.key === 'F4' && AppState.currentView === 'pos') { e.preventDefault(); document.getElementById('btn-pos-hold-sale')?.click(); return; }
+        if (e.key === 'F9' && AppState.currentView === 'pos') { e.preventDefault(); document.getElementById('btn-checkout-sale')?.click(); }
       });
 
       function openShortcutsModal() {
@@ -2207,7 +2137,6 @@
         const orgId = await DBService.ensureOrganizationAndDefaultAdmin(user);
         AppState.orgId = orgId;
 
-        // Precarga síncrona de tiendas antes de abrir la pantalla
         try {
           const stSnap = await DBService.orgRef(orgId).collection('stores').get();
           AppState.stores = stSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
@@ -2250,7 +2179,7 @@
         document.getElementById('org-title-lock').textContent = AppState.orgData.name || 'Organización';
         const chips = document.getElementById('quick-user-chips');
         chips.innerHTML = AppState.staffUsers.filter((u) => u.active !== false).map((u) =>
-          `<button type="button" class="chip-btn" data-user="${u.username}">${u.fullName} (@${u.username} • ${roleLabel(u.role)})</button>`
+          `<button type="button" class="chip-btn" data-user="${escapeHtml(u.username)}">${escapeHtml(u.fullName)} (@${escapeHtml(u.username)} • ${escapeHtml(roleLabel(u.role))})</button>`
         ).join('');
         chips.querySelectorAll('.chip-btn').forEach((b) => b.addEventListener('click', () => {
           document.getElementById('login-username').value = b.dataset.user;
@@ -2305,6 +2234,7 @@
         const isAdmin = sess.role === 'admin';
         const storeId = getActiveStoreId();
 
+        updateSyncPill();
         document.getElementById('header-org-name').textContent = AppState.orgData.name || 'Organización';
         document.getElementById('header-staff-info').textContent = `${sess.fullName} (${roleLabel(sess.role)})`;
         document.getElementById('header-store-info').textContent = getStoreName(storeId);
@@ -2330,7 +2260,7 @@
         }
 
         stSel.innerHTML = avail.length
-          ? avail.map((s) => `<option value="${s.id}" ${s.id === sess.activeStoreId ? 'selected' : ''}>${s.name || s.code || 'Tienda'}</option>`).join('')
+          ? avail.map((s) => `<option value="${escapeHtml(s.id)}" ${s.id === sess.activeStoreId ? 'selected' : ''}>${escapeHtml(s.name || s.code || 'Tienda')}</option>`).join('')
           : `<option value="">Cargando tienda...</option>`;
         stSel.disabled = avail.length === 0;
 
@@ -2385,8 +2315,7 @@
             const rule = prod.presetDiscounts.find((r) => r.id === item.presetDiscountId);
             if (rule) {
               if (rule.type === 'final_price') {
-                const targetGross = Number(rule.value) * qty;
-                presetDiscAmt = Math.max(0, gross - targetGross);
+                presetDiscAmt = Math.max(0, gross - Number(rule.value) * qty);
               } else if (rule.type === 'percent') {
                 presetDiscAmt = gross * (Number(rule.value) / 100);
               } else {
@@ -2401,8 +2330,7 @@
           if (mVal > 0) {
             const baseAfterPreset = Math.max(0, gross - presetDiscAmt);
             if (item.manualDiscountType === 'final_price') {
-              const targetGross = mVal * qty;
-              manualDiscAmt = Math.max(0, baseAfterPreset - targetGross);
+              manualDiscAmt = Math.max(0, baseAfterPreset - mVal * qty);
               manualObj = { type: 'final_price', value: mVal, amount: Number(manualDiscAmt.toFixed(2)) };
             } else if (item.manualDiscountType === 'percent') {
               manualDiscAmt = baseAfterPreset * (mVal / 100);
@@ -2535,18 +2463,16 @@
         stockEl.textContent = hasStock ? `Stock: ${st} ${prod.unit || 'und'}` : 'Sin control de stock';
         stockEl.className = hasStock ? (st <= 0 ? 'pill pill-danger' : 'pill pill-ok') : 'badge-neutral';
         tagsEl.innerHTML = `
-          <span class="badge-neutral">${prod.category || 'General'}</span>
-          <span class="badge-neutral">SKU: ${prod.sku || '-'}</span>
-          <span class="badge-neutral">Cód: ${prod.barcode || 'N/A'}</span>
+          <span class="badge-neutral">${escapeHtml(prod.category || 'General')}</span>
+          <span class="badge-neutral">SKU: ${escapeHtml(prod.sku || '-')}</span>
+          <span class="badge-neutral">Cód: ${escapeHtml(prod.barcode || 'N/A')}</span>
         `;
         metaEl.textContent = `IVA: ${prod.taxRate ?? 0}% • Unidad: ${prod.unit || 'und'}`;
         priceEl.textContent = formatMoney(prod.salePrice);
         addControls.classList.remove('hidden');
         if (Number(qtyInput.value) < 1) qtyInput.value = 1;
 
-        btnMinus.onclick = () => {
-          qtyInput.value = Math.max(1, (parseInt(qtyInput.value, 10) || 1) - 1);
-        };
+        btnMinus.onclick = () => { qtyInput.value = Math.max(1, (parseInt(qtyInput.value, 10) || 1) - 1); };
         btnPlus.onclick = () => {
           const next = (parseInt(qtyInput.value, 10) || 1) + 1;
           qtyInput.value = hasStock && st !== null ? Math.min(Math.max(1, st), next) : next;
@@ -2578,7 +2504,7 @@
         const custSel = document.getElementById('pos-customer-select');
         const prevCust = custSel.value;
         custSel.innerHTML = `<option value="">Consumidor Final (9999999999)</option>` +
-          AppState.customers.map((c) => `<option value="${c.id}">${c.name} (${c.taxId || 'S/N'})</option>`).join('');
+          AppState.customers.map((c) => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)} (${escapeHtml(c.taxId || 'S/N')})</option>`).join('');
         if (prevCust) custSel.value = prevCust;
 
         document.getElementById('held-sales-count').textContent = CartStore.getHeldList().length;
@@ -2590,12 +2516,12 @@
             const hasStock = tracksStock(p);
             const st = hasStock ? getStockForStore(storeId, p) : null;
             return `
-              <div class="dropdown-item" data-id="${p.id}">
+              <div class="dropdown-item" data-id="${escapeHtml(p.id)}">
                 <div class="row-gap">
-                  <img src="${p.photoBase64 || "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='36' height='36'><rect width='36' height='36' fill='%23e2e8f0'/></svg>"}" class="prod-thumb" alt="${p.name}" />
+                  <img src="${p.photoBase64 || "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='36' height='36'><rect width='36' height='36' fill='%23e2e8f0'/></svg>"}" class="prod-thumb" alt="${escapeHtml(p.name)}" />
                   <div>
-                    <strong>${p.name}</strong>
-                    <div class="muted">${p.sku || ''} • ${hasStock ? `Stock: ${st}` : 'Sin stock'}</div>
+                    <strong>${escapeHtml(p.name)}</strong>
+                    <div class="muted">${escapeHtml(p.sku || '')} • ${hasStock ? `Stock: ${st}` : 'Sin stock'}</div>
                   </div>
                 </div>
                 <strong>${formatMoney(p.salePrice)}</strong>
@@ -2627,12 +2553,12 @@
           const st = hasStock ? getStockForStore(storeId, p) : null;
           const out = hasStock && st <= 0 && document.getElementById('pos-doc-type').value === 'sale';
           return `
-            <button type="button" class="prod-tile" data-id="${p.id}" ${out ? 'disabled' : ''}>
-              <img src="${p.photoBase64 || "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='84'><rect width='120' height='84' fill='%23e2e8f0'/></svg>"}" alt="${p.name}" />
-              <strong style="font-size:0.83rem;">${p.name}</strong>
+            <button type="button" class="prod-tile" data-id="${escapeHtml(p.id)}" ${out ? 'disabled' : ''}>
+              <img src="${p.photoBase64 || "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='84'><rect width='120' height='84' fill='%23e2e8f0'/></svg>"}" alt="${escapeHtml(p.name)}" />
+              <strong style="font-size:0.83rem;">${escapeHtml(p.name)}</strong>
               <div class="row-between">
                 <span style="font-weight:700;color:var(--primary);">${formatMoney(p.salePrice)}</span>
-                <span class="muted" style="font-size:0.74rem;">${hasStock ? `${st} ${p.unit || 'und'}` : '∞'}</span>
+                <span class="muted" style="font-size:0.74rem;">${hasStock ? `${st} ${escapeHtml(p.unit || 'und')}` : '∞'}</span>
               </div>
             </button>
           `;
@@ -2645,7 +2571,7 @@
           });
         });
 
-        const { items, totals } = calculateCartTotals();
+        const { items } = calculateCartTotals();
         const cartBox = document.getElementById('cart-items-container');
         cartBox.innerHTML = items.map((line, idx) => {
           const prod = AppState.products.find((p) => p.id === line.productId);
@@ -2653,16 +2579,16 @@
           const presets = prod?.presetDiscounts || [];
           return `
             <tr class="cart-line" data-idx="${idx}">
-              <td><small>${line.barcode || line.sku || '-'}</small></td>
+              <td><small>${escapeHtml(line.barcode || line.sku || '-')}</small></td>
               <td><input type="number" class="l-qty" min="1" step="1" value="${line.qty}" title="Cantidad" /></td>
               <td>
-                <strong>${line.name}</strong>
+                <strong>${escapeHtml(line.name)}</strong>
                 <div class="muted">${line.lineDiscountTotal > 0 ? `<span style="text-decoration:line-through;color:#94a3b8;">${formatMoney(line.unitSalePrice)}</span> → <strong style="color:#b45309;">${formatMoney(line.lineNetBeforeTax / line.qty)}</strong>` : formatMoney(line.unitSalePrice)} c/u • IVA ${line.taxRate}%</div>
               </td>
               <td>
                 <select class="l-preset" title="Descuento preconfigurado">
                   <option value="">Sin promo</option>
-                  ${presets.map((r) => `<option value="${r.id}" ${rawItem.presetDiscountId === r.id ? 'selected' : ''}>${r.label} (${formatMoney(r.value)})</option>`).join('')}
+                  ${presets.map((r) => `<option value="${escapeHtml(r.id)}" ${rawItem.presetDiscountId === r.id ? 'selected' : ''}>${escapeHtml(r.label)} (${formatMoney(r.value)})</option>`).join('')}
                 </select>
               </td>
               <td>${formatMoney(line.unitSalePrice)}</td>
@@ -2687,14 +2613,13 @@
             const storeId = getActiveStoreId();
             const hasStock = prod ? prod.trackStock !== false : true;
             const avail = hasStock && prod ? getStockForStore(storeId, prod) : Infinity;
-          
+
             if (hasStock && nextQty > avail && document.getElementById('pos-doc-type').value === 'sale') {
               UI.toast(`Stock máximo alcanzado (${avail} disp.).`, 'error');
               item.qty = Math.max(1, avail);
             } else {
               item.qty = nextQty;
             }
-          
             persistCartNow();
             renderPOS();
           });
@@ -2744,10 +2669,7 @@
       }
 
       document.getElementById('pos-search-input').addEventListener('input', renderPOS);
-      document.getElementById('pos-search-mode').addEventListener('change', () => {
-        renderPOS();
-        focusPosSearchInput({ force: true });
-      });
+      document.getElementById('pos-search-mode').addEventListener('change', () => { renderPOS(); focusPosSearchInput({ force: true }); });
       document.getElementById('pos-search-input').addEventListener('keydown', (e) => {
         if (e.key === 'Enter') {
           e.preventDefault();
@@ -2838,7 +2760,7 @@
           title: 'Ventas en Espera',
           bodyHtml: `<div class="stack-md">${list.map((h, i) => `
             <div class="subcard row-between">
-              <div><strong>Turno ${h.time}</strong> • ${h.items.length} ítems<div class="muted">${h.note || 'Sin nota'}</div></div>
+              <div><strong>Turno ${escapeHtml(h.time)}</strong> • ${h.items.length} ítems<div class="muted">${escapeHtml(h.note || 'Sin nota')}</div></div>
               <button type="button" class="btn btn-primary btn-sm btn-resume-held" data-idx="${i}">Retomar</button>
             </div>
           `).join('')}</div>`
@@ -2860,7 +2782,6 @@
         });
       });
 
-      // Cobrar o guardar proforma (con bloqueo anti-doble clic para mayor rapidez y seguridad)
       let isCheckingOut = false;
       document.getElementById('btn-checkout-sale').addEventListener('click', async () => {
         if (isCheckingOut) return;
@@ -2886,6 +2807,16 @@
             if (!customer) return UI.toast('Selecciona un cliente registrado para ventas a crédito.', 'error');
             const adv = Math.max(0, parseFloat(document.getElementById('pos-credit-advance').value) || 0);
             paidAmount = Math.min(totals.totalAmount, adv);
+            const newBalance = Math.max(0, totals.totalAmount - paidAmount);
+            const limit = Number(customer.creditLimit || 0);
+            if (limit > 0) {
+              const currentDebt = AppState.sales
+                .filter((s) => s.customerId === customer.id && s.status !== 'voided' && s.status !== 'quote')
+                .reduce((acc, s) => acc + Number(s.balanceDue || 0), 0);
+              if (currentDebt + newBalance > limit) {
+                return UI.toast(`Cupo de crédito excedido (${formatMoney(limit)}). Saldo actual: ${formatMoney(currentDebt)}.`, 'error');
+              }
+            }
             paymentBreakdown.cash = paidAmount;
           } else if (method === 'mixed') {
             const c = parseFloat(document.getElementById('pay-mixed-cash').value) || 0;
@@ -2944,22 +2875,22 @@
           bodyHtml: `
             <div class="receipt-box ${cls}">
               <div style="text-align:center;">
-                <strong>${AppState.orgData.name}</strong><br/>
-                <span>${doc.storeName}</span><br/>
-                <strong>${doc.receiptNumber}</strong>
+                <strong>${escapeHtml(AppState.orgData.name)}</strong><br/>
+                <span>${escapeHtml(doc.storeName)}</span><br/>
+                <strong>${escapeHtml(doc.receiptNumber)}</strong>
               </div>
               <hr/>
-              <div><strong>Cliente:</strong> ${doc.customerSnapshot?.name || 'Consumidor Final'}</div>
-              <div><strong>RUC/CI:</strong> ${doc.customerSnapshot?.taxId || '9999999999'}</div>
-              <div><strong>Atendido por:</strong> ${doc.staffName}</div>
-              ${doc.note ? `<div><strong>Nota:</strong> ${doc.note}</div>` : ''}
+              <div><strong>Cliente:</strong> ${escapeHtml(doc.customerSnapshot?.name || 'Consumidor Final')}</div>
+              <div><strong>RUC/CI:</strong> ${escapeHtml(doc.customerSnapshot?.taxId || '9999999999')}</div>
+              <div><strong>Atendido por:</strong> ${escapeHtml(doc.staffName)}</div>
+              ${doc.note ? `<div><strong>Nota:</strong> ${escapeHtml(doc.note)}</div>` : ''}
               <hr/>
               ${(doc.items || []).map((it) => {
                 const hasDisc = Number(it.lineDiscountTotal || 0) > 0;
                 const discStyle = hasDisc ? 'background:#fef3c7;border-radius:4px;padding:2px 4px;margin:2px 0;text-decoration:underline;text-decoration-color:#d97706;' : '';
                 return `
                 <div class="row-between" style="${discStyle}">
-                  <span>${it.qty}x ${it.name}${hasDisc ? ` <small style="color:#b45309;font-weight:700;">(<span style="text-decoration:line-through;color:#94a3b8;">${formatMoney(it.unitSalePrice)}</span> → ${formatMoney(it.lineNetBeforeTax / it.qty)} c/u)</small>` : ''}</span>
+                  <span>${it.qty}x ${escapeHtml(it.name)}${hasDisc ? ` <small style="color:#b45309;font-weight:700;">(<span style="text-decoration:line-through;color:#94a3b8;">${formatMoney(it.unitSalePrice)}</span> → ${formatMoney(it.lineNetBeforeTax / it.qty)} c/u)</small>` : ''}</span>
                   <strong>${formatMoney(it.lineTotal)}</strong>
                 </div>
                 `;
@@ -2973,7 +2904,7 @@
           `,
           footerHtml: `
             <a class="btn btn-success btn-sm" href="https://wa.me/?text=${waText}" target="_blank" rel="noopener">WhatsApp</a>
-            <button type="button" class="btn btn-primary btn-sm" onclick="window.print()">🖨️ Imprimir (${fmt.toUpperCase()})</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="window.print()">🖨️ Imprimir (${escapeHtml(fmt.toUpperCase())})</button>
           `
         });
       }
@@ -3004,11 +2935,11 @@
               <div class="grid-2">
                 <div class="form-group">
                   <label for="pm-name">Nombre *</label>
-                  <input id="pm-name" type="text" value="${isEdit ? (existingProduct.name || '') : ''}" required />
+                  <input id="pm-name" type="text" value="${escapeHtml(isEdit ? existingProduct.name : '')}" required />
                 </div>
                 <div class="form-group">
                   <label for="pm-sku">SKU interno *</label>
-                  <input id="pm-sku" type="text" value="${isEdit ? (existingProduct.sku || '') : ''}" required />
+                  <input id="pm-sku" type="text" value="${escapeHtml(isEdit ? existingProduct.sku : '')}" required />
                 </div>
               </div>
 
@@ -3016,7 +2947,7 @@
                 <div class="form-group">
                   <label for="pm-barcode">Código de barras</label>
                   <div class="row-gap">
-                    <input id="pm-barcode" type="text" value="${isEdit ? (existingProduct.barcode || '') : ''}" />
+                    <input id="pm-barcode" type="text" value="${escapeHtml(isEdit ? existingProduct.barcode : '')}" />
                     <button id="pm-scan-barcode" type="button" class="btn btn-outline btn-sm">📷 Cámara</button>
                   </div>
                   <div id="pm-scanner-box" class="hidden mt-sm" style="background:#0f172a;padding:8px;border-radius:8px;color:#fff;"></div>
@@ -3024,14 +2955,14 @@
                 <div class="form-group">
                   <label for="pm-category-select">Categoría</label>
                   <select id="pm-category-select">
-                    ${existingCategories.map((c) => `<option value="${c.replace(/"/g, '&quot;')}" ${c.toLowerCase() === currentCategory.toLowerCase() ? 'selected' : ''}>${c}</option>`).join('')}
+                    ${existingCategories.map((c) => `<option value="${escapeHtml(c)}" ${c.toLowerCase() === currentCategory.toLowerCase() ? 'selected' : ''}>${escapeHtml(c)}</option>`).join('')}
                     <option value="__new__">+ Nueva categoría...</option>
                   </select>
-                  <input id="pm-category" type="text" class="mt-sm ${existingCategories.some((c) => c.toLowerCase() === currentCategory.toLowerCase()) ? 'hidden' : ''}" value="${currentCategory.replace(/"/g, '&quot;')}" placeholder="Escribe nueva categoría..." />
+                  <input id="pm-category" type="text" class="mt-sm ${existingCategories.some((c) => c.toLowerCase() === currentCategory.toLowerCase()) ? 'hidden' : ''}" value="${escapeHtml(currentCategory)}" placeholder="Escribe nueva categoría..." />
                 </div>
                 <div class="form-group">
                   <label for="pm-unit">Unidad</label>
-                  <input id="pm-unit" type="text" value="${isEdit ? (existingProduct.unit || 'und') : 'und'}" />
+                  <input id="pm-unit" type="text" value="${escapeHtml(isEdit ? (existingProduct.unit || 'und') : 'und')}" />
                 </div>
               </div>
 
@@ -3057,7 +2988,7 @@
                 </label>
                 <div id="pm-stock-fields" class="grid-2 mt-sm ${!hasStock ? 'hidden' : ''}">
                   <div class="form-group ${isEdit ? 'hidden' : ''}">
-                    <label for="pm-init-stock">Stock inicial (${getStoreName(activeStoreId)})</label>
+                    <label for="pm-init-stock">Stock inicial (${escapeHtml(getStoreName(activeStoreId))})</label>
                     <input id="pm-init-stock" type="number" min="0" step="1" value="0" />
                   </div>
                   <div class="form-group">
@@ -3065,7 +2996,7 @@
                     <input id="pm-min-stock" type="number" min="0" step="1" value="${currentStoreMin}" />
                   </div>
                 </div>
-                ${isEdit && hasStock ? `<div class="muted mt-sm">Stock actual en ${getStoreName(activeStoreId)}: <strong>${currentStoreStock}</strong>.</div>` : ''}
+                ${isEdit && hasStock ? `<div class="muted mt-sm">Stock actual en ${escapeHtml(getStoreName(activeStoreId))}: <strong>${currentStoreStock}</strong>.</div>` : ''}
               </div>
 
               <div class="subcard">
@@ -3101,7 +3032,7 @@
           const box = document.getElementById('pm-disc-list');
           box.innerHTML = presets.map((r, i) => `
             <div class="grid-3">
-              <input type="text" class="pr-lbl" data-i="${i}" value="${r.label}" placeholder="Ej. Mayoreo" />
+              <input type="text" class="pr-lbl" data-i="${i}" value="${escapeHtml(r.label)}" placeholder="Ej. Mayoreo" />
               <select class="pr-type" data-i="${i}">
                 <option value="final_price" selected>Precio final ($)</option>
               </select>
@@ -3273,7 +3204,7 @@
               <div class="form-group">
                 <label for="mm-product">Producto (solo ítems con control de stock)</label>
                 <select id="mm-product">
-                  ${stockProducts.map((p) => `<option value="${p.id}" ${p.id === chosenId ? 'selected' : ''}>${p.name} — Actual: ${getStockForStore(activeStoreId, p)} ${p.unit || 'und'}</option>`).join('')}
+                  ${stockProducts.map((p) => `<option value="${escapeHtml(p.id)}" ${p.id === chosenId ? 'selected' : ''}>${escapeHtml(p.name)} — Actual: ${getStockForStore(activeStoreId, p)} ${escapeHtml(p.unit || 'und')}</option>`).join('')}
                 </select>
               </div>
               <div class="grid-2">
@@ -3282,7 +3213,7 @@
                   <input id="mm-val" type="number" min="0" step="1" value="${defaultMode === 'count_adj' ? getStockForStore(activeStoreId, chosenProd) : 1}" required />
                 </div>
                 <div class="form-group">
-                  <label for="mm-min">Stock mínimo en ${getStoreName(activeStoreId)}</label>
+                  <label for="mm-min">Stock mínimo en ${escapeHtml(getStoreName(activeStoreId))}</label>
                   <input id="mm-min" type="number" min="0" step="1" value="${getMinStockForStore(activeStoreId, chosenProd)}" />
                 </div>
               </div>
@@ -3351,11 +3282,11 @@
           bodyHtml: `
             <div class="stack-md">
               <div class="grid-2">
-                <div class="form-group"><label for="tm-from">Tienda origen</label><select id="tm-from">${activeStores.map((s) => `<option value="${s.id}" ${s.id === fromDefault ? 'selected' : ''}>${s.name}</option>`).join('')}</select></div>
-                <div class="form-group"><label for="tm-to">Tienda destino</label><select id="tm-to">${activeStores.map((s) => `<option value="${s.id}" ${s.id === toDefault ? 'selected' : ''}>${s.name}</option>`).join('')}</select></div>
+                <div class="form-group"><label for="tm-from">Tienda origen</label><select id="tm-from">${activeStores.map((s) => `<option value="${escapeHtml(s.id)}" ${s.id === fromDefault ? 'selected' : ''}>${escapeHtml(s.name)}</option>`).join('')}</select></div>
+                <div class="form-group"><label for="tm-to">Tienda destino</label><select id="tm-to">${activeStores.map((s) => `<option value="${escapeHtml(s.id)}" ${s.id === toDefault ? 'selected' : ''}>${escapeHtml(s.name)}</option>`).join('')}</select></div>
               </div>
               <div class="grid-2">
-                <div class="form-group"><label for="tm-prod">Producto</label><select id="tm-prod">${stockProducts.map((p) => `<option value="${p.id}">${p.name}</option>`).join('')}</select></div>
+                <div class="form-group"><label for="tm-prod">Producto</label><select id="tm-prod">${stockProducts.map((p) => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)}</option>`).join('')}</select></div>
                 <div class="form-group"><label for="tm-qty">Cantidad</label><input id="tm-qty" type="number" min="1" step="1" value="1" required /></div>
               </div>
               <div class="form-group"><label for="tm-notes">Motivo / Guía</label><input id="tm-notes" type="text" placeholder="Reposición de sucursal" /></div>
@@ -3409,7 +3340,7 @@
         const catSel = document.getElementById('inv-category-filter');
         const prevCat = catSel.value;
         const cats = [...new Set(AppState.products.map((p) => p.category).filter(Boolean))];
-        catSel.innerHTML = `<option value="all">Todas las categorías</option>` + cats.map((c) => `<option value="${c}">${c}</option>`).join('');
+        catSel.innerHTML = `<option value="all">Todas las categorías</option>` + cats.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
         if (cats.includes(prevCat)) catSel.value = prevCat;
 
         const activeProds = AppState.products.filter((p) => p.active !== false);
@@ -3463,22 +3394,22 @@
             <tr>
               <td>
                 <div class="row-gap">
-                  <img src="${thumb}" class="prod-thumb" alt="${p.name}" />
-                  <div><strong>${p.name}</strong><div class="muted">${p.category || 'General'} • ${p.unit || 'und'}</div></div>
+                  <img src="${thumb}" class="prod-thumb" alt="${escapeHtml(p.name)}" />
+                  <div><strong>${escapeHtml(p.name)}</strong><div class="muted">${escapeHtml(p.category || 'General')} • ${escapeHtml(p.unit || 'und')}</div></div>
                 </div>
               </td>
-              <td>${p.barcode || '-'}<div class="muted">${p.sku || '-'}</div></td>
+              <td>${escapeHtml(p.barcode || '-')}<div class="muted">${escapeHtml(p.sku || '-')}</div></td>
               <td>${hasStock ? '<span class="badge">Con stock</span>' : '<span class="badge-neutral">No lleva stock</span>'}</td>
               <td class="admin-only-col ${isAdmin ? '' : 'hidden'}">${formatMoney(p.costPrice)}</td>
               <td><strong>${formatMoney(p.salePrice)}</strong></td>
-              <td>${hasStock ? `<strong>${stock}</strong> ${p.unit || 'und'}` : `<span class="muted">No aplica</span>`}</td>
+              <td>${hasStock ? `<strong>${stock}</strong> ${escapeHtml(p.unit || 'und')}` : `<span class="muted">No aplica</span>`}</td>
               <td>${hasStock ? minStock : `<span class="muted">-</span>`}</td>
               <td>${statusBadge}</td>
               <td>
                 <div class="row-gap">
-                  <button type="button" class="btn btn-success btn-sm btn-row-in" data-id="${p.id}" ${hasStock && hasPerm('canAdjustStock') ? '' : 'disabled'}>+ Mercadería</button>
-                  <button type="button" class="btn btn-outline btn-sm btn-row-adj" data-id="${p.id}" ${hasStock && hasPerm('canAdjustStock') ? '' : 'disabled'}>Ajustar</button>
-                  <button type="button" class="btn btn-ghost btn-sm btn-row-edit" data-id="${p.id}" ${hasPerm('canManageProducts') ? '' : 'disabled'}>Editar</button>
+                  <button type="button" class="btn btn-success btn-sm btn-row-in" data-id="${escapeHtml(p.id)}" ${hasStock && hasPerm('canAdjustStock') ? '' : 'disabled'}>+ Mercadería</button>
+                  <button type="button" class="btn btn-outline btn-sm btn-row-adj" data-id="${escapeHtml(p.id)}" ${hasStock && hasPerm('canAdjustStock') ? '' : 'disabled'}>Ajustar</button>
+                  <button type="button" class="btn btn-ghost btn-sm btn-row-edit" data-id="${escapeHtml(p.id)}" ${hasPerm('canManageProducts') ? '' : 'disabled'}>Editar</button>
                 </div>
               </td>
             </tr>
@@ -3495,7 +3426,7 @@
         const kType = document.getElementById('kardex-type-filter').value;
         const kRows = AppState.kardex.filter((k) => kType === 'all' || k.type === kType).slice(0, 100);
         document.getElementById('kardex-table-body').innerHTML = kRows.map((k) =>
-          `<tr><td>${UI.formatTimestamp(k.date)}</td><td>${k.storeName}</td><td>${k.productName}</td><td><span class="badge">${k.type}</span></td><td>${k.previousStock}</td><td><strong>${Number(k.delta) > 0 ? '+' + k.delta : k.delta}</strong></td><td><strong>${k.resultingStock}</strong></td><td>${k.staffUsername}</td><td>${k.reason || '-'}</td></tr>`
+          `<tr><td>${UI.formatTimestamp(k.date)}</td><td>${escapeHtml(k.storeName)}</td><td>${escapeHtml(k.productName)}</td><td><span class="badge">${escapeHtml(k.type)}</span></td><td>${k.previousStock}</td><td><strong>${Number(k.delta) > 0 ? '+' + k.delta : k.delta}</strong></td><td><strong>${k.resultingStock}</strong></td><td>${escapeHtml(k.staffUsername)}</td><td>${escapeHtml(k.reason || '-')}</td></tr>`
         ).join('') || `<tr><td colspan="9" class="muted">Sin movimientos registrados.</td></tr>`;
       }
 
@@ -3660,8 +3591,8 @@
             <tr>
               <td>${UI.formatTimestamp(s.openedAt)}</td>
               <td>${s.status === 'closed' ? UI.formatTimestamp(s.closedAt) : '-'}</td>
-              <td>${s.storeName}</td>
-              <td>${s.staffUsername}</td>
+              <td>${escapeHtml(s.storeName)}</td>
+              <td>${escapeHtml(s.staffUsername)}</td>
               <td>${formatMoney(s.openingAmount)}</td>
               <td>${s.status === 'closed' ? formatMoney(s.expectedAmount) : formatMoney(computeShiftMetrics(s).expected)}</td>
               <td>${s.status === 'closed' ? formatMoney(s.countedAmount) : '-'}</td>
@@ -3698,25 +3629,25 @@
           const discItems = (s.items || []).filter((it) => Number(it.lineDiscountTotal || 0) > 0);
           const hasAnyDisc = discItems.length > 0 || Number(s.totalDiscounts || 0) > 0;
           const discNote = hasAnyDisc
-            ? `<div style="margin-top:2px;font-size:0.74rem;background:#fef3c7;color:#92400e;padding:2px 6px;border-radius:4px;display:inline-block;text-decoration:underline;text-decoration-color:#d97706;">🏷️ Desc. (${discItems.length}): ${discItems.map((it) => it.name).join(', ')}</div>`
+            ? `<div style="margin-top:2px;font-size:0.74rem;background:#fef3c7;color:#92400e;padding:2px 6px;border-radius:4px;display:inline-block;text-decoration:underline;text-decoration-color:#d97706;">🏷️ Desc. (${discItems.length}): ${escapeHtml(discItems.map((it) => it.name).join(', '))}</div>`
             : '';
           return `
             <tr ${hasAnyDisc ? 'style="background:#fffbeb;"' : ''}>
-              <td><strong>${s.receiptNumber}</strong>${discNote}</td>
+              <td><strong>${escapeHtml(s.receiptNumber)}</strong>${discNote}</td>
               <td>${UI.formatTimestamp(s.createdAt)}</td>
-              <td>${s.storeName}</td>
-              <td>${s.customerSnapshot?.name || 'Consumidor Final'}</td>
-              <td>${s.staffUsername}</td>
-              <td>${s.paymentMethod}</td>
+              <td>${escapeHtml(s.storeName)}</td>
+              <td>${escapeHtml(s.customerSnapshot?.name || 'Consumidor Final')}</td>
+              <td>${escapeHtml(s.staffUsername)}</td>
+              <td>${escapeHtml(s.paymentMethod)}</td>
               <td><strong>${formatMoney(s.totalAmount)}</strong>${hasAnyDisc ? `<div class="muted" style="color:#b45309;font-size:0.74rem;">-${formatMoney(s.totalDiscounts || 0)}</div>` : ''}</td>
               <td class="${Number(s.balanceDue) > 0 ? 'text-danger' : ''}">${formatMoney(s.balanceDue || 0)}</td>
               <td><span class="${stCls}">${stLabel}</span></td>
               <td>
                 <div class="row-gap">
-                  <button type="button" class="btn btn-outline btn-sm btn-s-view" data-id="${s.id}">Ver</button>
-                  ${s.status === 'quote' ? `<button type="button" class="btn btn-primary btn-sm btn-s-conv" data-id="${s.id}">Facturar</button>` : ''}
-                  ${s.status === 'credit' ? `<button type="button" class="btn btn-success btn-sm btn-s-pay" data-id="${s.id}">Abonar</button>` : ''}
-                  ${(s.status === 'completed' || s.status === 'credit') && hasPerm('canVoidSales') ? `<button type="button" class="btn btn-danger btn-sm btn-s-void" data-id="${s.id}">Anular / Dev.</button>` : ''}
+                  <button type="button" class="btn btn-outline btn-sm btn-s-view" data-id="${escapeHtml(s.id)}">Ver</button>
+                  ${s.status === 'quote' ? `<button type="button" class="btn btn-primary btn-sm btn-s-conv" data-id="${escapeHtml(s.id)}">Facturar</button>` : ''}
+                  ${s.status === 'credit' ? `<button type="button" class="btn btn-success btn-sm btn-s-pay" data-id="${escapeHtml(s.id)}">Abonar</button>` : ''}
+                  ${(s.status === 'completed' || s.status === 'credit') && hasPerm('canVoidSales') ? `<button type="button" class="btn btn-danger btn-sm btn-s-void" data-id="${escapeHtml(s.id)}">Anular / Dev.</button>` : ''}
                 </div>
               </td>
             </tr>
@@ -3735,11 +3666,14 @@
             AppState.cart = (s.items || []).map((it) => ({
               productId: it.productId, name: it.name, sku: it.sku, barcode: it.barcode,
               unitSalePrice: it.unitSalePrice, costPrice: it.costPrice, taxRate: it.taxRate, qty: it.qty,
-              presetDiscountId: it.presetDiscount?.id || '', manualDiscountType: it.manualDiscount?.type || 'percent', manualDiscountValue: it.manualDiscount?.value || 0
+              presetDiscountId: it.presetDiscount?.id || '',
+              manualDiscountType: it.manualDiscount?.type || 'final_price',
+              manualDiscountValue: it.manualDiscount?.value || 0
             }));
             persistCartNow();
             switchView('pos');
             document.getElementById('pos-doc-type').value = 'sale';
+            document.getElementById('pos-doc-type').dispatchEvent(new Event('change'));
             UI.toast('Proforma cargada en Terminal de Ventas.', 'success');
           });
         });
@@ -3782,7 +3716,7 @@
               title: `Anular / Devolver Venta ${s.receiptNumber}`,
               bodyHtml: `
                 <div class="stack-md">
-                  <p class="muted">Esta acción anulará el documento y reingresará automáticamente las unidades al stock de ${s.storeName}.</p>
+                  <p class="muted">Esta acción anulará el documento y reingresará automáticamente las unidades al stock de ${escapeHtml(s.storeName)}.</p>
                   <div class="form-group"><label for="vd-reason">Motivo de anulación / devolución *</label><input id="vd-reason" type="text" placeholder="Ej. Devolución de cliente / Error de cobro" required /></div>
                 </div>
               `,
@@ -3813,15 +3747,15 @@
           bodyHtml: `
             <div class="stack-md">
               <div class="grid-2">
-                <div class="form-group"><label for="cm-name">Nombre / Razón Social *</label><input id="cm-name" type="text" value="${existing?.name || ''}" required /></div>
-                <div class="form-group"><label for="cm-tax">RUC / Cédula / DNI</label><input id="cm-tax" type="text" value="${existing?.taxId || ''}" /></div>
+                <div class="form-group"><label for="cm-name">Nombre / Razón Social *</label><input id="cm-name" type="text" value="${escapeHtml(existing?.name || '')}" required /></div>
+                <div class="form-group"><label for="cm-tax">RUC / Cédula / DNI</label><input id="cm-tax" type="text" value="${escapeHtml(existing?.taxId || '')}" /></div>
               </div>
               <div class="grid-3">
-                <div class="form-group"><label for="cm-phone">Teléfono / WhatsApp</label><input id="cm-phone" type="text" value="${existing?.phone || ''}" /></div>
-                <div class="form-group"><label for="cm-email">Correo</label><input id="cm-email" type="email" value="${existing?.email || ''}" /></div>
+                <div class="form-group"><label for="cm-phone">Teléfono / WhatsApp</label><input id="cm-phone" type="text" value="${escapeHtml(existing?.phone || '')}" /></div>
+                <div class="form-group"><label for="cm-email">Correo</label><input id="cm-email" type="email" value="${escapeHtml(existing?.email || '')}" /></div>
                 <div class="form-group"><label for="cm-limit">Cupo crédito ($)</label><input id="cm-limit" type="number" min="0" step="1" value="${existing?.creditLimit ?? 0}" /></div>
               </div>
-              <div class="form-group"><label for="cm-addr">Dirección</label><input id="cm-addr" type="text" value="${existing?.address || ''}" /></div>
+              <div class="form-group"><label for="cm-addr">Dirección</label><input id="cm-addr" type="text" value="${escapeHtml(existing?.address || '')}" /></div>
             </div>
           `,
           footerHtml: `<button id="cm-save" class="btn btn-primary" type="button">Guardar cliente</button>`
@@ -3862,14 +3796,14 @@
           const debt = cSales.reduce((acc, s) => acc + Number(s.balanceDue || 0), 0);
           return `
             <tr>
-              <td><strong>${c.name}</strong><div class="muted">${c.address || ''}</div></td>
-              <td>${c.taxId || '-'}</td>
-              <td>${c.phone || '-'}</td>
-              <td>${c.email || '-'}</td>
+              <td><strong>${escapeHtml(c.name)}</strong><div class="muted">${escapeHtml(c.address || '')}</div></td>
+              <td>${escapeHtml(c.taxId || '-')}</td>
+              <td>${escapeHtml(c.phone || '-')}</td>
+              <td>${escapeHtml(c.email || '-')}</td>
               <td>${formatMoney(c.creditLimit || 0)}</td>
               <td class="${debt > 0 ? 'text-danger' : ''}"><strong>${formatMoney(debt)}</strong></td>
               <td>${cSales.length}</td>
-              <td><button type="button" class="btn btn-outline btn-sm btn-c-edit" data-id="${c.id}">Editar</button></td>
+              <td><button type="button" class="btn btn-outline btn-sm btn-c-edit" data-id="${escapeHtml(c.id)}">Editar</button></td>
             </tr>
           `;
         }).join('') || `<tr><td colspan="8" class="muted">Sin clientes registrados.</td></tr>`;
@@ -3896,21 +3830,23 @@
       });
 
       document.getElementById('btn-export-backup').addEventListener('click', () => {
-        const lines = [['Comprobante', 'Fecha', 'Tienda', 'Cliente', 'Vendedor', 'Total', 'Estado'].join(',')];
+        const lines = [['Comprobante', 'Fecha', 'Tienda', 'Cliente', 'Vendedor', 'Total', 'Estado'].map(escapeCsv).join(',')];
         AppState.sales.forEach((s) => {
-          lines.push([s.receiptNumber, s.dateKey, `"${s.storeName}"`, `"${s.customerSnapshot?.name || ''}"`, s.staffUsername, s.totalAmount, s.status].join(','));
+          lines.push([s.receiptNumber, s.dateKey, s.storeName, s.customerSnapshot?.name || '', s.staffUsername, s.totalAmount, s.status].map(escapeCsv).join(','));
         });
         const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
+        a.href = url;
         a.download = `respaldo_ventas_${localDateKeys().dateKey}.csv`;
         a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
       });
 
       function renderReports() {
         const stSel = document.getElementById('rep-store-filter');
         const prevSt = stSel.value;
-        stSel.innerHTML = `<option value="all">Todas las tiendas</option>` + AppState.stores.map((s) => `<option value="${s.id}">${s.name}</option>`).join('');
+        stSel.innerHTML = `<option value="all">Todas las tiendas</option>` + AppState.stores.map((s) => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)}</option>`).join('');
         if (prevSt) stSel.value = prevSt;
 
         const staffSel = document.getElementById('rep-staff-filter');
@@ -3919,7 +3855,7 @@
           ...AppState.staffUsers.map((u) => u.username).filter(Boolean),
           ...AppState.sales.map((s) => s.staffUsername).filter(Boolean)
         ])].sort((a, b) => a.localeCompare(b));
-        staffSel.innerHTML = `<option value="all">Todos los usuarios</option>` + staffOptions.map((u) => `<option value="${u}">@${u}</option>`).join('');
+        staffSel.innerHTML = `<option value="all">Todos los usuarios</option>` + staffOptions.map((u) => `<option value="${escapeHtml(u)}">@${escapeHtml(u)}</option>`).join('');
         if (prevStaff && staffOptions.includes(prevStaff)) staffSel.value = prevStaff;
 
         const period = document.getElementById('rep-period').value;
@@ -3981,14 +3917,14 @@
 
         document.getElementById('rep-top-products').innerHTML = [...prodAgg.entries()]
           .sort((a, b) => b[1].qty - a[1].qty).slice(0, 10)
-          .map(([name, v]) => `<tr><td>${name}</td><td>${v.qty}</td><td><strong>${formatMoney(v.total)}</strong></td></tr>`).join('') || `<tr><td colspan="3" class="muted">Sin datos en el período.</td></tr>`;
+          .map(([name, v]) => `<tr><td>${escapeHtml(name)}</td><td>${v.qty}</td><td><strong>${formatMoney(v.total)}</strong></td></tr>`).join('') || `<tr><td colspan="3" class="muted">Sin datos en el período.</td></tr>`;
 
         document.getElementById('rep-by-staff').innerHTML = [...staffAgg.entries()]
           .sort((a, b) => b[1].total - a[1].total)
-          .map(([user, v]) => `<tr><td>${user}</td><td>${v.count}</td><td><strong>${formatMoney(v.total)}</strong></td></tr>`).join('') || `<tr><td colspan="3" class="muted">Sin datos en el período.</td></tr>`;
+          .map(([user, v]) => `<tr><td>${escapeHtml(user)}</td><td>${v.count}</td><td><strong>${formatMoney(v.total)}</strong></td></tr>`).join('') || `<tr><td colspan="3" class="muted">Sin datos en el período.</td></tr>`;
 
         document.getElementById('audit-logs-body').innerHTML = AppState.auditLogs.slice(0, 60).map((l) =>
-          `<tr><td>${UI.formatTimestamp(l.date)}</td><td>${l.staffUsername}</td><td><span class="badge">${l.action}</span></td><td>${l.detail}</td></tr>`
+          `<tr><td>${UI.formatTimestamp(l.date)}</td><td>${escapeHtml(l.staffUsername)}</td><td><span class="badge">${escapeHtml(l.action)}</span></td><td>${escapeHtml(l.detail)}</td></tr>`
         ).join('') || `<tr><td colspan="4" class="muted">Sin registros de auditoría.</td></tr>`;
       }
 
@@ -4016,12 +3952,12 @@
           bodyHtml: `
             <div class="stack-md">
               <div class="grid-2">
-                <div class="form-group"><label for="st-name">Nombre *</label><input id="st-name" type="text" value="${existing?.name || ''}" required /></div>
-                <div class="form-group"><label for="st-code">Código corto *</label><input id="st-code" type="text" value="${existing?.code || ''}" required /></div>
+                <div class="form-group"><label for="st-name">Nombre *</label><input id="st-name" type="text" value="${escapeHtml(existing?.name || '')}" required /></div>
+                <div class="form-group"><label for="st-code">Código corto *</label><input id="st-code" type="text" value="${escapeHtml(existing?.code || '')}" required /></div>
               </div>
               <div class="grid-2">
-                <div class="form-group"><label for="st-phone">Teléfono</label><input id="st-phone" type="text" value="${existing?.phone || ''}" /></div>
-                <div class="form-group"><label for="st-addr">Dirección</label><input id="st-addr" type="text" value="${existing?.address || ''}" /></div>
+                <div class="form-group"><label for="st-phone">Teléfono</label><input id="st-phone" type="text" value="${escapeHtml(existing?.phone || '')}" /></div>
+                <div class="form-group"><label for="st-addr">Dirección</label><input id="st-addr" type="text" value="${escapeHtml(existing?.address || '')}" /></div>
               </div>
               <label class="checkbox-inline"><input id="st-active" type="checkbox" ${(!isEdit || existing.active !== false) ? 'checked' : ''} /> Tienda activa</label>
             </div>
@@ -4051,14 +3987,14 @@
           bodyHtml: `
             <div class="stack-md">
               <div class="grid-2">
-                <div class="form-group"><label for="sf-fullname">Nombre completo *</label><input id="sf-fullname" type="text" value="${existing?.fullName || ''}" required /></div>
-                <div class="form-group"><label for="sf-username">Usuario interno *</label><input id="sf-username" type="text" value="${existing?.username || ''}" ${isEdit ? 'readonly' : ''} required /></div>
+                <div class="form-group"><label for="sf-fullname">Nombre completo *</label><input id="sf-fullname" type="text" value="${escapeHtml(existing?.fullName || '')}" required /></div>
+                <div class="form-group"><label for="sf-username">Usuario interno *</label><input id="sf-username" type="text" value="${escapeHtml(existing?.username || '')}" ${isEdit ? 'readonly' : ''} required /></div>
               </div>
               <div class="grid-3">
                 <div class="form-group">
                   <label for="sf-role">Rol base</label>
                   <select id="sf-role">
-                    <option value="cashier" ${perms && existing?.role === 'cashier' ? 'selected' : ''}>Vendedor/Cajero</option>
+                    <option value="cashier" ${existing?.role === 'cashier' ? 'selected' : ''}>Vendedor/Cajero</option>
                     <option value="warehouse" ${existing?.role === 'warehouse' ? 'selected' : ''}>Bodeguero</option>
                     <option value="admin" ${existing?.role === 'admin' ? 'selected' : ''}>Administrador</option>
                   </select>
@@ -4066,7 +4002,7 @@
                 <div class="form-group">
                   <label for="sf-store">Tienda asignada</label>
                   <select id="sf-store">
-                    ${AppState.stores.map((s) => `<option value="${s.id}" ${existing?.assignedStoreId === s.id ? 'selected' : ''}>${s.name}</option>`).join('')}
+                    ${AppState.stores.map((s) => `<option value="${escapeHtml(s.id)}" ${existing?.assignedStoreId === s.id ? 'selected' : ''}>${escapeHtml(s.name)}</option>`).join('')}
                   </select>
                 </div>
                 <div class="form-group">
@@ -4153,11 +4089,11 @@
         document.getElementById('stores-table-body').innerHTML = AppState.stores.length
           ? AppState.stores.map((s) => `
           <tr>
-            <td><strong>${s.name}</strong></td>
-            <td>${s.code}</td>
-            <td>${s.phone || '-'}</td>
+            <td><strong>${escapeHtml(s.name)}</strong></td>
+            <td>${escapeHtml(s.code)}</td>
+            <td>${escapeHtml(s.phone || '-')}</td>
             <td><span class="pill ${s.active !== false ? 'pill-ok' : 'pill-danger'}">${s.active !== false ? 'Activa' : 'Inactiva'}</span></td>
-            <td><button type="button" class="btn btn-outline btn-sm btn-st-edit" data-id="${s.id}">Editar</button></td>
+            <td><button type="button" class="btn btn-outline btn-sm btn-st-edit" data-id="${escapeHtml(s.id)}">Editar</button></td>
           </tr>
         `).join('')
           : `<tr><td colspan="5" class="muted">No hay tiendas cargadas aún. Usa "+ Nueva tienda" o espera la sincronización.</td></tr>`;
@@ -4178,13 +4114,13 @@
           ].filter(Boolean).join(', ');
           return `
             <tr>
-              <td><strong>${u.fullName}</strong></td>
-              <td>@${u.username}</td>
-              <td>${roleLabel(u.role)}</td>
-              <td>${u.multiStoreAccess ? 'Todas' : getStoreName(u.assignedStoreId)}</td>
-              <td><small class="muted">${labels || 'Básico'}</small></td>
+              <td><strong>${escapeHtml(u.fullName)}</strong></td>
+              <td>@${escapeHtml(u.username)}</td>
+              <td>${escapeHtml(roleLabel(u.role))}</td>
+              <td>${u.multiStoreAccess ? 'Todas' : escapeHtml(getStoreName(u.assignedStoreId))}</td>
+              <td><small class="muted">${escapeHtml(labels || 'Básico')}</small></td>
               <td><span class="pill ${u.active !== false ? 'pill-ok' : 'pill-danger'}">${u.active !== false ? 'Activo' : 'Inactivo'}</span></td>
-              <td><button type="button" class="btn btn-outline btn-sm btn-sf-edit" data-id="${u.id}">Editar / Permisos</button></td>
+              <td><button type="button" class="btn btn-outline btn-sm btn-sf-edit" data-id="${escapeHtml(u.id)}">Editar / Permisos</button></td>
             </tr>
           `;
         }).join('');
