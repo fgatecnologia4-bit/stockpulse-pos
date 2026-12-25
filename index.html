@@ -315,20 +315,31 @@
     .dropdown-item:hover { background: #eff6ff; }
 
     .product-spotlight {
-      display: flex;
-      gap: 0.9rem;
+      display: grid;
+      grid-template-columns: 124px 1fr;
+      gap: 1rem;
       align-items: center;
+      background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+      border: 1px solid #bfdbfe;
+      border-left: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
     }
     .spotlight-photo {
-      width: 96px;
-      height: 96px;
+      width: 124px;
+      height: 124px;
       border-radius: 10px;
       object-fit: cover;
-      border: 1px solid var(--border);
+      border: 1px solid #cbd5e1;
       background: #e2e8f0;
       flex-shrink: 0;
     }
-    .spotlight-details { flex: 1; min-width: 0; }
+    .spotlight-details { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.35rem; }
+    .spotlight-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .spotlight-actions { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; flex-wrap: wrap; margin-top: 0.25rem; }
+    .qty-stepper { display: inline-flex; align-items: center; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; overflow: hidden; }
+    .qty-stepper button { border: none; background: var(--surface-2); padding: 0.32rem 0.6rem; font-weight: 700; cursor: pointer; }
+    .qty-stepper input { width: 48px; border: none; text-align: center; padding: 0.32rem 0.2rem; font-weight: 700; }
 
     .pos-grid {
       display: grid;
@@ -589,22 +600,33 @@
 
               <div id="pos-scanner-box" class="hidden mb-sm" style="background:#0f172a;padding:8px;border-radius:8px;color:#fff;"></div>
 
-              <div id="pos-product-spotlight" class="product-spotlight subcard mb-md">
+              <div id="pos-product-spotlight" class="product-spotlight mb-md">
                 <img
                   id="spotlight-img"
-                  src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><rect width='120' height='120' fill='%23e2e8f0'/><text x='50%' y='52%' dominant-baseline='middle' text-anchor='middle' fill='%2364748b' font-size='12'>Producto</text></svg>"
+                  src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='124' height='124'><rect width='124' height='124' fill='%23e2e8f0'/><text x='50%' y='52%' dominant-baseline='middle' text-anchor='middle' fill='%2364748b' font-size='12'>Producto</text></svg>"
                   alt="Vista del producto"
                   class="spotlight-photo"
                 />
                 <div class="spotlight-details">
                   <div class="row-between wrap-gap">
-                    <strong id="spotlight-name">Sin producto seleccionado</strong>
+                    <div>
+                      <span class="sub-meta" style="text-transform:uppercase;letter-spacing:0.04em;font-weight:700;color:var(--primary);">Producto cargado</span>
+                      <h3 id="spotlight-name" style="margin:0;font-size:1.08rem;">Sin producto seleccionado</h3>
+                    </div>
                     <span id="spotlight-stock-badge" class="badge">Stock: -</span>
                   </div>
-                  <div id="spotlight-meta" class="muted mt-sm">Escanea un código o busca un producto para ver su fotografía y ficha.</div>
-                  <div class="row-between mt-sm">
-                    <strong id="spotlight-price" style="font-size:1.08rem;">$0.00</strong>
-                    <button type="button" id="btn-spotlight-add" class="btn btn-primary btn-sm hidden">+ Agregar al detalle</button>
+                  <div id="spotlight-tags" class="spotlight-tags"></div>
+                  <div id="spotlight-meta" class="muted">Escanea un código o busca un producto para ver su fotografía y ficha.</div>
+                  <div class="spotlight-actions">
+                    <strong id="spotlight-price" style="font-size:1.25rem;color:var(--text);">$0.00</strong>
+                    <div id="spotlight-add-controls" class="row-gap hidden">
+                      <div class="qty-stepper">
+                        <button type="button" id="btn-spotlight-minus" aria-label="Restar cantidad">−</button>
+                        <input type="number" id="spotlight-qty" min="1" step="1" value="1" />
+                        <button type="button" id="btn-spotlight-plus" aria-label="Sumar cantidad">+</button>
+                      </div>
+                      <button type="button" id="btn-spotlight-add" class="btn btn-primary btn-sm">+ Agregar al detalle</button>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -2205,30 +2227,55 @@
         const img = document.getElementById('spotlight-img');
         const nameEl = document.getElementById('spotlight-name');
         const stockEl = document.getElementById('spotlight-stock-badge');
+        const tagsEl = document.getElementById('spotlight-tags');
         const metaEl = document.getElementById('spotlight-meta');
         const priceEl = document.getElementById('spotlight-price');
+        const addControls = document.getElementById('spotlight-add-controls');
+        const qtyInput = document.getElementById('spotlight-qty');
+        const btnMinus = document.getElementById('btn-spotlight-minus');
+        const btnPlus = document.getElementById('btn-spotlight-plus');
         const btnAdd = document.getElementById('btn-spotlight-add');
 
         if (!prod) {
           nameEl.textContent = 'Sin producto seleccionado';
           stockEl.textContent = 'Stock: -';
+          stockEl.className = 'badge';
+          tagsEl.innerHTML = '';
           metaEl.textContent = 'Escanea un código o busca un producto para ver su fotografía y ficha.';
           priceEl.textContent = formatMoney(0);
-          btnAdd.classList.add('hidden');
+          addControls.classList.add('hidden');
           return;
         }
 
         const storeId = getActiveStoreId();
         const hasStock = tracksStock(prod);
         const st = hasStock ? getStockForStore(storeId, prod) : null;
-        img.src = prod.photoBase64 || "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><rect width='120' height='120' fill='%23e2e8f0'/><text x='50%' y='52%' dominant-baseline='middle' text-anchor='middle' fill='%2364748b' font-size='12'>Sin foto</text></svg>";
+        img.src = prod.photoBase64 || "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='124' height='124'><rect width='124' height='124' fill='%23e2e8f0'/><text x='50%' y='52%' dominant-baseline='middle' text-anchor='middle' fill='%2364748b' font-size='12'>Sin foto</text></svg>";
         nameEl.textContent = prod.name;
         stockEl.textContent = hasStock ? `Stock: ${st} ${prod.unit || 'und'}` : 'Sin control de stock';
         stockEl.className = hasStock ? (st <= 0 ? 'pill pill-danger' : 'pill pill-ok') : 'badge-neutral';
-        metaEl.textContent = `SKU: ${prod.sku || '-'} • Código: ${prod.barcode || 'N/A'} • IVA: ${prod.taxRate ?? 0}%`;
+        tagsEl.innerHTML = `
+          <span class="badge-neutral">${prod.category || 'General'}</span>
+          <span class="badge-neutral">SKU: ${prod.sku || '-'}</span>
+          <span class="badge-neutral">Cód: ${prod.barcode || 'N/A'}</span>
+        `;
+        metaEl.textContent = `IVA: ${prod.taxRate ?? 0}% • Unidad: ${prod.unit || 'und'}`;
         priceEl.textContent = formatMoney(prod.salePrice);
-        btnAdd.classList.remove('hidden');
-        btnAdd.onclick = () => addProductToCart(prod, 1);
+        addControls.classList.remove('hidden');
+        if (Number(qtyInput.value) < 1) qtyInput.value = 1;
+
+        btnMinus.onclick = () => {
+          qtyInput.value = Math.max(1, (parseInt(qtyInput.value, 10) || 1) - 1);
+        };
+        btnPlus.onclick = () => {
+          const next = (parseInt(qtyInput.value, 10) || 1) + 1;
+          qtyInput.value = hasStock && st !== null ? Math.min(Math.max(1, st), next) : next;
+        };
+        btnAdd.onclick = () => {
+          const q = Math.max(1, parseInt(qtyInput.value, 10) || 1);
+          addProductToCart(prod, q);
+          qtyInput.value = 1;
+        };
       }
 
       function matchesBySearchMode(prod, rawQ, mode) {
